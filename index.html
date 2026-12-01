@@ -1987,6 +1987,8 @@ totop.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
 /* 시작: 새로고침하면 보던 화면 복원 */
 let init = {page:'home'};
 try{ const s = JSON.parse(sessionStorage.getItem('hgState')||'null'); if(s && s.page) init = s; }catch(e){}
+/* 학교 연장통 등에서 ?q=검색어 로 들어오면 그 검색 결과를 바로 엽니다 */
+try{ const qp = new URLSearchParams(location.search).get('q'); if(qp && qp.trim()){ init = {page:'search', q:qp.trim()}; history.replaceState(null,'',location.pathname); } }catch(e){}
 if(init.tab) calcTab = init.tab;
 history.replaceState({page:'home',guard:true},'',location.pathname+location.search);
 history.pushState({page:'home'},'',location.pathname+location.search);
