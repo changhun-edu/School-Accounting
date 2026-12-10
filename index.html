@@ -406,7 +406,7 @@ footer p{margin:4px 0}
 /* freedom */
 .fr{margin:8px 0 4px}
 .fr-bar{height:12px;border-radius:2px;background:linear-gradient(90deg,#2E6A50,#C98A1E 55%,#C4362B)}
-.fr-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.fr-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
 .fr-k div{border-top:2px solid var(--ink);padding-top:6px;font-size:13.5px}
 .fr-k b{display:block;font:700 14.5px var(--serif)}
 .fr-k span{display:block;color:var(--muted)}
@@ -503,6 +503,137 @@ footer p{margin:4px 0}
  .oc-t td,.oc-t th{padding:5px 1px}
 }
 
+/* 계산기 탭 5개 */
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:560px){
+ .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tabs button:nth-child(3){border-left-width:0}
+ .tabs button:nth-child(4){border-left-width:1px}
+ .tabs button:nth-child(n+4){border-top-width:0}
+}
+/* 재원 꼬리표 */
+.tg{display:inline-block;font:700 12.5px/1.6 var(--sans);border:1px solid;border-radius:3px;padding:0 6px;white-space:nowrap}
+.tg.g{color:var(--grn-d);background:var(--grn-t);border-color:#bcd6c6}
+.tg.t{color:var(--amb);background:var(--amb-t);border-color:#e4cfa2}
+.tg.r{color:#2c5a94;background:#e9f0f8;border-color:#bfd0e6}
+.tg.s{color:var(--ink);background:#fff;border-color:var(--rule)}
+.tg.b{color:#6b3fa0;background:#f2ecf8;border-color:#d6c6ea}
+.tg.x{color:var(--red);background:var(--red-t);border-color:#efc0b8;text-decoration:line-through}
+/* 요구서 한 줄 */
+.tbl.rq tr.me td{background:#fffbe6}
+.tbl.rq tr.me td:first-child{box-shadow:inset 3px 0 0 var(--hl)}
+/* 산출식 만들기 */
+.fb-r{display:grid;grid-template-columns:44px minmax(0,1fr) 96px;gap:8px;align-items:center;margin:6px 0}
+.fb-n{font-size:13px;color:var(--muted);font-weight:600}
+.fb-r input{width:100%;border:0;border-bottom:1.5px solid var(--ink);padding:8px 2px;background:transparent;font-size:16px;font-variant-numeric:tabular-nums}
+.fb-r input:focus{outline:0;border-bottom-color:var(--grn);background:#fffdf0}
+.fb-r input[readonly]{color:var(--muted);border-bottom-style:dashed}
+.fb-w{margin:10px 0 0;padding-left:18px;font-size:14px;color:#7a2a20}
+.fb-w li{margin:3px 0}
+/* D-day */
+.dd-o{font:800 20px/1.4 var(--serif);padding:7px 0;color:var(--grn-d)}
+.dd-o.late{color:var(--red)}
+.dd-home{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:-4px 0 12px;padding:8px 12px;border:1.5px dashed var(--grn);border-radius:4px;background:#f5faf7;font-size:14.5px}
+.dd-home b{font:800 18px var(--serif);color:var(--grn-d)}
+.dd-home.late{border-color:var(--red);background:var(--red-t)}
+.dd-home.late b{color:var(--red)}
+.dd-home small{color:var(--muted)}
+.now-sep{margin:0 8px;color:var(--muted)}
+/* 사업 목록 */
+.ad-k{margin-bottom:6px}
+.ad-h{font:700 15px var(--serif);margin:16px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--ink)}
+.ad-i{padding:11px 0;border-bottom:1px solid var(--rule2)}
+.ad-t b{font-size:15.5px}
+.ad-c{font-size:14.5px;margin-top:3px;font-variant-numeric:tabular-nums}
+.ad-m{font-size:12.5px;color:var(--muted);margin-top:2px}
+.ad-st{display:inline-block;margin-left:6px;color:var(--amb);font-weight:700}
+.ad-n{font-size:13.5px;margin-top:5px;padding:5px 9px;background:var(--red-t);border-left:3px solid var(--red);border-radius:2px}
+/* 기준액 계산기 */
+.gtab td,.gtab th{padding:6px 4px}
+.gtab input{width:100%;min-width:44px;border:0;border-bottom:1.5px solid var(--ink);padding:6px 2px;background:transparent;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.gtab input:focus{outline:0;border-bottom-color:var(--grn);background:#fffdf0}
+.bg-c{display:block;font-size:12.5px;color:var(--muted)}
+.lk2{background:none;border:0;padding:0;color:var(--grn-d);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14.5px;text-align:left}
+/* 점검기 */
+.ck-in{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.ck-file{position:relative;overflow:hidden}
+.ck-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ck-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ck-chip{border:1.5px solid var(--rule);background:#fff;border-radius:4px;padding:5px 12px;cursor:pointer;font-size:13.5px;display:flex;gap:6px;align-items:baseline}
+.ck-chip b{font:800 18px var(--serif)}
+.ck-chip.e b{color:var(--red)} .ck-chip.w b{color:var(--amb)} .ck-chip.i b{color:#2c5a94}
+.ck-chip.on{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.ck-lv{display:inline-block;font-size:12px;font-weight:700;border-radius:3px;padding:0 6px;border:1px solid;white-space:nowrap}
+.ck-lv.e{color:var(--red);background:var(--red-t);border-color:#efc0b8}
+.ck-lv.w{color:var(--amb);background:var(--amb-t);border-color:#e4cfa2}
+.ck-lv.i{color:#2c5a94;background:#e9f0f8;border-color:#bfd0e6}
+.ck-t{min-width:600px;font-size:13.5px}
+.ck-d{display:block;font-size:12px;color:var(--muted)}
+.ck-agg h4{margin:4px 0;font-size:14.5px}
+.ck-agg .tbl{font-size:13.5px}
+.rl-i{padding:11px 0;border-bottom:1px solid var(--rule2)}
+.rl-h{font-size:14.5px;color:var(--grn-d)}
+.rl-h b{font:700 15.5px var(--serif);color:var(--ink);margin-right:4px}
+.rl-c{font-size:15px;margin-top:2px}
+.rl-m{font-size:14px;color:var(--muted);margin-top:3px}
+.act{border:1.5px solid var(--ink);border-radius:4px;background:#fff;padding:14px 16px;margin:12px 0 16px}
+.act-h{font:700 18px/1.4 var(--serif);padding-bottom:8px;border-bottom:4px double var(--ink)}
+.act-h b{color:var(--grn-d)}
+.act-k{display:block;font:700 12px var(--sans);color:var(--red);letter-spacing:.2px}
+.act-s{padding:10px 0;border-bottom:1px solid var(--rule2)}
+.act-l{font-weight:700;font-size:14px;margin-bottom:4px}
+.act-l small{font-weight:500;color:var(--muted);margin-left:6px}
+.act-w{font-size:14.5px;line-height:1.55;margin:4px 0}
+.act-w b{color:var(--grn-d)}
+.act-p{color:#3d4b52}
+.act-c{display:inline-block;font-size:12px;font-weight:700;color:var(--amb);background:var(--amb-t);border:1px solid #e4cfa2;border-radius:3px;padding:0 6px;margin-right:6px}
+.act-t{width:100%;border-collapse:collapse;font-size:14.5px}
+.act-t td{padding:5px 0;border-bottom:1px dotted var(--rule);vertical-align:top}
+.act-t td:first-child{width:46%;padding-right:10px}
+.act-t td span{display:block;font-size:12.5px;color:var(--muted)}
+.act-m{font-size:14.5px}
+.act-f{font-size:13.5px;margin-top:5px;color:var(--muted)}
+.act-f code{font-family:inherit;font-variant-numeric:tabular-nums;background:var(--grn-t);padding:1px 6px;border-radius:3px;color:var(--ink)}
+.act-x{font-size:14px;margin-top:10px;padding:8px 11px;background:var(--red-t);border-left:3px solid var(--red);border-radius:2px}
+.act-n{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.act-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.act-chip{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+.act-chip:hover{border-color:var(--grn)}
+.act-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.b-chk{color:#6b4a00;border-color:#e0c46a;background:#fff6cf}
+/* 교부 달력 */
+.pc{border-top:1.5px solid var(--ink);padding-top:6px;margin-top:8px}
+.pc-r{display:grid;grid-template-columns:44px minmax(0,1fr) 78px 96px;gap:8px;align-items:center;font-size:13.5px;padding:3px 0;font-variant-numeric:tabular-nums}
+.pc-m{font-weight:700}
+.pc-t{height:14px;background:var(--rule2)}
+.pc-t i{display:block;height:100%;background:var(--grn)}
+.pc-r.h2 .pc-t i{background:var(--amb)}
+.pc-v,.pc-a{text-align:right}
+.pc-a{color:var(--muted)}
+/* 세부사업 찾기 */
+.bz{padding:11px 0;border-bottom:1px solid var(--rule2)}
+.bz-p{font-size:12.5px;color:var(--grn);font-weight:600}
+.bz-n{font:700 16px/1.4 var(--serif);margin:1px 0 2px}
+.bz-d{font-size:14px}
+.bz-e{font-size:13px;color:var(--muted);margin-top:3px}
+.bz-e span{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-right:6px;color:var(--grn-d);background:#fff}
+/* 단가표 */
+.pr-t tr.pr-h td{background:#f1f4f1;font-weight:700;font-size:13px;color:var(--grn-d)}
+details.bg-ov,details.fc{margin:10px 0;border:1px solid var(--rule);border-radius:4px;padding:8px 12px;background:#fff}
+details.bg-ov summary,details.fc summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--grn-d)}
+@media (max-width:560px){ .pc-r{grid-template-columns:38px minmax(0,1fr) 64px;font-size:12.5px} .pc-a{display:none} }
+.gtab td:first-child,.gtab th:first-child{white-space:nowrap;padding-right:8px}
+@media (max-width:560px){
+ .fr-k{grid-template-columns:1fr} .fb-r{grid-template-columns:36px minmax(0,1fr) 72px}
+ .tscroll .ck-t,.ck-t tbody{display:block;min-width:0}
+ .ck-t tr:first-child{display:none}
+ .ck-t tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}
+ .ck-t td{display:block;border:0;padding:1px 0;text-align:left!important}
+ .ck-t td.n:before{content:"엑셀 ";color:var(--muted);font-size:12px}
+ .ck-t td.n:after{content:"행";color:var(--muted);font-size:12px}
+ .ck-t td:last-child{margin-top:4px}
+}
+
 @media print{.hd,.totop,footer,.pn,.drawer,.dim{display:none!important}body{background:#fff}.card{break-inside:avoid}}
 </style>
 </head>
@@ -536,7 +667,7 @@ footer p{margin:4px 0}
         <h4 class="ft-t">참고한 자료</h4>
         <ul class="ft-list">
           <li>「초·중등교육법」 제30조의2, 제30조의3</li>
-          <li>전남광주통합특별시교육청, 「2027학년도 학교회계 예산편성 기본지침」(2026. 11.)</li>
+          <li>전남광주통합특별시교육청, 「2027학년도 학교회계 예산편성 기본지침」(2026. 11.) — Ⅵ 가산금, Ⅶ 총액배분사업, Ⅷ 권장(자율)사업 목록 및 설명서 포함</li>
           <li>교육부, 「학교현장 자율성 제고를 위한 학교회계 운영 협조 요청」(2026. 3.)</li>
           <li>인사혁신처, 「공무원보수 등의 업무지침」 제9장 공무원여비업무 처리기준</li>
         </ul>
@@ -579,7 +710,10 @@ const I = {
   school:'<path d="M3.5 10L12 5.5l8.5 4.5"/><path d="M5.5 11v7.5h13V11"/><path d="M10 18.5v-4h4v4"/>',
   spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v3.5M16.8 17.8h3.5"/>',
   box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
-  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  sheet:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M4 14h16M10 4v16"/>',
+  list:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/>',
+  check:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 14l2 2 3.5-4"/>'
 };
 const svg = (k)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||'')+'</svg>';
 
@@ -588,6 +722,7 @@ const DOC_URL = 'https://official-document.vercel.app/';
 const docLink = (title,sub)=>`<a class="ext" href="${DOC_URL}" target="_blank" rel="noopener"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></span><span><b>${title}</b><span class="s">${sub}</span></span><span class="ar">새 창</span></a>`;
 const LAW = '<span class="badge b-law">전국 공통</span>';
 const NEW = '<span class="badge b-new">2027 변경</span>';
+const CHK = '<span class="badge b-chk">종전 기준·확인 필요</span>';
 const won = (n)=> (Math.round(n)).toLocaleString('ko-KR')+'원';
 const chun = (n)=> (Math.round(n*10)/10).toLocaleString('ko-KR',{maximumFractionDigits:1})+'천원';
 const esc = (s)=> String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -597,10 +732,13 @@ const PAGES = [
  {id:'basics', title:'학교회계 첫걸음', icon:'book', desc:'학교 돈이 어디서 와서 어디로 가는지', cls:''},
  {id:'calendar', title:'1년 예산 달력', icon:'cal', desc:'이 시기에 점검할 예산 일정', cls:''},
  {id:'teacher', title:'선생님 예산 사용법', icon:'pen', desc:'예산요구서부터 품의·정산까지', cls:''},
+ {id:'request', title:'예산요구서 쓰기', icon:'sheet', desc:'엑셀 한 줄 채우기, 재원 꼬리표, 산출식 만들기', cls:'acc'},
+ {id:'addon', title:'가산금·총액배분·권장사업', icon:'list', desc:'110개 사업의 편성 기준과 쓸 때 조건 찾기', cls:''},
+ {id:'check', title:'요구서 엑셀 점검기', icon:'check', desc:'제출 전에 계산·형식·기준을 자동으로 확인', cls:'blu'},
  {id:'roles', title:'교사·행정실 역할 나누기', icon:'hands', desc:'교육부 협조 요청(2026.3.)으로 보는 증빙', cls:'blu'},
  {id:'judge', title:'상황별 판별기', icon:'compass', desc:'전용? 추경? 성립전예산? 질문에 답하면 안내', cls:'acc'},
  {id:'where', title:'어느 비목에 넣을까?', icon:'box', desc:'자주 쓰는 지출의 예산 과목 찾기', cls:''},
- {id:'calc', title:'계산기 4종', icon:'calc', desc:'강사수당·출장여비·업무추진비·위원회 수당', cls:'acc'},
+ {id:'calc', title:'계산기 5종', icon:'calc', desc:'강사수당·출장여비·업무추진비·위원회 수당·기준액', cls:'acc'},
  {id:'glossary', title:'예산 용어사전', icon:'dict', desc:'예산현액, 순세계잉여금… 쉬운 말로', cls:''},
  {id:'admin', title:'교장·교감 체크리스트', icon:'shield', desc:'예산조정·출납검사·이월·공개 점검', cls:'blu'},
  {id:'example', title:'가상 ○○초 예산 들여다보기', icon:'school', desc:'24학급 학교로 보는 학교운영비와 예산서', cls:''},
@@ -634,7 +772,7 @@ S.basics = [
 <div class="tscroll"><table class="tbl">
 <tr><th>큰 갈래</th><th>무엇</th><th>예</th></tr>
 <tr><td><b>이전수입</b><br>(다른 기관이 주는 돈)</td><td>교육청 전입금, 국고보조금, 지자체 보조금, 학교발전기금 전입금</td><td>학교기본운영비, 무상급식비, 구청 교육경비 보조</td></tr>
-<tr><td><b>자체수입</b></td><td>학부모가 내는 수익자부담수입, 시설 사용료, 이자 등</td><td>현장체험학습비, 방과후학교활동비, 졸업앨범비, 강당 사용료</td></tr>
+<tr><td><b>자체수입</b></td><td><b>사용자부담수입</b>(학부모가 내는 수익자부담경비), 시설 사용료, 이자, 물품 매각대금 등</td><td>현장체험학습비, 방과후학교활동비, 졸업앨범비, 강당 사용료</td></tr>
 <tr><td><b>기타수입</b></td><td>지난해에서 넘어온 돈</td><td>순세계잉여금, 정산대상재원 사용잔액, 이월금</td></tr>
 </table></div>
 <h4>교육청에서 오는 돈은 세 가지예요</h4>
@@ -646,6 +784,20 @@ S.basics = [
 <tr><td><b>목적사업비</b></td><td>사업과 용도가 딱 정해진 돈</td><td>대부분 반납 조건(정산대상)</td></tr>
 </table>
 <div class="note">2027 전남광주 지침에서는 세입 과목도 이 세 가지(학교기본운영비전입금·총액배분사업비전입금·목적사업비전입금)로 나눠 편성해요. ${NEW}</div>`},
+{id:'b-in2', t:'이 돈은 어느 세입 과목으로 받나요?', k:'세입 과목 사용자부담수입 수익자부담 사용료 수수료 폐휴지 폐식용유 매각 법인카드 포인트 변상금 위약금 이자수입 지난년도수입 기부금 학교발전기금 기타공공이전수입 교육경비보조 알리오 교육실습생', h:`
+<div class="tscroll"><table class="tbl">
+<tr><th>이런 돈이 들어오면</th><th>세입 과목</th><th>주의할 점</th></tr>
+<tr><td>현장체험학습비, 방과후학교활동비, 졸업앨범비 등 학부모가 내는 돈</td><td>자체수입 › <b>사용자부담수입</b> ${NEW}</td><td>학운위 심의 필수, 사업별로 구분 편성·관리. 교사가 직접 걷거나 독촉하지 않아요.</td></tr>
+<tr><td>강당·운동장·교실 사용료 (관리비·청소비·전기료 포함)</td><td>행정활동수입 › 사용료및수수료</td><td>실비까지 전액 학교회계 세입. 세입세출외현금·개인계좌로 받으면 안 돼요.</td></tr>
+<tr><td>폐휴지·폐식용유·폐기문서 매각대금, 법인카드 포인트, 변상금·위약금, 매점운영수익금</td><td>기타행정활동수입 › 그 밖의 행정활동수입</td><td>카드 포인트는 현금화해서 세입 처리</td></tr>
+<tr><td>예금 이자 (세입세출외현금 이자 포함)</td><td>기타행정활동수입 › 이자수입</td><td></td></tr>
+<tr><td>못 쓰게 된 물품·도서 매각대금</td><td>행정활동수입 › 자산수입</td><td>불용 결정한 물품만</td></tr>
+<tr><td>지난해 받지 못한 돈을 올해 받음</td><td>지난년도수입</td><td>사용자부담수입이면 그 과목으로</td></tr>
+<tr><td>구청 등 교육경비 보조금, 지자체 지원금</td><td>지방자치단체이전수입</td><td>예정에 없던 돈은 성립전예산 → 다음 추경에 반영</td></tr>
+<tr><td>공공기관(알리오 등록 기관) 지원금, 교육실습생 운영 지원금</td><td>기타이전수입 › 기타공공이전수입</td><td>공공기관이라도 <b>기부금</b>이면 학교발전기금회계</td></tr>
+<tr><td>개인·기업·단체의 기부금</td><td><b>학교회계가 아니에요</b> → 학교발전기금회계</td><td>학운위 의결 후 학교회계로 옮기면 ‘학교발전기금전입금’</td></tr>
+</table></div>
+<div class="note">수익자부담경비가 남으면 순세계잉여금(이월금)으로 넘기지 않고 해당 사용자부담수입 과목에 다시 편성해요. ${LOC}</div>`},
 {id:'b-out', t:'돈은 어디로 나가나요? (세출 8개 정책사업)', k:'세출 정책사업 인적자원 운용 학생복지 교육격차 해소 기본적 교육활동 선택적 교육활동 교육활동 지원 학교 일반운영 학교시설 확충 학교 재무활동', h:`
 <p>학교 예산서의 지출은 전국 공통으로 <b>8개의 큰 서랍(정책사업)</b>으로 나뉘어요. ${LAW}</p>
 <table class="tbl">
@@ -693,12 +845,13 @@ const CAL = [
   'TEXT학교교육계획(내년 교육과정) 기초 작업을 일찍 시작하면 예산에 제대로 반영돼요.']},
  {m:12, sub:'전년도', t:'예산요구서 시즌', items:[
   'TEXT학교장은 지침이 오면 교직원에게 예산편성 <b>사전교육</b>을 해요.',
-  'TEXT선생님·부서별로 <b>예산요구서</b>를 제출해요. (교육과정·학교운영에 필요한 경비)',
+  'TEXT선생님·부서별로 <b>예산요구서</b>를 제출해요. (교육과정·학교운영에 필요한 경비) 엑셀 한 줄 쓰는 법은 ‘예산요구서 쓰기’에 있어요.',
+  'TEXT가산금·총액배분·권장(자율)사업 목록이 함께 와요. 내 사업의 편성 기준액을 확인해요. LOC',
   'TEXT학생·학부모 의견도 수렴해요.',
   'TEXT올해 예산은 <b>집행 잔액 점검</b> — 최종 추경을 준비해요.']},
  {m:1, sub:'', t:'예산조정과 학운위 제출', items:[
   'TEXT교육청이 회계연도 개시 <b>50일 전까지</b> 학교회계전출금 총규모·교부계획을 통보해요.',
-  'TEXT학교는 세입 규모를 확정하고 교직원회의 등으로 <b>예산조정</b>을 해요.',
+  'TEXT학교는 세입 규모를 확정하고 <b>예산(안) 조정협의회</b> 등으로 부서별 요구액을 조정해요. (예: 1월 초)',
   'TEXT회계연도 개시 <b>30일 전까지</b>(1월 말경) 예산안을 학운위에 제출해요.',
   'TEXT학운위원장은 회의 <b>7일 전까지</b> 위원에게 예산안을 통지해요.',
   'TEXT올해 남은 예산은 <b>마지막 추경</b>으로 실제 수입·지출에 맞춰 정리해요.']},
@@ -723,7 +876,8 @@ const CAL = [
   'TEXT교육청 본예산 분석 결과가 학교로 환류돼요. LOC']},
  {m:6, sub:'6~8월', t:'상반기 집행 점검', items:[
   'TEXT학사 일정과 무관한 물품·도서 구입은 <b>상반기 안에</b> 적극 집행해요.',
-  'TEXT결산서는 <b>7월 10일까지</b>(그 전에 확정됐다면 통보일부터 10일 이내) 누리집에 공개해요. LOC',
+  'TEXT확정된 <b>결산서</b>를 학교 누리집에 공개해요. 교육청 재정공개창을 링크했다면 파일을 따로 올리지 않아도 돼요. LOC',
+  'TEXT결산서 공개 시기 ‘7월 10일까지’는 종전 기준이에요. 2027 지침에는 날짜가 없어서 교육청 안내를 확인하세요. CHK',
   'TEXT교육청의 학교회계 결산 분석(재정분석)이 진행돼요. LOC']},
  {m:9, sub:'9~10월', t:'하반기 집행·추경', items:[
   'TEXT2학기 사업 예산을 점검하고 필요하면 추경을 해요.',
@@ -756,7 +910,8 @@ S.teacher = [
 </ul>
 <div class="bad">과학실 운영비 1,000,000원</div>
 <div class="good">· 과학실험 소모품: 15,000원 × 24학급 × 2학기 = 720,000원<br>· 실험기구 수리: 140,000원 × 2회 = 280,000원<br>→ 과학교과운영 1,000천원</div>
-<div class="tip"><b>요구서 잘 쓰는 요령</b>① 작년 같은 사업의 실제 집행액을 행정실이나 K-에듀파인에서 확인하기 ② 물가 인상분 반영하기 ③ 언제 쓸지(학기·월)를 함께 적어 두면 학년말 몰아 쓰기를 막을 수 있어요.</div>`},
+<div class="tip"><b>요구서 잘 쓰는 요령</b>① 작년 같은 사업의 실제 집행액을 행정실이나 K-에듀파인에서 확인하기 ② 물가 인상분 반영하기 ③ 언제 쓸지(학기·월)를 함께 적어 두면 학년말 몰아 쓰기를 막을 수 있어요.</div>
+<p>엑셀 요구서의 칸 하나하나와 재원 꼬리표, 산출식 만들기는 <button class="btn" data-go="request">예산요구서 쓰기</button>에 정리했어요.</p>`},
 {id:'t-flow', t:'돈을 쓰는 순서: 계획 → 품의 → 구매 → 검수 → 지출', k:'집행 절차 품의 지출품의 계약 구매 검수 지출 정산 결과보고 순서 에듀파인', h:`
 {{LANES}}
 <p><button class="btn" data-anchor="t-pumui">품의서 쓰는 법 보기</button></p>
@@ -796,6 +951,9 @@ ${docLink('공문서 작성 가이드에서 품의 예시 보기','공문 쓰는
 <li>정산 내역은 <b>정산 완료 후 30일 이내</b> 학교 누리집에 공개해요. ${LOC}${NEW}</li>
 <li>인솔·지도교사의 여비 같은 학교 관계자 경비는 학부모 돈이 아니라 <b>학교기본운영비 등에서 따로</b> 편성해요.</li>
 </ul>`},
+{id:'t-rule', t:'학교회계 규칙(2027.3.1. 시행)에서 알아 둘 조항', k:'공립학교회계 규칙 지출품의 생략 개산급 5일 정산 영수증 서명 50만원 200만원 공급자 날인 수입 직접 사용 금지 임시출납원 5년 보존', h:`
+<div class="rl"><div class="rl-i"><div class="rl-h"><b>제35조</b> 지출품의 생략</div><div class="rl-c">보수, 월정액 업무추진비, 공공요금·제세공과금, <b>여비</b>, 월정액 용역계약, 월정액 인건비는 지출품의를 생략할 수 있어요.</div><div class="rl-m">→ 출장 여비는 품의 대신 여비 청구로 처리해요.</div></div><div class="rl-i"><div class="rl-h"><b>제43조</b> 개산급</div><div class="rl-c">여비·직책급업무추진비, <b>학급운영비</b>, <b>수련활동비</b>, 사회적 배려 학생 복지사업, 학부모회 활동 등은 미리 어림해 받아 쓸 수 있어요.</div><div class="rl-m">→ 쓴 뒤 <b>5일 이내</b> 정산서와 증빙을 출납원에게 내요. (여비·직책급은 과부족이 없으면 정산서 생략)</div></div><div class="rl-i"><div class="rl-h"><b>제41조</b> 증빙서류</div><div class="rl-c">지출액 <b>50만원 이하</b>는 영수증 도장 대신 서명으로 수령을 확인할 수 있어요.</div><div class="rl-m">→ 소액 강사료 등은 서명으로 충분해요.</div></div><div class="rl-i"><div class="rl-h"><b>제36조</b> 지출원인행위</div><div class="rl-c">계약금액 <b>200만원 이하</b>는 공급자가 날인한 증빙이 있으면 지출결의서 승낙사항의 공급자 날인을 생략할 수 있어요.</div><div class="rl-m">→ 업체에 날인을 따로 받으러 다니지 않아도 돼요.</div></div><div class="rl-i"><div class="rl-h"><b>제6조</b> 수입 직접 사용 금지</div><div class="rl-c">학교회계 수입은 모두 지정 금융기관에 예치하고, 그대로 직접 쓰지 못해요.</div><div class="rl-m">→ 걷은 돈을 바로 물품 구입에 쓰면 안 돼요.</div></div><div class="rl-i"><div class="rl-h"><b>제23조</b> 수익자부담경비</div><div class="rl-c">사업 종료 후 10일 이내 정산, 정산 완료 후 30일 이내 공개</div><div class="rl-m">→ 체험학습이 끝나면 정산 자료를 빨리 넘겨요.</div></div><div class="rl-i"><div class="rl-h"><b>제46조</b> 임시출납원</div><div class="rl-c">수학여행·현장학습 등 업무에 필요하면 학교장이 임시출납원을 임명할 수 있어요.</div><div class="rl-m">→ 현장에서 돈을 다뤄야 하면 미리 임명을 받아요.</div></div></div>
+<div class="note">근거: 「전남광주통합특별시 공립학교회계 규칙」(2027. 3. 1. 시행) ${LOC}${NEW}</div>`},
 {id:'t-dont', t:'이것만은 피하세요', k:'금지 주의 개인계좌 현금 근거 없는 수당 내부결재 인건비성 업무추진비 심야 자택 성금 목적 외 사용 예비비', h:`
 <ul>
 <li><b>개인계좌·현금으로 돈 받기</b> — 학교회계 계좌 이외로 징수하면 안 돼요.</li>
@@ -818,6 +976,66 @@ ${docLink('공문서 작성 가이드에서 품의 예시 보기','공문 쓰는
 <p>학생 교육활동 간식은 <b>교육운영비</b>로, 권장 단가는 1일 4,000원이에요. ${LOC}</p>
 <h4>Q. 교직원 회의 다과는요?</h4>
 <p>회의 다과는 <b>간소하고 검소하게</b>. 간담회 성격이면 업무추진비(1인 4만원 이내), 가산금 ‘교직원회 운영비’의 회의 다과는 교육운영비로도 편성할 수 있어요. ${LOC}</p>`}
+];
+
+/* ── 3-2. 예산요구서 쓰기 ── */
+const CHECK_REQ = [
+ '2027 예산편성 기본지침에서 바뀐 단가·비목을 확인했다',
+ '내가 맡은 사업의 행만 남기고 나머지 행은 지웠다 (학교 안내에 따라)',
+ '전년산출식과 비교해서 늘거나 줄어든 이유를 말할 수 있다',
+ '산출식은 원 단위로 구체적으로 썼다 (단가 × 수량 × 횟수, 끝에 =)',
+ '요구금액은 천원 단위로 맞췄다',
+ '산출내역 끝에 재원 꼬리표([가산금]·[총액배분]·[자체]·[수익자] 등)를 붙였다',
+ '가산금 사업은 교육청 편성 기준액 이상으로 잡았다',
+ '언제 쓸지(학기·월)를 메모해 두었다',
+ '파일 이름을 학교 안내대로 저장했다 (예: 2027회계연도 본예산요구서(이름))',
+ '출력해서 결재를 받았다 (학교에 따라 교장까지 수기결재)',
+ '출력물과 엑셀 파일을 모두 제출했다'
+];
+S.request = [
+{id:'q-flow', t:'본예산 요구서 공지가 오면 이렇게 흘러가요', k:'본예산 요구서 공지 제출 안내 일정 접수 조정협의회 학운위 제출 심의 확정 행정실 마감', h:`
+<p>12월이 되면 행정실에서 <b>“○○회계연도 본예산 요구서 제출 안내”</b>가 와요. 첨부는 보통 <b>예산요구서 엑셀</b>과 <b>가산금·총액배분사업·권장(자율)사업 목록</b>이에요.</p>
+<ol class="steps">
+<li><b>부서별 예산요구서 접수</b>12월 중순 (예: 12. 18.) — 선생님이 내 사업의 산출식을 채워서 내요.</li>
+<li><b>예산(안) 조정협의회</b>1월 초 (예: 1. 5.) — 교육청 교부 규모에 맞춰 부서별 요구액을 조정해요.</li>
+<li><b>예산(안) 확정·학교운영위원회 제출</b>회계연도 개시 30일 전까지 (예: 1. 28.)</li>
+<li><b>학교운영위원회 심의</b>2월, 회계연도 개시 5일 전까지</li>
+<li><b>학교장 확정 → 3월 1일부터 집행</b>확정 후 10일 이내 누리집 공개</li>
+</ol>
+<div class="note">날짜는 한 학교의 2027 본예산 공지 예시예요. 학교마다 달라요. ${LAW}</div>
+<div class="tip"><b>요구서 엑셀은 이미 반쯤 채워져 와요</b>행정실이 「예산편성 기본지침」과 올해 마지막 추경 내용을 반영해서 부서·사업·전년 산출식을 미리 넣어 두는 경우가 많아요. 선생님은 <b>내 사업 행의 산출식(보통 빨간 테두리 칸)</b>을 고치면 돼요.</div>`},
+{id:'q-row', t:'요구서 한 줄 해부', k:'요구서 열 부서명 세부사업명 세부항목명 원가통계비목명 산출내역 산출식 요구금액 사업담당자 전년산출식 전년요구금액 증감 엑셀 칸', h:'{{REQROW}}'},
+{id:'q-tag', t:'재원 꼬리표: [가산금]·[총액배분]·[자체]·[수익자]', k:'재원 꼬리표 가산금 총액배분 자체 수익자 운영비 통합 목적 산출내역 대괄호 재원 표시', h:'{{TAGS}}'},
+{id:'q-build', t:'산출식 만들기', k:'산출식 만들기 계산 단가 수량 횟수 천원 올림 원 단위 복사 붙여넣기 엑셀', h:'{{FORMULA}}'},
+{id:'q-tips', t:'이렇게 쓰면 조정협의회에서 덜 깎여요', k:'요령 팁 1식 총액 편성 증감 사유 천원 올림 비목 나누기 졸업앨범 기준액 이상', h:`
+<h4>① ‘1식’보다 단가 × 수량으로</h4>
+<div class="bad">운영물품구입비 2,000,000원*1식=</div>
+<div class="good">운영물품구입비 50,000원*20개 부서*2회=</div>
+<p style="font-size:14px;color:var(--muted)">교육청이 교부액을 정해서 준 총액배분사업처럼 금액을 그대로 옮기는 경우는 ‘1식’도 써요. 학교 자체 사업은 산출기초를 구체적으로 써야 해요(총액 편성 불가).</p>
+<h4>② 산출식은 원, 요구금액은 천원</h4>
+<div class="good">교직원 결핵검진비 8,130원*30명= <b>243,900원</b> → 요구금액 <b>244,000원</b> (천원 단위로 올림)</div>
+<h4>③ 같은 물건이라도 비목이 다르면 행을 나눠요</h4>
+<div class="good">졸업앨범 제작비(학생 배부용) → <b>학생복지비</b><br>졸업앨범 제작비(학교 보관용) → <b>일반수용비</b></div>
+<h4>④ 전년과 크게 달라졌으면 이유를 적어 두세요</h4>
+<p>요구서에는 <b>전년산출식·전년요구금액·증감</b>이 함께 보여요. 늘어난 항목은 조정협의회에서 이유를 물어요. 학생 수 변화, 단가 인상, 새 활동처럼 한 줄 메모를 준비하세요.</p>
+<h4>⑤ 가산금·총액배분 안의 업무추진비는 ‘목적사업업무추진비’</h4>
+<div class="bad">전문적학습공동체 협의회비[가산금] → 일반업무추진비</div>
+<div class="good">전문적학습공동체 협의회비[가산금] → <b>목적사업업무추진비</b> (지원 총액의 10% 이내)</div>
+<p style="font-size:14px;color:var(--muted)">가산금·총액배분사업비 안에서 쓰는 업무추진비는 목적사업업무추진비로 봐요. 교육청 목적사업은 사업부서 지침이 없으면 업무추진비를 편성할 수 없어요. 행사성 식비는 교육운영비·교직원복지비가 아니라 업무추진비 목에 넣어요. ${LOC}</p>
+<h4>⑥ 가산금 사업은 기준액부터 확인</h4>
+<p>학습준비물(학생 1인 30천원 이상), 현장체험학습비(학생 1인 30천원), 학생자치회(교당 1,300천원)처럼 교육청이 편성 기준을 정한 사업이 있어요. ${LOC} → <button class="btn" data-go="addon">가산금·총액배분·권장사업 찾기</button> <button class="btn" data-go="calc" data-calc="base">우리 학교 기준액 계산</button></p>`},
+{id:'q-price', t:'물품 기준단가표', k:'물품단가 기준단가 책상 의자 프린터 노트북 데스크톱 모니터 태블릿 전자칠판 에어컨 냉난방기 TV 냉장고 사물함 정수물품', h:'{{PRICES}}'},
+{id:'q-kinder', t:'병설유치원·분교 예산은 어디에 넣나요?', k:'병설유치원 분교 편성 위치 유치원교과활동 병설유치원기본운영 유치원방과후과정운영 단일회계', h:`
+<p>병설유치원과 분교는 별도 회계 없이 <b>초등학교 회계 안에서</b> 편성해요.</p>
+<div class="tscroll"><table class="tbl">
+<tr><th>이런 예산은</th><th>정책사업 › 단위사업 › 세부사업</th></tr>
+<tr><td>병설유치원 교과활동 (교재교구, 현장학습 등)</td><td>기본적 교육활동 › 교과 활동 › <b>유치원교과활동</b></td></tr>
+<tr><td>병설유치원 일반 운영 (공공요금, 시설장비 유지 등)</td><td>학교 일반운영 › 학교기관 운영 › <b>병설유치원기본운영</b></td></tr>
+<tr><td>병설유치원 방과후과정</td><td>선택적 교육활동 › 방과후학교 운영 › <b>유치원방과후과정운영</b></td></tr>
+<tr><td>분교</td><td>초등학교의 해당 세부사업에 함께 편성 (현장체험은 ‘분교장현장체험학습’ 등)</td></tr>
+</table></div>
+<div class="note">병설유치원 업무추진비는 <b>교당 기준을 빼고</b> 학급당·교직원 1인당 기준만 적용해요. 그래서 업무추진비 계산기에서는 학급 수·교직원 수에 병설유치원을 더하면 돼요. ${LOC}</div>`},
+{id:'q-submit', t:'제출 전 체크리스트', k:'제출 체크리스트 파일명 수기결재 출력 엑셀 제출 마감 D-day', h:'{{DDAY}}CHECK3'}
 ];
 
 /* ── 4. 역할 나누기 ── */
@@ -864,7 +1082,8 @@ S.judge = [
 <tr><th>절차</th><td>예산총칙에 이용 범위 명시 + 학운위 심의</td><td>학교장 결정 (학운위 심의 불필요)</td></tr>
 </table>
 <div class="warn"><b>할 수 없는 이·전용</b>신규사업을 하려는 목적 · 업무추진비로 옮기기 · 수익자부담수입이나 인건비를 다른 과목으로 옮기기 (다른 비목에서 인건비로 옮기는 것은 가능)</div>
-<div class="note">2027.3.1. 시행 「전남광주통합특별시 공립학교회계 규칙」은 시설비도 전용할 수 있게 하고, 인건비만 전용을 제한해요. ${LOC}${NEW}</div>`},
+<div class="note">2027.3.1. 시행 「전남광주통합특별시 공립학교회계 규칙」은 시설비도 전용할 수 있게 하고, 인건비만 전용을 제한해요. ${LOC}${NEW}</div>
+<ul style="font-size:14.5px"><li><b>회계연도가 끝난 뒤</b>에는 전용할 수 없어요. (규칙 제18조)</li><li>목적사업비·보조금 잔액을 <b>돌려주기(반환) 위한 이용</b>은 학운위 심의를 생략할 수 있어요. (규칙 제17조②)</li><li>이·전용은 예산현액으로 관리하고, 결산서에 이유를 적어 이·전용명세서를 붙여요.</li></ul>`},
 {id:'j-chu', t:'추가경정예산(추경)이 필요한 경우', k:'추가경정예산 추경 편성 요건 유의사항 순세계잉여금 반영 성립전예산 반영', h:`
 <p>처음 예산을 짤 때 예상하지 못한 일이 생기거나, 결산으로 확정된 순세계잉여금을 반영할 때 편성해요. 절차는 본예산과 같아요(학운위 심의 → 확정 → 10일 이내 공개).</p>
 <ul>
@@ -888,7 +1107,8 @@ S.judge = [
 <tr><th>시기</th><td>최종 추경 때</td><td>회계연도 말</td><td>예산 성립 때</td></tr>
 <tr><th>절차</th><td>학운위 심의</td><td>학교장 결정</td><td>학운위 심의</td></tr>
 <tr><th>다시 이월</th><td>사고이월 가능</td><td>불가</td><td>명시이월 불가(최종 연도 사고이월은 가능)</td></tr>
-</table></div>`},
+</table></div>
+<p style="font-size:14.5px">계속비는 해당 회계연도부터 5년 이내가 원칙이지만, 학교장이 필요하다고 보면 <b>학운위 심의를 거쳐 연한을 연장</b>할 수 있어요. (규칙 제19조)</p>`},
 {id:'j-reserve', t:'예비비와 예산 미확정 시 집행', k:'예비비 업무추진비 불가 사용명세서 예산 미확정 전년도 준하여 집행 준예산 인건비 교육비 시설유지비', h:`
 <p><b>예비비</b>는 예측할 수 없는 지출이나 예산 초과 지출에 대비한 최소한의 돈이에요. <b>업무추진비로는 쓸 수 없고</b>, 썼다면 결산 때 예비비 사용명세서를 붙여요.</p>
 <p><b>3월 1일까지 예산이 확정되지 않았다면</b>, 학교장은 전년도 예산에 준해 교직원 인건비, 학교교육에 직접 쓰는 교육비, 시설 유지관리비, 법령상 지급 의무가 있는 경비, 이미 확정된 경비(명시이월비 등)만 집행할 수 있어요. 예산이 확정되면 그 예산으로 집행한 것으로 봐요.</p>`}
@@ -905,7 +1125,7 @@ const WHERE = [
  ['학습준비물','학습준비물','별도 원가통계비목'],
  ['교직원 출장비','여비','공무원 여비 규정 기준, 학부모 등 민간인 여비도 여비'],
  ['장학금, 학생자치활동, 학교안전공제회비, 졸업앨범','학생복지비','학생 정서행동 검사·치료비, 교복 구입도'],
- ['교직원 생일, 스승의 날 행사, 동호회 지원','교직원복지비','생일기념 경비 1인 연 3만원 이하 (전남광주 예시)'],
+ ['교직원 생일, 스승의 날 행사, 동호회 지원','교직원복지비','생일기념 경비 1인 연 3만원 이하. 6개월 이상 계약한 기간제 포함, 봉사직·휴직자 제외, 파견자는 원소속에서 (전남광주 예시)'],
  ['간담회, 격려, 기관운영·사업추진 경비','일반업무추진비','1인 4만원 이내 간담회 (전남광주 예시). 학생·학부모 대상은 교육운영비 가능'],
  ['전기요금, 상하수도료','공공요금','전년도 실소요액 + 인상률 반영해 충분히'],
  ['도시가스, 지역난방, 차량 연료','연료비',''],
@@ -915,7 +1135,21 @@ const WHERE = [
  ['대규모 수선, 설계·감리','시설비','목 C10'],
  ['수목, 소프트웨어 구입(자산)','기타자산취득비','목 C40'],
  ['기간제교원·기간제근로자·공무직 인건비','인건비','4대보험 기관 부담분은 법정부담금'],
- ['일직·숙직비','운영수당','1일·1야 60,000원 (전남광주 예시)']
+ ['일직·숙직비','운영수당','1일·1야 60,000원 (전남광주 예시)'],
+ ['보결 수업비 (교원이 보결할 때)','기타수당','시간당 15,000원 권장. 보결 강사를 쓰면 운영수당·강사비 (전남광주 예시)'],
+ ['방과후·건강체력교실 지도비(교원)','기타수당','외부 강사는 운영수당'],
+ ['정수기 렌탈, 복합기 임차, 수질검사','일반수용비','렌탈·임차료와 각종 검사 수수료'],
+ ['현장체험학습·수학여행 인솔교사 여비','여비','학부모 돈이 아니라 학교 예산으로 편성'],
+ ['졸업앨범 (학생 배부용)','학생복지비','학교 보관용은 일반수용비로 행을 나눠요'],
+ ['교직원 결핵검진, 워크숍','교직원복지비','교직원 결핵검진 1인 8,300원 권장 (전남광주 예시)'],
+ ['목적·가산금·총액배분 사업의 협의회비','목적사업업무추진비','가산금·총액배분 안의 업무추진비도 여기. 사업별 비율 한도 확인 (예: 전문적 학습공동체 10%, 학생맞춤통합지원 20% 이내)'],
+ ['교직원 회식·행사 식사 (행사성 식비)','일반업무추진비','교직원복지비·교육운영비가 아니라 업무추진비 목에 편성'],
+ ['학부모회 운영·지원 경비','교육운영비','학부모회 학교참여 활동비는 개산급 집행 가능 (가산금)'],
+ ['자산이 되는 교구·기자재','비품구입비','소모성 교구·재료는 교육운영비'],
+ ['목적사업비·보조금 남은 돈 돌려주기','반환금','정책사업 ‘학교 재무활동’'],
+ ['구독형 교육용 소프트웨어','교육운영비','사서 자산이 되는 소프트웨어는 기타자산취득비'],
+ ['급식 식재료','급식용식재료비','친환경·Non-GMO·무상·수익자 재원을 나눠 메모'],
+ ['대체인력(늘봄·급식) 인건비','기간제근로자인건비','4대보험 기관 부담분은 기간제근로자법정부담금']
 ];
 S.where = [{id:'w-list', t:'지출별 예산 과목 찾기', k:WHERE.map(r=>r.join(' ')).join(' '), h:''}];
 
@@ -924,7 +1158,8 @@ S.calc = [
  {id:'k-lec', t:'외부강사 수당 계산기', k:'강사수당 강사료 강사비 외부강사 특별강사 일반강사 보조강사 다수인 그룹강사 원고료 파워포인트 30분', h:''},
  {id:'k-trip', t:'출장여비 계산기', k:'출장여비 출장비 여비 근무지내 근무지외 4시간 일비 식비 숙박비 운임 자가용 연료비 유가 연비 통행료 주차료 공용차량', h:''},
  {id:'k-biz', t:'업무추진비 한도 계산기', k:'업무추진비 한도 일반업무추진비 교당 급당 교직원 1인당 학교운영위원 직책급 업무수행경비 간담회', h:''},
- {id:'k-com', t:'위원회 참석수당 계산기', k:'위원회 참석수당 심사 컨설팅 기타수당 외부위원 학교운영위원회 참석 경비 일직 숙직', h:''}
+ {id:'k-com', t:'위원회 참석수당 계산기', k:'위원회 참석수당 심사 컨설팅 기타수당 외부위원 학교운영위원회 참석 경비 일직 숙직', h:''},
+ {id:'k-base', t:'우리 학교 기준액 계산기', k:'기준액 가산금 총액배분 권장 학급 수 학생 수 학습준비물 현장체험 수학여행 생존수영 졸업앨범 학생자치회 전문적학습공동체 기초학력 학급운영비 자율연수비 돌봄교실 이용권', h:''}
 ];
 
 /* ── 8. 용어사전 ── */
@@ -943,7 +1178,7 @@ const GL = [
  ['전용','','같은 정책사업 안에서 단위사업·세부사업·목 사이에 예산을 옮기는 것. 학교장이 결정(인건비 제외).'],
  ['명시이월','','올해 다 못 쓸 것이 예상되는 돈을 미리 예산에 밝혀 다음 해로 넘기는 것. 학운위 심의.'],
  ['사고이월','','계약은 했지만 불가피한 사유로 연도 안에 지출하지 못한 돈을 넘기는 것. 학교장 결정.'],
- ['계속비','','여러 해(최대 5년)에 걸친 사업비를 한꺼번에 정해 두는 것.'],
+ ['계속비','','여러 해(5년 이내)에 걸친 사업비를 한꺼번에 정해 두는 것. 학운위 심의를 거쳐 연한을 연장할 수 있어요.'],
  ['예비비','','예상하지 못한 지출에 대비해 잡아 두는 최소한의 돈. 업무추진비로는 못 써요.'],
  ['불용액','','예산현액 중 쓰지도 않고 이월하지도 않은 돈. 예산현액 − 지출액 − 이월액.'],
  ['집행잔액','','사업을 하고 남은 돈. 반납 조건인 돈은 돌려줘야 해요.'],
@@ -953,7 +1188,15 @@ const GL = [
  ['학교운영비','','교육청이 학교에 주는 운영비. 2027 전남광주: 학교기본운영비(표준운영비+가산금) + 총액배분사업비.'],
  ['학교기본운영비','','용도를 정하지 않고 총액으로 주는 돈. 학교가 계획에 따라 편성해요.'],
  ['표준운영비','','모든 학교에 공통 기준으로 주는 경비. 표준교육비(교당·학급당·학생당 경비) + 건물유지비 + 전기요금 추가 지원 등.'],
- ['가산금','','학교별 특성(규모, 사업 등)을 반영해 더 주는 경비. 2027 전남광주는 기존 통합사업 상당수가 가산금으로 바뀌었어요.'],
+ ['가산금','','개별 학교의 특성(규모, 사업 등)을 반영해 차등 지원하는 경비. 사업 목적을 달성하면 학교 가용재원으로 쓸 수 있고, 필요하면 교육청이 교부액을 조정해요. 2027 전남광주는 기존 통합사업 상당수가 가산금으로 바뀌었어요.','예산요구서에서는 산출내역 끝에 [가산금]으로 표시'],
+ ['권장(자율)사업','','교육청이 학교 자체 예산으로 편성하라고 권장하는 사업. 의무는 아니고 학교장이 재정 여건에 맞게 편성해요.','예: 학급운영비 급당 400천원 이상, 교원 자율연수비 1인 250천원 이상 (전남광주 2027)'],
+ ['재원 꼬리표','','예산요구서 산출내역 끝에 붙이는 [가산금]·[총액배분]·[자체]·[수익자] 같은 표시. 어느 돈으로 쓰는지 알려 줘요.','[통합]은 2026년까지의 옛 이름'],
+ ['예산요구서','','부서·사업 담당자가 다음 해에 필요한 예산을 산출식과 함께 적어 내는 서류. 보통 12월에 엑셀로 받아요.'],
+ ['예산조정협의회','','교육청이 알려 준 세입 규모에 맞춰 부서별 요구액을 조정하는 학교 안 협의. 보통 1월 초.'],
+ ['1식','','‘한 덩어리’라는 뜻의 단위. 산출식에 쓰면 총액 편성이 돼요.','교부액을 그대로 옮기는 경우가 아니면 단가 × 수량으로 풀어 써요'],
+ ['개산급','','금액을 미리 어림해서 먼저 지급하고, 쓴 뒤 5일 이내에 정산서와 증빙을 내는 방식. 여비, 학급운영비, 수련활동비, 학부모회 활동비 등이 대상이에요.','근거: 공립학교회계 규칙 제43조 (여비·직책급업무추진비는 과부족이 없으면 정산서 생략 가능)'],
+ ['사용자부담수입','','학부모 등이 내는 수익자부담경비를 받는 세입 과목(관). 2027년에 ‘학부모부담수입’에서 이름이 바뀌었어요.','급식비·방과후학교활동비·현장체험학습비·졸업앨범비 등'],
+ ['전년산출식','','예산요구서에서 작년에 쓴 산출식. 올해 식과 나란히 보이고, 증감 칸으로 차이를 보여 줘요.'],
  ['총액배분사업비','구 통합사업비','특정 목적은 있지만 총액으로 주는 사업비. 예: 학교무상급식비(2027 전남광주).'],
  ['목적사업비','','사업과 용도가 정해진 교육청 사업비. 대부분 남으면 반납.'],
  ['수익자부담경비','','학부모가 내는 경비. 현장체험학습비, 방과후학교활동비, 졸업앨범비 등. 학운위 심의 필수.'],
@@ -1036,13 +1279,13 @@ S.admin = [
 <div class="tscroll"><table class="tbl">
 <tr><th>무엇</th><th>어디에</th><th>언제</th></tr>
 <tr><td>(추경)예산서</td><td>학교 누리집</td><td>확정 후 10일 이내</td></tr>
-<tr><td>결산서</td><td>학교 누리집</td><td>7월 10일(그 전 확정 시 통보일부터 10일 이내)</td></tr>
+<tr><td>결산서</td><td>학교 누리집</td><td>확정 후 공개 (종전 ‘7월 10일까지’) ${CHK}</td></tr>
 <tr><td>수의계약 내역(100만원 이상)</td><td>교육청 누리집 재정공개(K-에듀파인 자동 연계)</td><td>계약 다음 달 10일까지, 5년간</td></tr>
 <tr><td>업무추진비 사용내역</td><td>교육청 누리집</td><td>월별 (없어도 ‘해당없음’)</td></tr>
 <tr><td>수익자부담경비 정산</td><td>학교 누리집</td><td>사업 종료 후 10일 이내 정산, 정산 후 30일 이내 공개</td></tr>
-<tr><td>신용카드 사용내역(업무추진비 건당 50만원↑, 그 외 100만원↑)</td><td>학교 누리집</td><td>월별</td></tr>
+<tr><td>신용카드 사용내역</td><td>학교 누리집</td><td>월별 (종전 기준: 업무추진비 건당 50만원↑, 그 외 100만원↑) ${CHK}</td></tr>
 </table></div>
-<div class="note">K-에듀파인에서 내려받은 파일은 편집하지 말고 원본 그대로, 총칙 등 구성요소를 모두 포함해 공개해요.</div>`},
+<div class="note">K-에듀파인에서 내려받은 파일은 편집하지 말고 원본 그대로, 총칙 등 구성요소를 모두 포함해 공개해요. 학교 누리집 예·결산서 공개창에 <b>교육청 재정공개창</b>을 링크하면 예·결산서 파일을 따로 올리지 않아도 돼요. ${NEW}<br>‘종전 기준·확인 필요’ 표시는 2027 지침에서 근거 문구를 찾지 못한 항목이에요. 교육청 안내를 확인하세요.</div>`},
 {id:'a-biz', t:'업무추진비 집행 원칙', k:'업무추진비 신용카드 원칙 심야 자택 현금 축의 부의 50만원 상대방 간담회 40000 성금 직책급 업무수행경비 250000 4000', h:`
 <ul>
 <li>접대성 경비·물품 구매는 <b>신용카드(현금영수증카드) 사용이 원칙</b>이에요.</li>
@@ -1060,7 +1303,11 @@ S.admin = [
 <li>신용카드 발급·재발급·폐기 이력을 관리하고, 출납원 인계인수 때 꼭 확인해요.</li>
 <li>공공요금·유류비 등으로 생긴 <b>카드 포인트는 학교회계 자체재원</b>으로(현금화해 세입 처리).</li>
 <li>학교시설 사용료(관리비·청소비·전기료 포함)는 반드시 학교회계 세입으로 처리해요.</li>
+<li>출납원은 받은 돈을 <b>수납일 다음 날까지</b> 지정 금융기관에 넣어요(학교 소재지에 지정 금융기관이 없으면 5일 이내). (규칙 제32조)</li>
+<li>장부와 증빙서류는 <b>5년간 보존</b>해요. 전자적으로 생성된 장부는 전자적으로 보관할 수 있어요. (규칙 제52·53조)</li>
+<li>신설학교는 학운위 구성 전에도 예산을 편성·집행하고, 구성 후 보고해요. (규칙 제8조)</li>
 </ul>`},
+{id:'a-facil', t:'시설 개축·보수 단가 참고', k:'시설단가 교실개축 화장실중수 창호보수 천장보수 바닥보수 도장 철거 석면 누수', h:`<p>시설 사업을 계획할 때 쓰는 2027 예산편성 기준단가예요.</p>{{FACIL}}`},
 {id:'a-eval', t:'재정운용평가와 교육청 지원', k:'재정운용평가 인센티브 20교 1000만원 컨설팅 1교1회계 레드마크제 그린시그널 본예산 분석 결산 분석 재정분석', h:`
 <p>${LOC}</p>
 <ul>
@@ -1092,6 +1339,7 @@ S.example = [
 <tr><td>일반수용비</td><td class="n">600</td><td>실험기구 수리: 150,000원 × 4회 = 600,000원</td></tr>
 </table></div>
 <p>세부사업 ‘과학교과운영’은 정책사업 ‘기본적 교육활동’ → 단위사업 ‘교과 활동’ 아래에 있어요. 실험 재료 예산이 모자라도 같은 세부사업의 다른 비목으로 옮기는 것은 <b>전용</b>이라 학교장 결정으로 할 수 있어요.</p>`},
+{id:'e-pay', t:'학교운영비는 언제 얼마씩 들어오나요?', k:'교부 시기 교부율 월별 3월 20% 송금 15일 조정교부 상반기 67% 하반기 33% 1~2월', h:'{{PAYCAL}}'},
 {id:'e-biz', t:'○○초 업무추진비 한도', k:'업무추진비 한도 예시 계산', h:`
 <table class="tbl">
 <tr><td>기본(교당)</td><td class="n">4,000,000원</td></tr>
@@ -1119,7 +1367,7 @@ S.changes = [
 <ul>
 <li>2026 통합사업 중 <b>38개 사업이 가산금으로</b> 전환 (수학여행비 및 현장체험학습 지원, 학교화장실문화개선, 공기정화장치 유지관리비, 배움터지킴이 활동비, 공기청정기 임차비 등)</li>
 <li>목적사업비에서 <b>총액배분사업으로 6개</b> 전환 (학교무상급식비, 학교노후 정보화기기 교체, 학교운동부 육성학교 훈련비, 시설관리직 대체 운영비, 학생맞춤형통합지원 운영비 등)</li>
-<li>가산금·총액배분사업 합계 <b>65개</b>, 권장(자율)사업 <b>43개</b> (민원면담실 환경 구축비, 기후위기 비상행동 실천단 운영비 폐지)</li>
+<li>가산금 <b>51개</b> + 총액배분사업 <b>14개</b> = <b>65개</b>, 권장(자율)사업 <b>43개</b> → 하나하나는 <button class="btn" data-go="addon">사업 목록</button>에서 찾아보세요<br><span style="font-size:14px;color:var(--muted)">가산금 51 = 유지 9 + 신규 1 + 총액배분(구 통합사업)에서 전환 38 + 목적사업에서 전환 3 · 총액배분 14 = 유지 8 + 목적사업에서 전환 6</span></li>
 <li>학교무상급식비 등 총액배분사업은 교부액 조정과 필요 시 사업부서에서 정산·반납을 추진해요.</li>
 </ul>`},
 {id:'n-biz', t:'업무추진비 통합·한도 상향', k:'업무추진비 통합 일반업무추진비 80000 90000 인상', h:`
@@ -1128,12 +1376,15 @@ S.changes = [
 <ul>
 <li>학생자치회 운영비 지원: 1,000천원 → <b>1,300천원</b></li>
 <li>학교폭력 예방프로그램 운영: 1,000천원 → <b>1,400천원</b></li>
+<li>고등학교 무상교과서비: 1인당 200천원 → <b>231천원</b></li>
+<li>학급운영비(권장·자율): 급당 300천원 이상 → <b>400천원 이상</b></li>
 <li>교육강사수당 등 예산편성 기준단가를 전남·광주 통합으로 단일화</li>
 </ul>`},
 {id:'n-etc', t:'그 밖의 변경', k:'세입과목 세분화 정보공개 30일 재정운용평가 인센티브 조정교부 5월 10월 67% 33% 공립학교회계 규칙 시설비 전용 공급자 날인 전자문서 편철 생략', h:`
 <ul>
 <li><b>세입과목 세분화</b>: 교육비특별회계전입금을 학교기본운영비·총액배분사업비·목적사업비 전입금으로 나눠 편성</li>
-<li><b>정보공개</b>: 수익자부담경비 정산내역 공개 기한 10일 → <b>30일</b> 이내</li>
+<li><b>세입 과목 이름</b>: 자체수입 아래 ‘학부모부담수입’ → <b>‘사용자부담수입’</b></li>
+<li><b>정보공개</b>: 수익자부담경비 정산내역 공개 기한 10일 → <b>30일</b> 이내, 학교 누리집에 교육청 재정공개창을 링크하면 예·결산서 수기 탑재 생략 가능</li>
 <li><b>재정운용평가 인센티브</b>: 우수학교 20교, 교당 500만원 → <b>1,000만원</b></li>
 <li><b>학교운영비 조정교부</b>: 5월·9월 → <b>5월·10월</b>, 상반기(3~8월) 교부비율 77% → 67%, 하반기(9~12월) 23% → 33%</li>
 <li><b>전남광주통합특별시 공립학교회계 규칙 시행(2027.3.1.)</b>: 시설비도 전용 가능(인건비만 제한), 200만원 이하 계약은 승낙사항 중 공급자 날인 생략 가능, 전자적으로 생성된 지출증빙(G2B·S2B 등)은 K-에듀파인 첨부 시 출력·편철 생략 가능</li>
@@ -1181,7 +1432,7 @@ const JT = {
 };
 const JR = {
  jeonyong:['전용으로 처리하세요','같은 정책사업 안에서 단위사업·세부사업·목 사이에 옮기는 것은 <b>전용</b>이에요. 학교장이 결정하고 학운위 심의는 필요 없어요. 행정실에 전용 요청 후, 결산 때 이·전용명세서를 붙여요.','j-move'],
- iyong:['이용으로 처리하세요','다른 정책사업으로 옮기는 것은 <b>이용</b>이에요. <b>예산총칙에 이용 범위가 명시</b>되어 있어야 하고, <b>학운위 심의</b>를 거쳐야 해요. 총칙에 조항이 없다면 추경으로 처리해요.','j-move'],
+ iyong:['이용으로 처리하세요','다른 정책사업으로 옮기는 것은 <b>이용</b>이에요. <b>예산총칙에 이용 범위가 명시</b>되어 있어야 하고, <b>학운위 심의</b>를 거쳐야 해요. 총칙에 조항이 없다면 추경으로 처리해요. 단, 목적사업비·보조금 잔액을 <b>반환하기 위한 이용</b>은 학운위 심의를 생략할 수 있어요(규칙 제17조②).','j-move'],
  no_personnel:['인건비는 다른 비목으로 옮길 수 없어요','인건비를 다른 과목으로 이·전용하는 것은 제한돼요. (반대로 다른 비목에서 인건비로 옮기는 것은 가능) 꼭 필요하면 <b>추경</b>을 검토하세요.','j-move'],
  no_biz:['업무추진비로는 옮길 수 없어요','업무추진비로의 이·전용은 제한돼요. 예비비도 업무추진비로 쓸 수 없어요. 꼭 필요하면 한도 안에서 <b>추경</b>으로 편성해요.','j-move'],
  no_benefit:['수익자부담수입은 다른 용도로 못 써요','학부모가 낸 돈은 해당 사업에만 쓰고, 끝나면 10일 이내 정산해 남은 돈을 돌려줘요.','t-benefit'],
@@ -1195,7 +1446,7 @@ const JR = {
  benefit_first:['먼저 학운위 심의를 받으세요','심의를 거치지 않은 수익자부담경비는 성립전예산으로도 쓸 수 없어요. 사업계획과 학부모 부담액을 학운위에 먼저 올려요.','t-benefit'],
  sago:['사고이월 대상이에요','연도 안에 지출원인행위(계약)를 했지만 불가피한 사유로 지출하지 못한 경비는 <b>학교장 결정</b>으로 회계연도 말에 사고이월해요. 사고이월한 돈은 다시 사고이월할 수 없어요.','j-carry'],
  myeongsi:['명시이월을 검토하세요','올해 안에 지출을 끝내지 못할 것이 예상되면 <b>최종 추경 때 명시이월비로 밝혀 학운위 심의</b>를 받아요. 꼭 필요한 것이 아니라면 최종 추경으로 감액해 불용을 줄이는 게 좋아요(이월·불용이 많으면 다음 해 학교운영비 감액 가능).','j-carry'],
- gyesok:['계속비로 처리해요','사업 완성에 여러 해가 걸리면 예산 성립 때 계속비(최대 5년)로 정하고 학운위 심의를 받아요.','j-carry'],
+ gyesok:['계속비로 처리해요','사업 완성에 여러 해가 걸리면 예산 성립 때 계속비(5년 이내)로 정하고 학운위 심의를 받아요. 필요하면 학운위 심의로 연한을 연장할 수 있어요.','j-carry'],
  final_chu:['최종 추경으로 정리하세요','실제 수입·지출에 맞춘 최종 추경으로 남는 예산을 감액하거나 필요한 곳에 다시 편성해요. 회계연도(2월 말) 이후에는 추경을 할 수 없어요.','j-chu'],
  reserve:['예비비를 쓸 수 있어요','예측할 수 없는 지출이나 예산 초과 지출에는 예비비를 쓸 수 있어요. 단, <b>업무추진비로는 쓸 수 없고</b>, 결산 때 예비비 사용명세서를 붙여요.','j-reserve'],
  prebudget:['전년도 예산에 준해 꼭 필요한 경비만 집행해요','학운위 심의 지연 등으로 예산이 확정되지 않았으면 인건비, 학교교육에 직접 쓰는 교육비, 시설 유지관리비, 법령상 지급 의무 경비, 이미 확정된 경비(명시이월비 등)만 집행할 수 있어요.','j-reserve']
@@ -1348,10 +1599,12 @@ W.DRAWERS = ()=>`<div class="dw"><div class="dw1"><span class="dw-l">정책사�
 
 /* 7. 자유도 띠 */
 W.FREEDOM = ()=>`<div class="fr"><div class="fr-bar"></div><div class="fr-k">
- <div><b>학교기본운영비</b><span>용도를 학교가 정함</span><em>남으면 학교 돈</em></div>
- <div><b>총액배분사업비</b><span>목적은 있고 총액으로</span><em>사업에 따라 정산·반납</em></div>
+ <div><b>표준운영비</b><span>기본운영비 ①<br>용도를 학교가 정함</span><em>남으면 학교 돈</em></div>
+ <div><b>가산금</b><span>기본운영비 ②<br>학교 특성·사업별 기준</span><em>목적 달성 후 학교 가용재원</em></div>
+ <div><b>총액배분사업비</b><span>목적은 있고 총액으로</span><em>사업마다 정산·반납 다름</em></div>
  <div><b>목적사업비</b><span>사업·용도 지정</span><em class="r">남으면 반납</em></div></div>
- <div class="fr-ax"><span>학교 재량 많음</span><span>정해진 대로</span></div></div>`;
+ <div class="fr-ax"><span>학교 재량 많음</span><span>정해진 대로</span></div></div>
+ <p class="ig-cap">가산금·총액배분사업 하나하나의 기준과 정산·반납 여부는 <button class="btn" data-go="addon">사업 목록</button>에서 볼 수 있어요. ${LOC}</p>`;
 
 /* 8. 이월 타임라인 */
 W.CARRYLINE = ()=>`<div class="cy"><div class="cy-ax"><span style="left:0">3월</span><span class="cy-hm" style="left:41%">9월</span><span class="cy-hm" style="left:68%">최종 추경</span><span class="cy-end" style="left:86%;transform:translateX(-50%)">2월 말</span><span class="cy-hm" style="right:0">다음 해</span></div>
@@ -1360,15 +1613,17 @@ W.CARRYLINE = ()=>`<div class="cy"><div class="cy-ax"><span style="left:0">3월<
  <div class="cy-r"><span class="cy-l">계속비</span><span class="cy-t"><i class="bar long" style="left:0;width:100%"></i><i class="dot s" style="left:0"></i></span><span class="cy-n">처음부터 여러 해(최대 5년) 사업으로 정함 · 학운위 심의</span></div></div>`;
 
 /* 9. 학교운영비 막대 + 학생 수 */
-W.RUNBAR = ()=>`<div class="rb"><div class="fld"><label class="l" for="rbN">학생 수 <b id="rbNv">550</b>명</label><input type="range" id="rbN" min="200" max="1200" step="10" value="550"></div>
+W.RUNBAR = ()=>`<div class="rb"><div class="row2"><div class="fld"><label class="l" for="rbC">학급 수 <b id="rbCv">24</b>학급</label><input type="range" id="rbC" min="6" max="60" step="1" value="24"></div><div class="fld"><label class="l" for="rbN">학생 수 <b id="rbNv">550</b>명</label><input type="range" id="rbN" min="100" max="1500" step="10" value="550"></div></div>
 <div class="rb-bar" id="rbBar"></div><div class="rb-key" id="rbKey"></div><div class="rb-tot" id="rbTot"></div></div>`;
 function drawRun(){
   const n = +document.getElementById('rbN').value; document.getElementById('rbNv').textContent = n;
-  const parts = [['교당경비',220869,'#1D2A36'],['학급당경비',2839.6*24,'#2E6A50'],['학생당경비',128*n,'#C98A1E'],['건물유지비',27120,'#7FA58F'],['전기요금 추가',15528,'#A9BFB1'],['장기재직휴가 수업지원',800,'#CADBCF']];
-  const tot = parts.reduce((a,b)=>a+b[1],0), MAX = 220869+68150.4+128*1200+27120+15528+800;
+  const cl = +document.getElementById('rbC').value; document.getElementById('rbCv').textContent = cl;
+  const R = stdRunCalc(cl,n,8000,2.1);
+  const parts = [['교당경비',R.k,'#1D2A36'],['학급당경비',R.gr,'#2E6A50'],['학생당경비',R.st,'#C98A1E'],['건물유지비',R.bld,'#7FA58F'],['전기요금 추가',R.el,'#A9BFB1'],['장기재직휴가 수업지원',R.lv,'#CADBCF']];
+  const tot = R.tot, MAX = stdRunCalc(60,1500,8000,2.1).tot;
   document.getElementById('rbBar').innerHTML = `<div style="width:${tot/MAX*100}%">`+parts.map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}" title="${p[0]}"></i>`).join('')+'</div>';
   document.getElementById('rbKey').innerHTML = parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} <b>${ok(p[1])}</b></span>`).join('');
-  document.getElementById('rbTot').innerHTML = `표준운영비 <b>${ok(tot)}천원</b> <span>학생 1명당 128천원씩 늘어요</span>`;
+  document.getElementById('rbTot').innerHTML = `표준운영비 <b>${ok(tot)}천원</b> <span>학생 1명당 128천원, 학급 1개당 학급당경비 2,839.6천원과 교당경비 구간 차이만큼 늘어요 (연면적 8,000㎡·준공 25년 가정)</span>`;
 }
 
 /* 10. 구조 전후 */
@@ -1382,7 +1637,7 @@ W.RATIO = ()=>`<div class="ra">${[['2026','5월·9월',77,23],['2027','5월·10�
 /* 12. 공개 달력 */
 W.OPENCAL = ()=>{
   const ms = [3,4,5,6,7,8,9,10,11,12,1,2];
-  const rows = [['예산서',[3],'확정 후 10일'],['추경 예산서',[],'확정 후 10일, 수시','~'],['결산서',[7],'7월 10일까지'],['업무추진비 사용내역',ms,'매월'],['신용카드 사용내역',ms,'매월'],['수의계약 내역',ms,'다음 달 10일까지'],['수익자부담 정산',[],'사업 종료 후 10일 정산 + 30일 공개','~']];
+  const rows = [['예산서',[3],'확정 후 10일'],['추경 예산서',[],'확정 후 10일, 수시','~'],['결산서',[],'확정 후 공개 (시기 확인 필요)','~'],['업무추진비 사용내역',ms,'매월'],['신용카드 사용내역',ms,'매월'],['수의계약 내역',ms,'다음 달 10일까지'],['수익자부담 정산',[],'사업 종료 후 10일 정산 + 30일 공개','~']];
   return `<div class="oc tscroll"><table class="oc-t"><tr><th></th>${ms.map(m=>`<th>${m}</th>`).join('')}</tr>`
    + rows.map(r=>`<tr><th>${r[0]}<small>${r[2]}</small></th>${ms.map(m=>`<td>${r[3]?'<i class="w"></i>':r[1].includes(m)?'<i></i>':''}</td>`).join('')}</tr>`).join('')
    + `</table></div><p class="ig-cap">■ 정해진 달 · 물결 줄은 확정·사업 종료 때마다 수시로 공개 ${LOC}</p>`;
@@ -1394,13 +1649,726 @@ W.TRIPFLOW = ()=>`<div class="tf"><div class="tf-q">출장지가 같은 시·군
 <p class="ig-cap">누르면 아래 계산기의 출장 종류가 바뀌어요. 경우에 따라 소속기관장이 판단할 수 있어요.</p></div>`;
 
 
+/* 18. 학교운영비 월별 교부 */
+W.PAYCAL = ()=>`<div class="fld"><label class="l" for="pcA">3~12월 학교운영비 산출액 (천원)</label><input type="number" id="pcA" min="0" value="766667" inputmode="numeric"><div class="h">가상 ○○초: (학교기본운영비 440,000 + 총액배분 480,000) × 10/12 로 넣었어요.</div></div><div id="pcOut"></div>`;
+function drawPay(){
+  const A = Math.max(0,num('pcA')), mx = Math.max(...PAY_RATE.map(r=>r[1]));
+  let cum = 0;
+  document.getElementById('pcOut').innerHTML = `<div class="pc">${PAY_RATE.map(r=>{ cum += r[1]; return `<div class="pc-r ${r[0]<=8?'h1':'h2'}"><span class="pc-m">${r[0]}월</span><span class="pc-t"><i style="width:${r[1]/mx*100}%"></i></span><span class="pc-v">${r[1]}%${r[0]===12?' (잔액)':''}</span><span class="pc-a">${chun(A*r[1]/100)}</span></div>`; }).join('')}</div>
+  <div class="ra-t" style="margin-top:10px"><i style="width:67%">3~8월 67%</i><i class="h2" style="width:33%">9~12월 33%</i></div>
+  <p class="ig-cap">1~2월분은 전년도 1~2월 교부액과 같게 주고 차액은 3~12월에 나눠 줘요. 3월은 회계연도 시작에 맞춰, 그 외 달은 매월 15일경 송금해요. 4.1.자 학급·학생 수와 이월·불용액 등을 반영한 조정교부는 5월·10월에 있어요. ${LOC}</p>`;
+}
+/* 19. 물품단가 */
+W.PRICES = ()=>`<div class="fld"><input type="text" id="prQ" placeholder="예: 노트북, 프린터, 책상, 전자칠판" aria-label="물품 찾기"></div><div id="prBox"></div>
+<p class="ig-cap">단위: 천원. 2027 예산편성 기준단가(제3장 9. 물품단가)예요. 정수물품은 새로 살 때 반드시 정수 배정을 받은 뒤 요구해요. ${LOC}</p>`;
+function initPrices(){
+  const inp = document.getElementById('prQ'), box = document.getElementById('prBox');
+  const draw = ()=>{
+    const toks = expand(inp.value.trim());
+    const rows = PRICE.filter(r=>!toks.length || toks.every(g=>g.some(t=>(r[0]+' '+r[1]+' '+r[2]).includes(t))));
+    let last = '';
+    box.innerHTML = rows.length? `<div class="tscroll"><table class="tbl pr-t"><tr><th>품명</th><th>규격</th><th class="n">단가(천원)</th></tr>${rows.map(r=>{ const h = r[0]!==last? `<tr class="pr-h"><td colspan="3">${r[0]}</td></tr>`:''; last = r[0]; return h+`<tr><td>${hlText(r[1],toks)}${r[5]?` <span class="badge b-loc">${r[5]}</span>`:''}</td><td>${hlText(r[2]||'—',toks)}</td><td class="n">${r[3].toLocaleString('ko-KR')}</td></tr>`; }).join('')}</table></div>` : '<div class="empty">찾는 물품이 없어요.</div>';
+  };
+  inp.addEventListener('input',draw); draw();
+}
+W.FACIL = ()=>`<details class="fc"><summary>개축·보수 시설단가 펼쳐 보기 (${FACIL.length}개)</summary><div class="tscroll"><table class="tbl"><tr><th>공종</th><th>기준</th><th class="n">단가(천원)</th></tr>${FACIL.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td class="n">${f[2].toLocaleString('ko-KR')}</td></tr>`).join('')}</table></div>
+<p class="ig-cap">육지 단가예요. 도서 지역은 가 35%·나 25%·다 15%·라 5% 가산(설계·감리비 제외). 실제 공사비는 설계·견적으로 정해요. ${LOC}</p></details>`;
+
+/* 14. 요구서 한 줄 해부 */
+W.REQROW = ()=>{
+  const cols = [
+   ['부서명','교육과정운영팀','내 사업이 속한 부서','행정실'],
+   ['세부사업명','현장체험학습활동','예산서의 기본 단위(작은 서랍)','행정실'],
+   ['세부항목명','현장학습','품의할 때 고르는 단위','행정실'],
+   ['원가통계비목명','교육운영비','돈의 성질. 비목이 다르면 행을 나눠요','행정실·선생님'],
+   ['산출내역','현장체험학습비[가산금]','무엇에 쓰는지 + 재원 꼬리표','선생님'],
+   ['산출식','30,000원*550명*1회=','단가 × 수량 × 횟수, 원 단위','선생님'],
+   ['요구금액','16,500,000','산출식 계산값. 예산서에는 천원 단위','자동·선생님'],
+   ['사업담당자','(내 이름)','품의하고 결과를 확인할 사람','선생님'],
+   ['전년산출식','30,000원*540명*1회=','작년에 쓴 식. 고칠 때 참고','행정실'],
+   ['전년요구금액','16,200,000','작년 요구액','행정실'],
+   ['증감','300,000','올해 − 작년. 크면 사유를 준비','자동']
+  ];
+  return `<div class="tscroll"><table class="tbl rq"><tr><th>칸</th><th>예시</th><th>뜻</th><th>주로 채우는 사람</th></tr>${cols.map((c,i)=>`<tr class="${c[3].indexOf('선생님')===0?'me':''}"><td><b>${i+1}. ${c[0]}</b></td><td class="mono">${esc(c[1])}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</table></div>
+  <p class="ig-cap">진하게 칠한 줄이 선생님이 주로 고치는 칸이에요. 1~3번은 ‘정책 → 단위 → 세부사업 → 세부항목’ 서랍 구조와 같아요. 예시는 가상 숫자예요.</p>`;
+};
+
+/* 15. 재원 꼬리표 */
+W.TAGS = ()=>`<div class="tscroll"><table class="tbl">
+<tr><th>꼬리표</th><th>어떤 돈</th><th>남으면?</th><th>편성할 때</th></tr>
+<tr><td><span class="tg g">[가산금]</span></td><td>학교기본운영비 중 가산금. 교육청이 학교별 특성·사업을 반영해 더 주는 돈</td><td>사업 목적을 이루면 학교 가용재원으로 쓸 수 있어요(필요시 교부액 조정)</td><td>교육청 편성 기준액 이상으로. 학습준비물·현장체험학습비 등</td></tr>
+<tr><td><span class="tg t">[총액배분]</span></td><td>총액배분사업비. 목적은 있지만 총액으로 주는 돈</td><td>사업마다 달라요. 급식비·정보화기기는 정산·반납, 학생맞춤통합지원은 정산만</td><td>교부 기준대로. 사업부서 지침(업무추진비 비율 등) 확인</td></tr>
+<tr><td><span class="tg s">[자체]</span> <span class="tg s">[운영비]</span></td><td>표준운영비, 순세계잉여금 등 학교가 용도를 정하는 돈</td><td>학교 돈(다음 해 순세계잉여금)</td><td>직접교육비 먼저, 산출기초는 구체적으로</td></tr>
+<tr><td><span class="tg b">[수익자]</span></td><td>학부모가 내는 돈 (현장체험학습비, 방과후, 간식비 등)</td><td>사업 끝나고 10일 이내 정산해서 돌려줘요</td><td>학운위 심의 필수, 다른 용도 사용 불가</td></tr>
+<tr><td><span class="tg r">[목적]</span></td><td>목적사업비 (사업·용도가 정해진 돈)</td><td>대부분 반납</td><td>보통 본예산이 아니라 교부될 때 추경·성립전예산으로</td></tr>
+<tr><td><span class="tg x">[통합]</span></td><td>옛 이름. 2026년까지의 ‘통합사업비’</td><td>—</td><td>2027년에는 <b>[가산금]</b> 또는 <b>[총액배분]</b>으로 바꿔 적어요 ${NEW}</td></tr>
+</table></div>
+<div class="note">꼬리표 글자는 학교마다 조금씩 달라요(예: [가산금] 대신 [기본운영비-가산금]). 한 줄에 재원이 섞이면 <b>[수익자+운영비]</b>처럼 적고 금액 구성을 옆 칸에 메모해요. 어느 사업이 가산금인지 총액배분인지는 <button class="btn" data-go="addon">사업 목록</button>에서 찾아보세요. ${LOC}</div>`;
+
+/* 16. 산출식 만들기 */
+const HINT = [
+ [/학습준비물/,30000,'학습준비물은 학생 1인당 30천원 이상 (가산금 기준)','min',1],
+ [/자율연수/,250000,'교원 자율연수비는 1인당 250천원 이상 권장','min',1],
+ [/학급운영비/,400000,'학급운영비는 급당 400천원 이상 권장','min',1],
+ [/보결/,15000,'보결 수업비는 시간당 15천원 (보결 강사는 21~25천원)','eq',0],
+ [/간담회|협의회비/,40000,'간담회·협의회는 1인 40천원 이내','max',1],
+ [/생일/,30000,'교직원 생일기념 경비는 1인 연 30천원 이하','max',1],
+ [/식비|중식|석식/,9000,'학생·학부모 식비는 1식 9천원 권장','max',0],
+ [/간식/,4000,'학생·학부모 간식은 1일 4천원 권장','max',0],
+ [/원고료/,20000,'원고료는 A4 매당 20천원','max',0],
+ [/현장체험/,30000,'가산금 현장체험학습비는 학생 1인 30천원','info',0],
+ [/수학여행/,150000,'가산금 수학여행비는 초 1개 학년 학생 1인 150천원','info',0],
+ [/졸업앨범/,60000,'가산금 졸업앨범비는 학생 1인 60천원','info',0],
+ [/참석수당/,100000,'외부위원 참석수당 100천원 (2시간 이상 50천원 추가)','info',0],
+ [/일직|숙직/,60000,'일직·숙직비 1일·1야 60천원','info',0]
+];
+let FB = [{v:30000,u:'원'},{v:550,u:'명'},{v:1,u:'회'}];
+W.FORMULA = ()=>`<div class="fb">
+ <div class="row2"><div class="fld"><label class="l" for="fbName">산출내역 (무엇에 쓰나요)</label><input type="text" id="fbName" value="현장체험학습비"></div>
+ <div class="fld"><label class="l" for="fbTag">재원 꼬리표</label><select id="fbTag"><option value="">(붙이지 않음)</option><option selected>가산금</option><option>총액배분</option><option>자체</option><option>수익자</option><option>운영비</option></select></div></div>
+ <div class="fld"><label class="l" for="fbPick">물품단가표에서 고르기 (선택)</label><select id="fbPick"><option value="">— 직접 입력 —</option>${PRICE.map((p,i)=>`<option value="${i}">${esc(p[1])}${p[2]?' · '+esc(p[2]):''} — ${p[3].toLocaleString('ko-KR')}천원</option>`).join('')}</select><div class="h">고르면 품명과 기준단가가 들어가요. 산출내역은 고쳐 써도 돼요.</div></div>
+ <div class="fld" style="margin-bottom:4px"><span class="l" style="display:block;font-weight:600;font-size:14.5px">곱할 항목 (단가 → 수량 → 횟수 순서)</span></div>
+ <div id="fbRows"></div>
+ <div class="jbtns" style="margin-top:6px"><button class="btn" id="fbAdd" type="button">+ 항목 추가</button><button class="btn" id="fbDel" type="button">− 마지막 항목 빼기</button></div>
+ <div class="out" id="fbOut"></div>
+ <p class="ig-cap">단위 칸에는 원, 명, 학급, 회, 개월, 시간처럼 적어요. 만든 식은 ‘복사’를 눌러 엑셀 산출식 칸에 붙여 넣으세요.</p></div>`;
+function fbDrawRows(){
+  const box = document.getElementById('fbRows'); if(!box) return;
+  box.innerHTML = FB.map((f,i)=>`<div class="fb-r"><span class="fb-n">${i===0?'단가':(i===1?'수량':'×')}</span><input type="number" inputmode="decimal" data-fv="${i}" value="${f.v}" aria-label="${i+1}번째 값"><input type="text" data-fu="${i}" value="${esc(f.u)}" aria-label="${i+1}번째 단위" ${i===0?'readonly':''}></div>`).join('');
+  box.querySelectorAll('[data-fv]').forEach(el=>el.addEventListener('input',()=>{FB[+el.dataset.fv].v = parseFloat(el.value)||0; fbCalc();}));
+  box.querySelectorAll('[data-fu]').forEach(el=>el.addEventListener('input',()=>{FB[+el.dataset.fu].u = el.value.trim(); fbCalc();}));
+}
+function fbCopy(t,btn){
+  const done = ()=>{ const o = btn.textContent; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1300); };
+  try{ navigator.clipboard.writeText(t).then(done,()=>{ fbFallback(t); done(); }); }catch(e){ fbFallback(t); done(); }
+}
+function fbFallback(t){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); }
+function fbCalc(){
+  const o = document.getElementById('fbOut'); if(!o) return;
+  const name = document.getElementById('fbName').value.trim(), tag = document.getElementById('fbTag').value;
+  const fmt = (v)=> (Math.round(v*100)/100).toLocaleString('ko-KR');
+  const f = FB.map(x=>fmt(x.v)+(x.u||'')).join('*')+'=';
+  const val = FB.reduce((a,b)=>a*b.v,1);
+  const amt = Math.ceil(Math.round(val)/1000)*1000;
+  const line = name + (tag?'['+tag+']':'');
+  const warns = [];
+  if(FB.some(x=>x.u==='식'||x.u==='일식') && FB.length<=2) warns.push('‘1식’은 총액 편성이에요. 교부액을 그대로 옮기는 경우가 아니면 단가 × 수량으로 풀어 써 주세요.');
+  if(FB.some(x=>!x.v)) warns.push('0인 항목이 있어요.');
+  HINT.forEach(h=>{ if(h[0].test(name)){ const u = FB[0].v;
+    if(h[3]==='min' && u<h[1]) warns.push(h[2]+' — 지금 단가 '+won(u));
+    else if(h[3]==='max' && u>h[1] && FB.some(x=>/명|인/.test(x.u))) warns.push(h[2]+' — 지금 1인 단가 '+won(u));
+    else if(h[3]==='eq' && u!==h[1]) warns.push(h[2]+' — 지금 단가 '+won(u));
+    else warns.push('참고: '+h[2]); } });
+  o.innerHTML = `<div class="tot"><small>요구금액</small>${won(amt)}</div>
+  <table><tr><td>산출내역</td><td class="mono">${esc(line)}</td></tr>
+  <tr><td>산출식</td><td class="mono">${esc(f)}</td></tr>
+  <tr><td>계산값</td><td>${won(val)}</td></tr>
+  <tr><td>예산서 금액 (천원)</td><td>${chun(amt/1000)}</td></tr></table>
+  ${Math.round(val)%1000?'<div class="src">계산값이 천원 단위가 아니라서 천원 단위로 올렸어요. 산출식은 원 단위 그대로 둬요.</div>':''}
+  ${warns.length?'<ul class="fb-w">'+warns.map(w=>`<li>${esc(w)}</li>`).join('')+'</ul>':''}
+  <div class="jbtns"><button class="btn pri" type="button" id="fbC1">산출식 복사</button><button class="btn" type="button" id="fbC2">산출내역 복사</button><button class="btn" type="button" id="fbC3">요구금액 복사</button></div>`;
+  document.getElementById('fbC1').onclick = (e)=>fbCopy(f,e.target);
+  document.getElementById('fbC2').onclick = (e)=>fbCopy(line,e.target);
+  document.getElementById('fbC3').onclick = (e)=>fbCopy(String(amt),e.target);
+}
+function initFormula(){
+  fbDrawRows(); fbCalc();
+  document.getElementById('fbName').addEventListener('input',fbCalc);
+  document.getElementById('fbTag').addEventListener('change',fbCalc);
+  document.getElementById('fbPick').addEventListener('change',e=>{ const v = e.target.value; if(v==='') return; const r = PRICE[+v];
+    document.getElementById('fbName').value = r[1]+(r[2]?'('+r[2]+')':'')+' 구입'; document.getElementById('fbTag').value = '자체'; FB = [{v:r[3]*1000,u:'원'},{v:1,u:r[4]}]; fbDrawRows(); fbCalc(); });
+  document.getElementById('fbAdd').onclick = ()=>{ if(FB.length<6){ FB.push({v:1,u:'회'}); fbDrawRows(); fbCalc(); } };
+  document.getElementById('fbDel').onclick = ()=>{ if(FB.length>1){ FB.pop(); fbDrawRows(); fbCalc(); } };
+}
+
+/* 17. 제출 마감 D-day */
+function ddGet(){ try{ return localStorage.getItem('hgDday')||''; }catch(e){ return ''; } }
+function ddSet(v){ try{ if(v) localStorage.setItem('hgDday',v); else localStorage.removeItem('hgDday'); }catch(e){} }
+function ddDiff(v){ if(!v) return null; const p = v.split('-').map(Number); if(p.length!==3) return null; const t = new Date(); const a = new Date(t.getFullYear(),t.getMonth(),t.getDate()); const b = new Date(p[0],p[1]-1,p[2]); return Math.round((b-a)/86400000); }
+function ddLabel(v){ const d = ddDiff(v); if(d===null) return ''; return d>0?'D-'+d : d===0?'D-day (오늘 마감)':'마감 '+(-d)+'일 지남'; }
+function ddDate(v){ const p=v.split('-').map(Number); const dt=new Date(p[0],p[1]-1,p[2]); return (p[1])+'월 '+p[2]+'일('+'일월화수목금토'[dt.getDay()]+')'; }
+W.DDAY = ()=>`<div class="dd"><div class="row2"><div class="fld"><label class="l" for="ddIn">우리 학교 요구서 제출 마감일</label><input type="date" id="ddIn" value="${esc(ddGet())}"></div>
+<div class="fld"><span class="l" style="display:block;font-weight:600;font-size:14.5px;margin-bottom:5px">남은 날</span><div class="dd-o" id="ddOut">—</div></div></div>
+<p class="ig-cap" style="margin-top:0">이 브라우저에만 저장돼요. 저장하면 처음 화면 ‘지금 이 시기’ 카드에도 D-day가 보여요.</p></div>`;
+function initDday(){
+  const i = document.getElementById('ddIn'), o = document.getElementById('ddOut');
+  const draw = ()=>{ const v = i.value; ddSet(v); o.textContent = v? ddLabel(v)+' · '+ddDate(v) : '—'; o.classList.toggle('late', (ddDiff(v)??1)<=3); };
+  i.addEventListener('change',draw); i.addEventListener('input',draw); draw();
+}
+
+
+/* ───────── 2027 지침 제2장·제3장·제4장 데이터 ───────── */
+/* 초등학교 학급수별 교당경비 (천원) — 3~60학급, 60학급 초과는 최댓값 */
+const KYO_E = [164572,171727,178881,186035,191020,196005,200989,205974,207416,208868,210121,211382,212439,213501,214568,215641,216504,217370,218239,219112,219989,220869,221531,222196,222862,223531,224201,224874,225324,225774,226226,226678,227132,227586,227927,228269,228612,228955,229298,229642,229872,230102,230332,230562,230793,231023,231254,231486,231717,231949,232181,232413,232645,232878,233111,233344,233577,233811];
+const BLD_AGE = [['1','5년 이하'],['1.3','10년 이하'],['1.6','15년 이하'],['1.8','20년 이하'],['2.1','20년 초과']];
+function stdRunCalc(cls, stu, area, ageF){
+  const c = Math.max(0,cls), kc = Math.min(60,Math.max(3,c));
+  const k = c? KYO_E[kc-3] : 0, gr = 2839.6*c, st = 128*stu;
+  const bld = area>0? 12000 + area*0.9*ageF : 0;
+  const elT = c<=12?827 : c<=24?647 : c<=41?631 : 617, el = elT*c;
+  const lv = c<=20?500 : c<=40?800 : 1000;
+  return {k,gr,st,std:k+gr+st,bld,el,elT,lv,tot:k+gr+st+bld+el+lv};
+}
+/* 학교운영비 3~12월 교부율 (%) — 12월은 잔액 */
+const PAY_RATE = [[3,20],[4,10],[5,10],[6,15],[7,6],[8,6],[9,8],[10,9],[11,10],[12,6]];
+
+/* 제3장 9. 물품단가 (천원) [분류, 품명, 규격, 단가, 단위, 메모] */
+const PRICE = [
+ ['일반용품','책상(사무용)','1800×1200×720',332,'개',''],['일반용품','책상(사무용)','1400×700×720',251,'개',''],
+ ['일반용품','의자(사무용)','610~700×600×1130~1225',294,'개',''],['일반용품','의자(회의용)','510~590×510~620×830~920',157,'개',''],
+ ['일반용품','캐비닛(목재)','800×400×1800~2275',320,'개',''],['일반용품','강연대(사회대)','600~780×450~630×1000~1330',407,'개',''],
+ ['일반용품','이동식서가(단식고정 6단 1연)','1065~1130×500×2275~2315',554,'개',''],['일반용품','이동식서가(복식고정 6단 2연)','1302~2925×650',978,'개',''],
+ ['일반용품','이동식서가(복식고정 6단 3연)','3055~5715×720',1236,'개',''],['일반용품','이동식 파일서랍','400×520~580×590~670',195,'개',''],
+ ['일반용품','열람대(칸막이형)','2인용',591,'개',''],['일반용품','진열장','800×560~600×2000',467,'개',''],
+ ['일반용품','컴퓨터 책상','1000×600×720',329,'개',''],['일반용품','다목적 교탁','700~800×500~600×950~1050',282,'개',''],
+ ['행정사무','FAX','',346,'대',''],['행정사무','프린터기','레이저 A3',892,'대',''],['행정사무','프린터기','레이저 A4 컬러',581,'대',''],['행정사무','프린터기','레이저 A4 흑백',407,'대',''],
+ ['행정사무','전자복사기','디지털복합기 겸용 흑백·컬러 25~30cpm',4748,'대','정수물품'],['행정사무','디지털인쇄기','45~155매/분',5408,'대','정수물품'],
+ ['행정사무','데스크톱컴퓨터','Core i5',1615,'대',''],['행정사무','액정모니터','27형',280,'대',''],['행정사무','노트북','Core i5',2200,'대',''],['행정사무','태블릿컴퓨터','1.9~2.9GHz',1040,'대',''],
+ ['전자제품','냉난방기','23평형',2316,'대',''],['전자제품','냉난방기','40평형',3103,'대',''],['전자제품','에어컨','벽걸이형',671,'대',''],['전자제품','에어컨','직립형 16~18형',1642,'대',''],
+ ['전자제품','청소기','건습식 진공',333,'대',''],['전자제품','TV(LED)','42형',360,'대',''],['전자제품','TV(LED)','64형',1248,'대',''],['전자제품','세탁기','12~18kg',629,'대',''],
+ ['전자제품','냉장고','250~350L',481,'대',''],['전자제품','냉장고','500~650L',1384,'대',''],['전자제품','비디오카메라','FULL HD, 128GB',983,'대','정수물품'],['전자제품','디지털카메라','1400만 화소 이상',581,'대',''],
+ ['전자제품','문서세단기','투입폭 270㎜',660,'대',''],['전자제품','코팅기','A3용, 320㎜',462,'대',''],['전자제품','플로터프린터','914mm',4250,'대',''],['전자제품','비디오프로젝터','4600ANSI',2267,'대',''],
+ ['전자제품','도서도난방지기','',13355,'식',''],['전자제품','제본천공기','자동, 1200매 이상',818,'대',''],['전자제품','공기청정기','74~80㎡',686,'대',''],
+ ['교재·교구','전자칠판','85인치 TV형',4667,'대',''],['교재·교구','전자교탁','21인치',4498,'대',''],
+ ['기타용품','학생용 책상','',70,'개',''],['기타용품','학생용 걸상','',45,'개',''],['기타용품','학생용 사물함(초)','1인용',45,'칸',''],
+ ['기타용품','게시판(자성, 알루미늄)','1200×4800',502,'개',''],['기타용품','청소함','800×420×1230~1800',281,'개',''],['기타용품','스캐너','600dpi',683,'대',''],['기타용품','신발장','1인용',45,'칸','']
+];
+/* 제3장 8. 시설단가 중 개축·보수 (천원) */
+const FACIL = [
+ ['교실개축','‘실’ 기준, 철거 포함·석면철거 제외',191396],['건물철거(일반)','‘실’ 기준',16556],['건물철거(석면)','‘실’ 기준',9587],
+ ['노후교실중수','‘실’ 기준 (바닥·창호·천장·도장)',60248],['화장실중수','45㎡ 기준, 배관·위생기구 포함',100595],['화장실보수','45㎡ 기준, 배관·위생기구 제외',65119],
+ ['교실누수보수','평지붕',14552],['교실누수보수','벽체',2079],['창고중수','33㎡ 기준',9980],['숙직실중수','33㎡ 기준',20816],
+ ['창호보수','교실출입문 2개소 (90㎡ 기준)',5139],['창호보수','교실출입문 2 + 복도창 2',8976],['창호보수','외부창(이중창, 외부 복도창)',26996],['창호보수','교실 전체 창',34403],
+ ['교실도장','내부 2회칠 (90㎡)',1921],['교실도장','외부 2회칠, 방수 제외 (90㎡)',1886],['교실벽체보수','적벽돌·복합패널 등 마감 (90㎡)',25719],
+ ['교실바닥보수','콘크리트바닥, 교실·복도 PVC 타일 (90㎡)',14013],['교실바닥보수','콘크리트바닥, 교실 후로링·복도 PVC (90㎡)',16288],
+ ['천장보수','일반층 (90㎡)',9046],['천장보수','일반층, 석면철거 포함 (90㎡)',17357],['천장보수','마감층, 단열재 교체 포함 (90㎡)',13395]
+];
+/* 제4장 별표2 세출 사업구조 (초등 중심) [정책사업, 단위사업, 세부사업, 해설, 세부항목 예시] */
+const BIZ = [
+ ['인적자원 운용','기타 교직원보수','교직원대체인건비','출산휴가·장기병가 등 결원을 대체하는 기간제 교원·행정대체 인력 인건비','기간제교원인건비, 교육공무직원대체인건비, 복식학급지원강사인건비'],
+ ['인적자원 운용','기타 교직원보수','기타수당','법령에 따른 교직원 수당과 실비변상 경비','교원연구비, 수석교사연구활동비'],
+ ['인적자원 운용','교직원 복지 및 역량강화','교직원역량강화','교직원 교수·직무 역량 강화','교직원연수, 연구수업운영, 직무연수, 학습동아리운영, 기타역량강화지원'],
+ ['인적자원 운용','교직원 복지 및 역량강화','교직원복지','피복비, 특근매식비, 생일기념경비, 동호회, 맞춤형복지비, 스승의날 행사, 교육활동 피해 교직원 지원','동호회지원, 스승의날행사, 교직원체육행사, 교직원문화행사, 교직원생일기념경비, 교직원맞춤형복지비, 교직원교육활동보호지원'],
+ ['학생복지/교육격차 해소','급식 관리','학교급식운영','급식실 운영, 급식재료, 우유급식, 급식종사자 인건비','급식재료구입비, 급식운영비, 급식기구확충비, 우유급식비, 조리실무사인건비, 대체인건비'],
+ ['학생복지/교육격차 해소','보건 관리','학생및교직원보건안전관리','보건실 운영, 학생건강검사, 교직원 결핵검진, 감염병 예방, 응급학생 관리','학교안전공제회비, 응급학생구호, 학생건강검사, 보건실운영, 교직원건강검사비, 보건교육, 감염병예방관리, 산업안전보건관리, 위험성평가'],
+ ['학생복지/교육격차 해소','보건 관리','학교환경위생관리','먹는 물, 방역, 공기질, 어린이활동공간 관리','학교먹는물관리(수질검사·정수기·물탱크 청소), 학교방역관리, 소음관리, 공기질관리, 어린이활동공간관리'],
+ ['학생복지/교육격차 해소','교육격차 해소','기타 교육격차해소 지원','사회적 배려 대상자, 다문화가정, 탈북학생 지원','사회적배려대상자지원, 다문화가정지원, 탈북학생지원, 정보화비지원'],
+ ['학생복지/교육격차 해소','학생복지','교육복지우선','교육복지우선지원사업, 학생맞춤통합지원','교육복지사업운영비, 학생맞춤통합지원운영'],
+ ['학생복지/교육격차 해소','학생복지','학생복지운영','졸업앨범, 교과서·교복 구입, 통학차량, 학교매점 등','졸업앨범, 학생교과서구입, 학생증제작, 통학차량임차료, 체육복구입비지원, 기타학생복지'],
+ ['학생복지/교육격차 해소','학생복지','학생장학금운영','학생 장학금 (학교발전기금 장학금은 발전기금회계에서)','학생장학금지원'],
+ ['기본적 교육활동','교과 활동','교과활동지원','교과 공통 지원: 기초학력 지도, 수준별 이동수업, 교과협의회, 학습준비물, 보결','학습준비물지원, 교사용교과서(지도서), 보결(대강)수업관리, 기초학력지도, 교과협의회운영, 자율학교운영, 작은학교특성화프로그램운영, 인공지능교육'],
+ ['기본적 교육활동','교과 활동','국어교과활동','국어 교육과정 운영','국어교과운영, 학습준비물지원, 학교자율시간운영'],
+ ['기본적 교육활동','교과 활동','사회교과활동','사회(역사·도덕) 교육과정 운영','사회교과운영, 역사교과운영, 도덕교과운영, 학교자율시간운영'],
+ ['기본적 교육활동','교과 활동','수학교과활동','수학 교육과정 운영','수학교과운영, 학습준비물지원, 학교자율시간운영'],
+ ['기본적 교육활동','교과 활동','과학교과활동','과학·실과 교육과정 운영','과학교과운영, 과학실험보조원인건비, 과학실운영, 실과교과운영'],
+ ['기본적 교육활동','교과 활동','체육교과활동','체육 교육과정 운영','체육교과운영, 스포츠강사인건비'],
+ ['기본적 교육활동','교과 활동','예술교과활동','음악·미술 교육과정 운영','음악교과운영, 음악실운영, 미술교과운영, 미술실운영'],
+ ['기본적 교육활동','교과 활동','외국어교과활동','영어 교육과정 운영','영어교과운영, 영어회화전문강사운영, 원어민보조교사운영, 교내영어캠프운영, 영어체험실운영, 거점영어센터운영'],
+ ['기본적 교육활동','교과 활동','정보교과활동','정보 교육과정 운영 (컴퓨터 등 기자재, 교구)','정보교과운영, 학습준비물지원'],
+ ['기본적 교육활동','교과 활동','선택교과활동','보건·예절·인성 등 선택교과','보건교과운영, 예절및인성활동'],
+ ['기본적 교육활동','교과 활동','특수교육교과활동','특수학급 교육과정 운영','특수학급운영, 특수교육실무원인건비, 특수교육자원봉사자운영, 학습준비물지원'],
+ ['기본적 교육활동','교과 활동','유치원교과활동','(병설)유치원 교육과정 운영','유아교과활동, 교재교구확충, 유치원독서교육지원, 현장학습체험활동'],
+ ['기본적 교육활동','창의적 체험활동','자율·자치활동','학생회, 학예회, 체육행사, 학급운영비, 각종 대회','학생회활동지원, 학예회(축제)운영, 교내외체육행사운영, 학급운영비, 기타경연대회, 텃밭가꾸기'],
+ ['기본적 교육활동','창의적 체험활동','현장체험학습활동','수학여행, 수련활동, 현장체험학습','수학여행, 수련활동, 현장체험학습, 유치원현장체험학습, 분교장현장체험학습'],
+ ['기본적 교육활동','창의적 체험활동','동아리활동','학교스포츠클럽, 청소년단체, 예술동아리','동아리활동, 청소년단체활동, 학교스포츠클럽활동, 예술동아리활동'],
+ ['기본적 교육활동','창의적 체험활동','봉사활동','교내봉사, 환경정화, 식목, 청소용품','식목활동, 학급환경정리, 교내외환경정리, 청소용품구입, 환경정화활동, 봉사동아리운영'],
+ ['기본적 교육활동','창의적 체험활동','진로활동','적성검사, 진로정보 탐색, 진로체험','자기이해활동, 진로계획활동, 진로체험활동, 표준화검사'],
+ ['선택적 교육활동','방과후학교 운영','방과후학교운영','정규 수업 외 방과후학교 (자유수강권 포함)','방과후학교운영, 방과후자유수강권지원, 특기적성교육'],
+ ['선택적 교육활동','방과후학교 운영','유치원방과후과정운영','병설유치원 방과후과정','유치원방과후과정운영, 유치원방과후특성화과정운영'],
+ ['선택적 교육활동','방과후학교 운영','초등돌봄교육운영','초등돌봄교실','초등돌봄교육운영, 맞춤형프로그램운영, 초등돌봄실무인력인건비'],
+ ['선택적 교육활동','국제교육','국제교육운영','외국 학교와의 국제교류','자매결연학교교류'],
+ ['선택적 교육활동','독서활동','독서활동운영','도서 구입, 도서관 운영, 독서교육','독서교육역량강화, 도서구입, 도서관운영, 사서(실무원)인건비, 학교도서관자원봉사자운영, 독서프로그램운영'],
+ ['선택적 교육활동','교기육성','교기운영','운동부, 기악부 등 교기','육상부운영, 수영부운영, 기악부운영, 운동부지도자인건비, 전국소년체육대회'],
+ ['선택적 교육활동','기타 선택적 교육활동','창의교육운영','영재교육, 발명교실, 혁신학교','영재학급운영, 발명교실운영, 영재캠프, 혁신학교운영'],
+ ['선택적 교육활동','기타 선택적 교육활동','기타선택적교육운영','위탁교육 등 그 밖의 선택적 교육활동','위탁교육, ICT스마트교육운영, 영어타운및캠프운영, 대학생멘토링제운영, 어린이신문구독, 다문화교육, 환경교육프로그램운영비'],
+ ['교육활동 지원','교무업무 운영','교무학사운영','입학식·졸업식, 교육계획서, 출석부, 학생평가, 행사 지원','교무학사운영, 교육활동홍보, 입학식및졸업식, 교육과정평가, 학교특색사업추진, 각종행사지원'],
+ ['교육활동 지원','생활지도 운영','학생생활상담지도','생활지도, 상담, 배움터지킴이, 녹색학부모회, Wee클래스','생활지도외부강사수당, 생활지도여비, 개별학생교육지원비, 녹색학부모회, 상담실운영비, 학교부적응프로그램운영, 배움터지킴이운영, Wee센터및Wee클래스운영'],
+ ['교육활동 지원','생활지도 운영','학교폭력예방','학교폭력 예방활동, 피해학생 보호, 가해학생 선도','학교폭력예방지원, 피해학생선도및지원, 가해학생선도, CCTV설치및운영비, 학교폭력전담기구운영'],
+ ['교육활동 지원','생활지도 운영','학생안전교육','소방훈련, 재난대응훈련, 안전교육, 생존수영','소방훈련, 재난대응훈련, 안전교육, 생존수영교육'],
+ ['교육활동 지원','연구학교 운영','연구학교운영','연구·선도·시범·혁신학교','혁신학교운영, 수석교사제운영, 좋은수업선도교사제운영'],
+ ['교육활동 지원','학습지원실 운영','정보화실운영','컴퓨터실, 소프트웨어, 학내망, 홈페이지','전산실(컴퓨터실)운영, 소프트웨어구입, 정보화업무운영, 학내망관리, 홈페이지운영'],
+ ['교육활동 지원','학습지원실 운영','방송실운영 · 기타학습지원실운영','방송실, 시청각실 등 (소모품·소규모 시설장비 유지)','방송실운영, 방송실기자재구입, 시청각실운영'],
+ ['교육활동 지원','교육여건 개선','교육환경개선','책걸상·사물함 교체, 교육기자재·행정장비, 교실환경','교단환경개선, 교육기자재구입, 행정장비확충, 교실환경개선, 노후사물함교체'],
+ ['학교 일반운영','학교기관 운영','부서기본운영','교장실·행정실·교무실 운영, 사무용품, 간행물, 여비, 업무추진비','직책급업무수행, 기관운영업무추진, 교무실운영, 사무용품 구입, 간행물구독, 사무용기기관리, 교직원여비지원, 연구부운영'],
+ ['학교 일반운영','학교기관 운영','행정지원인력운용','행정 지원 인력 인건비','교무행정사인건비, 행정실무원인건비, 사회복무요원인건비'],
+ ['학교 일반운영','학교기관 운영','병설유치원기본운영','병설유치원 공공요금, 시설장비유지 등 기본 운영','병설유치원운영, 유치원공공요금및제세공과금, 유치원시설장비유지'],
+ ['학교 일반운영','학교기관 운영','부설기관운영','분교장 등 부설기관 운영','분교장운영'],
+ ['학교 일반운영','시설 장비 유지','학교시설장비유지','공공요금, 연료비, 시설관리 용역, 소규모 수선 (대규모 수선은 시설확충)','공공요금및제세, 연료비, 시설관리용역, 시설일반관리, 화장실관리, 체육관관리, 당직원인건비, 미화원인건비'],
+ ['학교 일반운영','학교운영 협력','학교운영위원회운영','학교운영위원회 운영','학교운영위원회운영'],
+ ['학교 일반운영','학교운영 협력','학부모협력','학부모회, 학부모 교육','학부모회운영, 학부모교육'],
+ ['학교 일반운영','학교운영 협력','관계기관협력','지역주민·유관기관 협력, 평생교육','평생교육운영, 지역주민교육, 주민개방형학교도서관활성화'],
+ ['학교시설 확충','시설확충 및 개선','시설확충및개선','입찰공고(2인 이상 견적 포함) 규모 이상의 시설공사','교실증개축, 운동장보수, 대수선공사, 교사동방수공사'],
+ ['학교 재무활동','반환금','반환금','목적사업비·보조금 집행 잔액 반환','반환금'],
+ ['학교 재무활동','예비비','예비비','예측할 수 없는 지출 대비 (업무추진비 불가)','예비비']
+];
+
+
+/* ───────── 활동별 편성 안내 카드 ─────────
+   n 이름, s 찾는 말, w [상황, 정책›단위›세부사업, 세부항목], c [지출, 원가통계비목, 메모], m 재원·기준(html), f 산출식 예, x 주의, l [go, 버튼, focus/anchor] */
+const BZP = {
+ eng:'기본적 교육활동 › 교과 활동 › 외국어교과활동', selOther:'선택적 교육활동 › 기타 선택적 교육활동 › 기타선택적교육운영',
+ auto:'기본적 교육활동 › 창의적 체험활동 › 자율·자치활동', field:'기본적 교육활동 › 창의적 체험활동 › 현장체험학습활동',
+ club:'기본적 교육활동 › 창의적 체험활동 › 동아리활동', career:'기본적 교육활동 › 창의적 체험활동 › 진로활동',
+ subj:'기본적 교육활동 › 교과 활동 › 교과활동지원', sci:'기본적 교육활동 › 교과 활동 › 과학교과활동', spe:'기본적 교육활동 › 교과 활동 › 특수교육교과활동',
+ guide:'교육활동 지원 › 생활지도 운영', affair:'교육활동 지원 › 교무업무 운영 › 교무학사운영',
+ after:'선택적 교육활동 › 방과후학교 운영', read:'선택적 교육활동 › 독서활동 › 독서활동운영',
+ staff:'인적자원 운용 › 교직원 복지 및 역량강화', coop:'학교 일반운영 › 학교운영 협력 › 학부모협력', dept:'학교 일반운영 › 학교기관 운영 › 부서기본운영',
+ welfare:'학생복지/교육격차 해소 › 학생복지 › 학생복지운영'
+};
+const ACT = [
+ {n:'영어캠프', s:'영어 캠프 원어민 방학 영어체험 영어마을 영어타운 영어체험캠프',
+  w:[['학교 안에서 원어민·교사가 운영',BZP.eng,'교내영어캠프운영'],['외부 영어타운·캠프에 위탁',BZP.selOther,'영어타운및캠프운영']],
+  c:[['학생 간식','교육운영비','1일 4,000원 권장'],['교재·재료·체험비','교육운영비',''],['지도수당·외부 강사료','운영수당','지급 근거와 단가를 먼저 확인'],['현수막·인쇄·수료증','일반수용비',''],['학생 이동 버스','교육운영비','차량임차료'],['외부 기관 위탁 운영비','교육운영비','위탁 계약 내용에 따라 행정실과 확인']],
+  m:'권장(자율)사업 3번 ‘원어민 활용 방학중 영어캠프 운영’: 원어민 영어보조교사 배치교, <b>교당 500천원 이상</b>(간식비, 지도수당 등) → 학교 자체 재원 <span class="tg s">[자체]</span>. 학부모가 내면 <span class="tg b">[수익자]</span> + 학운위 심의.',
+  f:'캠프 간식 4,000원*40명*5일=', x:'권장사업 기준에 ‘지도수당’이 적혀 있지만, 지침은 근거 없는 수당 편성을 금지하고 정규교육과정 밖 사업의 지도비는 사업부서 지침에 따른 실비 성격만 허용해요. 지급 단가는 교육청 안내나 학교 기준을 확인하세요.',
+  l:[['addon','권장사업 3번 보기','원어민 활용 방학중 영어캠프']]},
+ {n:'진로캠프·진로체험', s:'진로 캠프 진로체험 진로탐색 진로의 날 직업체험 진로심리검사 적성검사',
+  w:[['진로체험·진로캠프',BZP.career,'진로체험활동 / 진로계획활동'],['진로심리검사',BZP.career,'자기이해활동 / 표준화검사']],
+  c:[['체험처 입장료·체험비','교육운영비',''],['학생 이동 버스','교육운영비','차량임차료'],['초청 강사료','운영수당','교육강사수당 단가'],['진로심리검사 수수료','일반수용비','지침: 적성·표준화 등 검사 수수료는 일반수용비'],['캠프 재료·간식','교육운영비','']],
+  m:'권장(자율)사업 21번 ‘진로교육 활성화’: 진로체험 15천원 × 학생, 진로심리검사 5천원 × 학생, <b>진로캠프 20천원 × 학생</b>, 진로탐색의 날 70천원 × 초청 강사.',
+  f:'진로캠프 운영비 20,000원*92명=', x:'', l:[['addon','권장사업 21번 보기','진로교육']]},
+ {n:'학예회·축제', s:'학예회 축제 발표회 공연 전시회 학교축제 부스',
+  w:[['',BZP.auto,'학예회(축제)운영']],
+  c:[['무대·부스 설치, 행사 물품','교육운영비','학교행사비'],['공연·전시 재료','교육운영비',''],['외부 공연팀·강사','운영수당',''],['현수막·안내장 인쇄','일반수용비',''],['학생 간식','교육운영비','1일 4,000원 권장']],
+  m:'학교 자체 재원 <span class="tg s">[자체]</span>', f:'축제 운영물품 100,000원*20부서*1회=', x:'', l:[]},
+ {n:'체육대회', s:'체육대회 운동회 스포츠데이 체육행사 교외 대회 출전',
+  w:[['교내 체육대회',BZP.auto,'교내외체육행사운영'],['학교 밖 대회 출전',BZP.auto,'기타경연대회 등']],
+  c:[['운영 물품·학생 시상품','교육운영비','학교행사비'],['교외 대회 출전비','교육운영비','학생대회출전비'],['현수막','일반수용비',''],['외부 진행 강사','운영수당',''],['학생 간식','교육운영비','']],
+  m:'학교 자체 재원 <span class="tg s">[자체]</span>', f:'체육대회 운영비 900,000원*6학년*1회=', x:'', l:[]},
+ {n:'입학식·졸업식', s:'입학식 졸업식 입학 졸업 선물 꽃다발 상장 상패',
+  w:[['',BZP.affair,'입학식및졸업식'],['졸업앨범은 따로',BZP.welfare,'졸업앨범']],
+  c:[['입학 선물·행사 물품','교육운영비','학교행사비'],['상장·상패 제작','일반수용비','감사패·상패 제작비'],['현수막','일반수용비',''],['졸업앨범(학생 배부용)','학생복지비','가산금 학생 1인 60천원'],['졸업앨범(학교 보관용)','일반수용비','']],
+  m:'학교 자체 재원, 졸업앨범은 <span class="tg g">[가산금]</span> 학생 1인 60천원', f:'입학식 물품 900,000원*1회=', x:'', l:[['addon','졸업앨범비 보기','졸업앨범비']]},
+ {n:'현장체험학습', s:'현장체험학습 현장학습 체험학습 견학 소풍 1일형',
+  w:[['',BZP.field,'현장체험학습']],
+  c:[['버스 임차','교육운영비','관내 1대 500천원 등 기준단가'],['입장료·체험비','교육운영비',''],['인솔교사 여비','여비','학부모 돈이 아니라 학교 예산으로'],['학생 간식·식비','교육운영비','식비 9,000원·간식 4,000원 권장']],
+  m:'<span class="tg g">[가산금]</span> 학생 1인 30천원 × 전체 학생 + 부족분은 <span class="tg b">[수익자]</span>(학운위 심의, 끝나고 10일 이내 정산, 30일 이내 공개)',
+  f:'현장체험학습비 30,000원*550명*1회=', x:'', l:[['addon','가산금 11번 보기','현장체험학습비'],['calc','기준액 계산','base']]},
+ {n:'수학여행', s:'수학여행 숙박형 체험학습 수련회',
+  w:[['',BZP.field,'수학여행']],
+  c:[['숙박·식비·차량·체험비','교육운영비',''],['인솔교사 여비','여비','학교 예산으로 따로 편성'],['안전요원 등 용역','교육운영비','']],
+  m:'<span class="tg g">[가산금]</span> 초 1개 학년 학생 1인 150천원 + <span class="tg b">[수익자]</span>(학운위 심의, 10일 이내 정산)', f:'수학여행비 150,000원*92명*1회=', x:'수학여행·현장학습 때 현장에서 돈을 다뤄야 하면 임시출납원 임명을 받아요(규칙 제46조).', l:[['addon','가산금 11번 보기','수학여행비']]},
+ {n:'수련활동', s:'수련활동 수련회 야영 캠프 숙박형',
+  w:[['',BZP.field,'수련활동']],
+  c:[['수련원 이용료·식비·차량','교육운영비',''],['인솔교사 여비','여비','']],
+  m:'<span class="tg g">[가산금]</span> 현장체험학습비 + <span class="tg b">[수익자]</span>. 수련활동비는 개산급 집행 가능(규칙 제43조).', f:'', x:'', l:[]},
+ {n:'생존수영', s:'생존수영 수영 수영장 학생운송',
+  w:[['',BZP.guide+' › 학생안전교육','생존수영교육'],['학교에 따라',BZP.field,'(생존수영을 현장체험학습활동에 두기도 해요)']],
+  c:[['학생 운송 버스','교육운영비','차량임차료']],
+  m:'<span class="tg g">[가산금]</span> 학급당 250천원 × (2학년 + 3학년×2 + 4학년 + 5학년 학급 수)', f:'생존수영 학생운송용역비 250,000원*20학급=', x:'250천원은 차량 1대 계약금액이 아니에요(45인승 기준).', l:[['addon','가산금 33번 보기','생존수영'],['calc','기준액 계산','base']]},
+ {n:'학교폭력 예방 활동', s:'학교폭력 학폭 예방의 날 예방 주간 어울림 또래상담 캠페인',
+  w:[['',BZP.guide+' › 학교폭력예방','학교폭력예방지원'],['또래상담 동아리',BZP.club,'동아리활동']],
+  c:[['캠페인 물품·프로그램 재료','교육운영비',''],['외부 강사','운영수당',''],['현수막','일반수용비',''],['학생 간식','교육운영비','']],
+  m:'<span class="tg g">[가산금]</span> 교당 1,400천원 (2027부터 법정 「학교폭력 예방의 날」·「예방 주간」 운영비 포함)', f:'', x:'', l:[['addon','가산금 40번 보기','학교폭력 예방']]},
+ {n:'학생자치회', s:'학생자치 학생회 전교회장 선거 공약 학생참여예산',
+  w:[['',BZP.auto,'학생회활동지원']],
+  c:[['공약 이행 사업비','학생복지비','지침: 학생자치활동은 학생복지비'],['선거 물품','학생복지비',''],['학생회 협의회 간식','학생복지비','']],
+  m:'<span class="tg g">[가산금]</span> 교당 1,300천원 — <b>700천원 이상</b>은 공약 이행에 써야 해요. 권장(자율) ‘학생참여예산제’ 교당 500천원.', f:'', x:'단순 비품 구입은 원칙적으로 안 돼요. 학생회에 편성·집행·감사 권한을 줘요.', l:[['addon','가산금 14번 보기','학생자치회']]},
+ {n:'동아리 활동', s:'동아리 창체 동아리 자율동아리 인문학동아리 역사동아리 독서토론동아리 문화예술동아리',
+  w:[['',BZP.club,'동아리활동 / 예술동아리활동 / 학교스포츠클럽활동']],
+  c:[['활동 재료·체험비','교육운영비',''],['외부 강사','운영수당',''],['대회 출전비','교육운영비','학생대회출전비']],
+  m:'권장(자율): 인문학·독서토론·문화예술 동아리 교당 1,000천원 내외, 역사 동아리 500천원 내외 등', f:'', x:'', l:[['addon','권장 동아리 사업 보기','동아리']]},
+ {n:'학교스포츠클럽 리그', s:'스포츠클럽 리그 교내리그 학교스포츠클럽',
+  w:[['',BZP.club,'학교스포츠클럽활동']],
+  c:[['리그 운영 물품·시상품','교육운영비',''],['심판·외부 강사','운영수당','']],
+  m:'권장(자율) 35번: 교당 1,500천원, 학기당 1회 이상', f:'', x:'', l:[['addon','권장사업 35번 보기','스포츠클럽']]},
+ {n:'독서 행사·도서 구입', s:'독서 도서 책 도서관 작가 초청 독서행사 학급문고',
+  w:[['',BZP.read,'도서구입 / 독서프로그램운영 / 도서관운영']],
+  c:[['도서대장에 올리는 책','도서구입비','목 C20'],['독서행사 재료·운영 물품','교육운영비','도서관운영비'],['작가 초청 강사료','운영수당','']],
+  m:'권장(자율) 20번: 자료구입비 표준교육비의 3% 이상 + 운영 활성화 2% 이상. 도서구입비는 조기 집행.', f:'', x:'도서대장에 올리지 않는 책을 어느 비목으로 할지는 행정실과 확인하세요.', l:[['addon','권장사업 20번 보기','도서관']]},
+ {n:'과학 실험', s:'과학 실험 과학실 실험재료 실험기구 안전장구',
+  w:[['',BZP.sci,'과학교과운영 / 과학실운영']],
+  c:[['실험 재료·소모품','교육운영비',''],['자산이 되는 실험 기자재','비품구입비',''],['실험기구 수리','일반수용비','비품 수선비']],
+  m:'권장(자율) 8번: 표준운영비의 3% 이상 과학실험교구·안전장구 확보', f:'과학실험 재료 15,000원*24학급*2학기=', x:'', l:[['calc','기준액 계산','base']]},
+ {n:'학습준비물', s:'학습준비물 준비물 문구 교과 준비물',
+  w:[['',BZP.subj,'학습준비물지원']],
+  c:[['학생 학습준비물','학습준비물','별도 원가통계비목']],
+  m:'<span class="tg g">[가산금]</span> 학생 1인당 <b>30천원 이상</b> (필수 편성)', f:'학습준비물 30,000원*550명=', x:'학습준비물이 아닌 물품은 살 수 없어요. 15% 이상은 학교 근처 문구점 구매를 권장해요.', l:[['addon','가산금 25번 보기','학습준비물']]},
+ {n:'학급운영비', s:'학급운영비 학급 담임 학급경영',
+  w:[['',BZP.auto,'학급운영비']],
+  c:[['학급 교육활동 경비','교육운영비','학급교육활동경비']],
+  m:'권장(자율) 13번: 급당 <b>400천원 이상</b>', f:'학급운영비 400,000원*24학급=', x:'담임 자율권 보장. 연말 1회성 간식이나 학년 운영비처럼 쓰지 않아요. 개산급으로 집행할 수 있어요.', l:[['addon','권장사업 13번 보기','학급운영비']]},
+ {n:'방과후학교', s:'방과후 방과후학교 늘봄 강사료 자유수강권 이용권',
+  w:[['',BZP.after,'방과후학교운영 / 방과후자유수강권지원']],
+  c:[['강사료','운영수당',''],['교재·재료','교육운영비',''],['관리 프로그램 사용료','일반수용비',''],['전기요금 분담','전기요금','']],
+  m:'<span class="tg b">[수익자]</span> + 자유수강권·방과후 이용권 <span class="tg t">[총액배분]</span>', f:'', x:'', l:[['addon','방과후 이용권 보기','방과후교육 프로그램']]},
+ {n:'돌봄교실 간식·운영', s:'돌봄 돌봄교실 늘봄 간식 방학 중식',
+  w:[['',BZP.after,'초등돌봄교육운영']],
+  c:[['간식','교육운영비',''],['운영 물품','교육운영비',''],['대체 인력','기간제근로자인건비','4대보험 기관부담은 기간제근로자법정부담금'],['방학 중 중식 위탁','교육운영비','']],
+  m:'<span class="tg g">[가산금]</span> 돌봄교실 1실당 5,000천원, 방학 중 중식 위탁비 <span class="tg t">[총액배분]</span>, 간식 <span class="tg b">[수익자]</span>', f:'', x:'', l:[['addon','가산금 50번 보기','초등돌봄교실']]},
+ {n:'교직원 연수·워크숍', s:'교직원 연수 워크숍 자체연수 직무연수 강사',
+  w:[['',BZP.staff,'교직원역량강화 (교직원연수 / 기타역량강화지원)']],
+  c:[['외부 강사료','운영수당','교육강사수당 단가'],['연수 자료 인쇄','일반수용비',''],['자체 연수·워크숍 경비','교직원복지비','지침: 교직원 복지비(자체)'],['다과·간담회','일반업무추진비','1인 40천원 이내, 간소하게']],
+  m:'학교 자체 재원 <span class="tg s">[자체]</span>', f:'', x:'행사성 식비는 업무추진비 목에 편성해요.', l:[['calc','강사수당 계산','lec']]},
+ {n:'전문적 학습공동체', s:'전문적 학습공동체 전학공 교사 연구 동아리 수업 나눔',
+  w:[['',BZP.staff,'교직원역량강화 (학습동아리운영)']],
+  c:[['외부 강사·컨설팅','운영수당',''],['연구 자료 인쇄','일반수용비',''],['협의회 다과','목적사업업무추진비','지원 총액의 10% 이내']],
+  m:'<span class="tg g">[가산금]</span> 학급 규모별 1,200~3,000천원', f:'', x:'배구·등산 같은 취미 동호회 성격 동아리는 지원할 수 없어요.', l:[['addon','가산금 24번 보기','전문적 학습공동체']]},
+ {n:'학부모회 활동', s:'학부모회 학부모 학부모동아리 학부모교육 학부모 참여',
+  w:[['',BZP.coop,'학부모회운영 / 학부모교육']],
+  c:[['학부모회 운영·활동 물품','교육운영비','지침: 학부모회 운영 경비는 교육운영비'],['학부모 교육 강사','운영수당',''],['간담회','목적사업업무추진비','학부모회 20% 이내, 학부모동아리 20%(최대 160천원)']],
+  m:'<span class="tg g">[가산금]</span> 학부모 학교참여 1,000천원 + 학부모동아리 800천원', f:'', x:'학부모회 활동비는 개산급으로 집행할 수 있어요(규칙 제43조).', l:[['addon','가산금 12번 보기','학부모']]},
+ {n:'교직원 생일·스승의 날', s:'생일 스승의날 교직원 복지 동호회',
+  w:[['',BZP.staff+' › 교직원복지','교직원생일기념경비 / 스승의날행사']],
+  c:[['생일 기념 경비','교직원복지비','1인 연 30천원 이하'],['스승의 날 행사','교직원복지비','']],
+  m:'학교 자체 재원 <span class="tg s">[자체]</span>', f:'교직원 생일기념경비 30,000원*53명=', x:'대상: 공무원·공무직, 6개월 이상 계약 기간제 포함. 봉사직·휴직자 제외, 파견자는 원소속에서 지급.', l:[]},
+ {n:'장애인식 개선 교육', s:'장애인식 장애이해 장애인식개선 특수',
+  w:[['',BZP.spe,'(학교에서 ‘장애인식개선교육운영’ 등으로 등록)']],
+  c:[['학생 교육 재료·체험','교육운영비',''],['외부 강사','운영수당','교직원 연수 강사당 110천원']],
+  m:'권장(자율) 17번: 학생 대상 급당 50천원 이상', f:'', x:'', l:[['addon','권장사업 17번 보기','장애인식']]},
+ {n:'5·18 기념 활동', s:'5·18 518 오일팔 민주화운동 기념식 사적지 답사',
+  w:[['학생회 기념식',BZP.auto,'학생회활동지원'],['사적지 답사',BZP.field,'현장체험학습']],
+  c:[['기념식·학생회 행사','학생복지비',''],['답사 버스·체험','교육운영비',''],['현수막','일반수용비',''],['교재','교육운영비','']],
+  m:'<span class="tg g">[가산금]</span> 18학급 이하 500 / 19~35학급 600 / 36학급 이상 800천원', f:'', x:'일회성 행사보다 연간 교육과정에 녹여 운영해요.', l:[['addon','가산금 15번 보기','5·18']]},
+ {n:'교직원 회의 다과·간담회', s:'다과 간담회 회의 협의회 교직원회 회식',
+  w:[['기관 운영 간담회',BZP.dept,'기관운영업무추진'],['교직원회 회의 다과(가산금)',BZP.affair+' 등 학교 등록 세부사업','교직원회운영']],
+  c:[['간담회·협의회','일반업무추진비','1인 40천원 이내'],['교직원회 운영비로 사는 회의 다과','교육운영비','지침이 허용'],['사업 안의 협의회비','목적사업업무추진비','가산금·총액배분 사업']],
+  m:'일반업무추진비 한도 안에서. 교직원회 운영비 <span class="tg g">[가산금]</span> 교당 500천원.', f:'', x:'다과는 간소하고 검소하게. 친목회비처럼 쓰지 않아요.', l:[['calc','업무추진비 한도','biz']]}
+];
+function actScore(a,toks){
+  if(!toks.length) return 0;
+  const words = (a.n+' '+a.s).split(/[\s·\/]+/).filter(Boolean); let sc = 0;
+  const STOP = ['학생','교직원','학교','예산','운영','교육','활동','편성','비용','경비'];
+  toks.forEach(g=>{ if(g.some(t=>t.length>=2 && !STOP.includes(t) && words.some(w=>w.includes(t) && t.length/w.length>=0.6))) sc++; });
+  return sc;
+}
+function josaEun(w){ const c = w.charCodeAt(w.length-1); return (c>=0xAC00 && c<=0xD7A3 && (c-0xAC00)%28)? '은' : '는'; }
+function actCard(a,toks){
+  const hl = (t)=>toks? hlText(t,toks) : esc(t);
+  return `<div class="act"><div class="act-h"><span class="act-k">활동별 편성 안내</span><b>${hl(a.n)}</b>${josaEun(a.n)} 이렇게 편성해요</div>
+  <div class="act-s"><div class="act-l">어디에 <small>정책사업 › 단위사업 › 세부사업 › 세부항목</small></div>${a.w.map(w=>`<div class="act-w">${w[0]?`<span class="act-c">${esc(w[0])}</span>`:''}<span class="act-p">${esc(w[1])}</span> › <b>${hl(w[2])}</b></div>`).join('')}</div>
+  <div class="act-s"><div class="act-l">무엇으로 <small>지출별 원가통계비목</small></div><table class="act-t">${a.c.map(c=>`<tr><td>${hl(c[0])}</td><td><b>${hl(c[1])}</b>${c[2]?`<span>${esc(c[2])}</span>`:''}</td></tr>`).join('')}</table></div>
+  <div class="act-s"><div class="act-l">얼마나 <small>재원·기준</small></div><div class="act-m">${a.m}</div>${a.f?`<div class="act-f">산출식 예: <code>${esc(a.f)}</code></div>`:''}</div>
+  ${a.x?`<div class="act-x">${esc(a.x)}</div>`:''}
+  <div class="jbtns">${a.l.map(l=>l[0]==='calc'?`<button class="btn" data-go="calc" data-calc="${l[2]}">${esc(l[1])}</button>`:`<button class="btn" data-go="${l[0]}" data-focus="${esc(l[2])}">${esc(l[1])}</button>`).join('')}<button class="btn" data-go="request" data-anchor="q-build">산출식 만들기</button></div>
+  <p class="act-n">세부사업·세부항목 이름은 학교마다 K-에듀파인 등록이 달라요. 행정실과 확인하세요. 비목·기준은 2027 지침(전남광주) 기준이에요.</p></div>`;
+}
+
+/* ───────── 가산금·총액배분·권장(자율)사업 (전남광주 2027 지침 Ⅵ~Ⅷ) ─────────
+   [종류 g/t/r, 번호, 사업명, 학교급, 편성 기준, 소관, 정산·반납(t만), 표시(n 신규, s 지정교만), 쓸 때 조건] */
+const ADDON = [
+ ['g','1','특목고 운영 지원','고','광주체육고·예술고·소프트웨어마이스터고·자동화설비마이스터고 기숙사·수영장 등 운영비','예산복지과 등','','s',''],
+ ['g','2','스마트팜 운영 지원','고','광주자연과학고 스마트팜 운영비','예산복지과 등','','s',''],
+ ['g','3','에어돔 운영 지원','고','광주자연과학고 에어돔 운영비','예산복지과 등','','s',''],
+ ['g','4','교육과정 실습비 지원','고','광주자연과학고 교육과정 실습비','예산복지과 등','','ns',''],
+ ['g','5','특수학교 운영 지원','특','차량임차료, 교재교구구입비, 진로직업교육비 등','예산복지과 등','','s',''],
+ ['g','6','통학 편의 지원','초중','광주동초, 송정중 등 통학차량 임차비','예산복지과 등','','s',''],
+ ['g','7','오폐수 정화 관리','초중','광주북초, 대촌중 등 오폐수 정화 관리비','예산복지과 등','','s',''],
+ ['g','8','중앙집중식 냉난방시스템 운영','초중','운천초, 송정중 냉난방비','예산복지과 등','','s',''],
+ ['g','9','특목중 운영 지원','중','광주체육중·예술중 전공교과강사수당, 운동부운영비 등','예산복지과 등','','s',''],
+ ['g','10','재정운용평가 인센티브','초중고특','재정운용평가 우수학교 20교, 교당 10,000천원','예산복지과 등','','s',''],
+ ['g','11','수학여행비 및 현장체험학습비 등 지원','초중고특','수학여행: 초 1개 학년 학생 1인 150천원(중 200, 고 300) · 현장체험학습: 학생 1인 30천원 × 전체 학생 · 농촌소규모학교 추가','대외협력담당관','','','학교장 판단에 따라 수학여행비와 현장체험학습비를 추가로 편성할 수 있어요.'],
+ ['g','12','학부모 학교참여 활동 지원','유초중고특','교당 1,000천원 (학교 실정에 따라 추가 편성 권장)','대외협력담당관','','','학부모회 의견을 수렴해 편성, 목적사업업무추진비 20% 이내, 개산급 집행 가능.'],
+ ['g','13','교직원회 운영비 지원','유초중고특','교당 500천원','대외협력담당관','','','교직원회에 예산 편성·집행 권한을 주고, 친목회비 성격으로 쓰지 않아요.'],
+ ['g','14','학생자치회 운영비 지원','초중고특','교당 1,300천원','대외협력담당관','','','교당 700천원 이상을 학생회 공약 이행 지원비로 반드시 집행. 단순 비품 구입은 원칙적으로 불가.'],
+ ['g','15','5·18민주화운동 기념사업(활동)','초중고특','초: 18학급 이하 500 / 19~35학급 600 / 36학급 이상 800천원 (특수학급 포함)','미래시민교육과','','','5·18 학생 희생자 기념사업과 통합 운영, 일회성 행사보다 연간 교육과정으로.'],
+ ['g','16','과학중점학교 운영 지원','고','상무고·풍암고·보문고·조대여고 교당 67,500천원','미래시민교육과','','s',''],
+ ['g','17','교육용 소프트웨어 구입 지원','초중고특','25학급 미만 1,000 / 25학급 이상 2,000천원','미래시민교육과','','',''],
+ ['g','18','광주과학영재학교 운영','고','3,650,000천원 (시와 1:1 대응)','미래시민교육과','','ns','지자체 1:1 대응사업이라 정산·반납 예정이에요.'],
+ ['g','19','화장실 문화 개선 (청소인력, 위생용품)','초중고특','청소인력: 초 31~40학급 2,600 / 41~50학급 3,900 / 51학급 이상 6,500천원 · 위생용품: 초 급당 59천원','안전총괄과','','','청소인력은 BTL 학교 제외(증축 BTL 별도), 학급 수에 특수·특별학급 포함.'],
+ ['g','20','공기정화장치 유지관리비 지원','유초중고특','공기청정기: 초 일반학급 급당 200천원, 특수학급 480천원 · 공기순환기 대당 160천원','안전총괄과','','',''],
+ ['g','21','배움터지킴이 활동비 지원','유초중고특','초 1인 10,800천원 (45,000원 × 240일), 과대학교 2인','안전총괄과','','',''],
+ ['g','22','공기청정기 임차비 지원','유초중고','대당 9,850~9,950원 × 대수 × 10개월 (통합임차 대상교)','안전총괄과','','s',''],
+ ['g','23','위험성평가 컨설팅 용역비 지원','유초중고특','교당 1,000천원 (공립)','안전총괄과','','n','교당 금액이 계약금액은 아니에요. 남은 돈은 재해예방 예산으로 집행 가능.'],
+ ['g','24','전문적 학습공동체 구축 운영','유초중고특','초: 12학급 이하 1,200 / 13~24 1,800 / 25~36 2,100 / 37~48 2,400 / 49학급 이상 3,000천원','유초등교육과 등','','','업무추진비 10% 이내. 배구·등산 같은 취미 동호회 성격 동아리는 지원 불가.'],
+ ['g','25','학습준비물 지원','초특','학생 1인당 30천원 이상 (필수 편성)','유초등교육과 등','','','학습준비물이 아닌 물품 구매 금지, 학년 초 조기 구입, 15% 이상 학교 인근 문구점 구매 권장.'],
+ ['g','26','기초학력 보장 (맞춤형 지원비)','초중고','초: 10학급 이하 2,000 / 11~32학급 급당 200 / 33~45학급 7,300 / 46학급 이상 8,300천원','유초등교육과 등','','','학급 수는 일반학급만 셈해요(특수 제외).'],
+ ['g','27','농촌소규모학교 교육 활동비','초중','특색교육활동 교당 2,600 + 방과후 프로그램 5,000천원, 병설유 1,000천원','유초등교육과 등','','s',''],
+ ['g','28','빛고을혁신학교 운영비','유초중고특','지정교 67교','유초등교육과 등','','s',''],
+ ['g','29','방송통신중·고 운영','중고','57,220~126,280천원','중등특수교육과','','s',''],
+ ['g','30','진로직업 교육 지원','고특','광주전자공고 20,000, 광주선광학교 80,000천원','중등특수교육과','','s',''],
+ ['g','31','일반계고 고교학점제 운영비','고특','일반고 29,000~38,000천원','중등특수교육과','','s','업무추진비 4% 이내, 교직원 수당성 비용·시설·기자재 편성 불가.'],
+ ['g','32','고등학교 맞춤형 교과 보충 프로그램','고','학생 수별 14,835~95,127천원','중등특수교육과','','s',''],
+ ['g','33','초등 생존수영교육 지원','초','학생운송용역비 학급당 250천원 × (2학년 + 3학년×2 + 4학년 + 5학년 학급 수)','체육건강예술교육과','','','250천원은 차량 1대 계약금액이 아니에요(45인승 기준, 학급에 상관없이 운송 가능).'],
+ ['g','34','예술특수목적학교 운영 지원','중고','광주예술중 2,400, 광주예술고 3,200천원','체육건강예술교육과','','s',''],
+ ['g','35','취업역량강화 (특성화고 취업담당교사)','고','직업계고 교당 6,000천원','진로진학과','','s',''],
+ ['g','36','직업계고 창업동아리 운영 지원','고','직업계고 교당 2,000천원','진로진학과','','s',''],
+ ['g','37','직업공통능력 신장 지원','고','직업계고 교당 7,500천원','진로진학과','','s',''],
+ ['g','38','기자재 확충 및 산학협력 교육과정 운영','고','마이스터고 558,000, 광주형마이스터고 600,000천원','진로진학과','','s',''],
+ ['g','39','직업계고 학점제 운영 지원','고','직업계고 교당 69,000~197,000천원','진로진학과','','ns',''],
+ ['g','40','학교폭력 예방 프로그램 (어울림·또래상담 등)','초중고특','교당 1,400천원','인성생활교육과','','','2027학년도부터 법정 「학교폭력 예방의 날」·「예방 주간」 운영비가 더해졌어요.'],
+ ['g','41','학업중단 예방 및 학업중단숙려제 운영','초중고특','초·특수 교당 400, 중·고 800천원','인성생활교육과','','',''],
+ ['g','42','졸업앨범비 지원','초중고','학생 1인당 60천원','예산복지과','','',''],
+ ['g','43','신설학교 개교경비 지원','초고','참미르초·운수초 각 30,000, 광산고 80,000천원','학교설립과','','s',''],
+ ['g','44','기계설비 성능점검 및 위탁용역비','초중고특','성능점검 교당 15,000~17,000, 위탁용역 9,000천원 (대상교)','교육공간조성과','','s',''],
+ ['g','45','작은학교(도심소규모학교) 살리기','유초','교당 12,000, 병설유 1,000천원 (14교)','동·서부교육지원청','','s',''],
+ ['g','46','발명교육센터 운영비 지원','초중','설치교 교당 30,000천원','광주창의융합교육원','','s',''],
+ ['g','47','발명영재 거점학교 운영·초등영재교육원 거점학교 시설사용료','초중','거점학교 학급당 8,000, 시설사용료 교당 800천원','광주창의융합교육원','','s',''],
+ ['g','48','거점영어센터 운영','초','4교 교당 195,000천원','광주창의융합교육원','','s',''],
+ ['g','49','학부모동아리 지원','유초중고특','교당 800천원','시민협치진흥원','','','업무추진비(식사·간식)는 20%, 최대 160천원까지.'],
+ ['g','50','초등돌봄교실 운영비','초','돌봄교실 1실당 5,000천원','시민협치진흥원','','',''],
+ ['g','51','자율학교 준비학교 운영비','초중고특','교당 10,000~30,000천원 (2027. 1~2월 선정교)','미래교육전략기획관','','ns',''],
+ ['t','1','학교 노후 정보화기기 교체','유초중고특','내용연수가 지난 기기 수요 반영 (교원용 노트북 2,200천원 등), 교육청 통합구매','미래시민교육과','OO','n','수요조사 결과에 따라 학교별 교부액을 나중에 알려줘요.'],
+ ['t','2','유치원 방과후 과정 운영비 지원','유','단설 3,200·병설 2,800천원, 방학 중 중식비·방학놀이샘·유치원가꿈이 활동비','유초등교육과','XX','','시설비·비품비·공과금 사용 금지.'],
+ ['t','3','고등학교 무상교육대상자 교과서비','고','학생 1인당 231천원','중등특수교육과','OO','',''],
+ ['t','4','학교체육시설개방 유지관리비','초중고특','개방 시간별 월 160~430천원','체육건강예술교육과','OX','s',''],
+ ['t','5','학교운동부 육성학교 훈련비','초중고특','초·중 운동부 1인당 1,800천원 (지도자 포함)','체육건강예술교육과·교육지원청','XX','ns',''],
+ ['t','6','학교폭력 책임교사 수업경감 지원','초중고특','25,000원 × 주 12시간 초과분(최대 6시간) × 최대 34주','인성생활교육과','OX','','책임교사에게 수업 시수를 몰아주지 않아요.'],
+ ['t','7','학교 시설관리직 대체 운영 지원','유초중고특','시설관리직 미배치교 교당 40,800천원','총무과','OX','ns',''],
+ ['t','8','교육복지우선지원사업 운영','초중고특','지정교 교당 13,000천원 + 학생당 150천원','예산복지과','OX','s',''],
+ ['t','9','학생맞춤통합지원 운영비','초중고특','23학급 이하 1,000 / 24학급 이상 1,500천원 (특수·특별학급 포함)','예산복지과','OX','n','업무추진비 20% 이내. 학원비, 현금·상품권 지원 불가.'],
+ ['t','10','학교무상급식비','유초중고특','식품비·운영비, 중식 190일 이내 (학교급·학생 수별 차등)','재정과·교육지원청','OO','n','학생 수는 4.1.자, 10.1.자 기준으로 조정. 세부는 「학교무상급식 지원계획」.'],
+ ['t','10-1','친환경 농산물 등 우수식재료비','유초중고특','학생 1식 1,000원 × 190일','재정과·교육지원청','OO','n',''],
+ ['t','10-2','Non-GMO 식품비','유초중고특','학생 1식 120원 × 190일','재정과·교육지원청','OO','n',''],
+ ['t','11','통학차량 임차료 지원(유)','유','대당 60,000천원','교육지원청','OO','s',''],
+ ['t','12','방학 중 초등 돌봄 중식 위탁비','초','1인 7,500원 × 지원 학생 × 운영일수(약 46일)','교육지원청','OO','',''],
+ ['t','13','자유수강권 지원','초중고','늘봄·방과후 수강료 1인 연 최대 720천원 (저소득층 등)','시민협치진흥원 등','OO','',''],
+ ['t','14','방과후교육 프로그램 이용권 지원','초','1~2학년 1인 300천원, 3~4학년 1인 500천원','시민협치진흥원','OO','n',''],
+ ['r','1','학생참여예산제 운영','초중고특','교당 500천원','대외협력담당관','','','학생회 주도 공모사업.'],
+ ['r','2','교무행정지원팀 교사 수업시수 경감 강사비','유초중고특','교당 4,500천원 (25,000원 × 6시간 × 30주)','대외협력담당관','','',''],
+ ['r','3','원어민 활용 방학중 영어캠프','초중','교당 500천원 이상 (원어민 배치교)','미래시민교육과','','',''],
+ ['r','4','학생 인문학동아리 운영','초중고특','교당 1,000천원 내외','미래시민교육과','','',''],
+ ['r','5','AI·SW교육 학생동아리 운영','초중고특','학교 실정에 맞게 일정액 이상','미래시민교육과','','',''],
+ ['r','6','학생 민주·인권·평화 동아리','초중고특','동아리당 1,000천원 내외','미래시민교육과','','',''],
+ ['r','7','학생 역사 동아리 운영','초중고특','교당 500천원 내외','미래시민교육과','','',''],
+ ['r','8','과학실험교구 및 안전장구 확보','초중고','표준운영비의 3% 이상','미래시민교육과','','',''],
+ ['r','9','SW교육 피지컬 컴퓨팅 교구','초중고특','학교 실정에 맞게 일정액 이상','미래시민교육과','','',''],
+ ['r','10','교육공무직원 대체근로자 인건비','유초중고특','1일 임금 × 4일 × 교육공무직원 정수 범위','노동정책과','','',''],
+ ['r','11','학교 먹는 물 관리','유초중고특','정수기 수질검사 12,600원, 저수조 62,300원','안전총괄과','','',''],
+ ['r','12','산업안전보건관리','유초중고특','재해예방안전관리비 교당 1,000천원 이상','안전총괄과','','',''],
+ ['r','13','학급운영비','유초중고특','급당 400천원 이상','유초등교육과 등','','','담임 자율권 보장. 연말 1회성 간식이나 학년 운영비 성격으로 쓰지 않아요.'],
+ ['r','14','교원 자율연수비 지원','유초중고특','교원 정원 × 250천원 이상','유초등교육과 등','','','1인 연 최대 250천원(본인 부담액 기준), 학교별 지급 기준 마련.'],
+ ['r','15','보결 수업비','유초중고특','시간당 15천원 (보결 강사는 21~25천원)','유초등교육과 등','','','초등 교담 교사가 임시담임일 때 초과 시수도 지급 가능.'],
+ ['r','16','특수교육운영비','유초중고','표준교육비의 1% 이상','중등특수교육과','','',''],
+ ['r','17','장애인식 개선 교육','유초중고','학생 급당 50천원 이상, 교직원 연수 강사당 110천원','중등특수교육과','','',''],
+ ['r','18','교과서 분배 경비','초중고특','교당 300천원 내외','중등특수교육과 등','','',''],
+ ['r','19','중학교 맞춤형 교육과정 지원','중특','기본 2,500천원 + 1학년 학급당 1,500천원','중등특수교육과','','',''],
+ ['r','20','학교도서관 운영 활성화','초중고특','자료구입비 표준교육비의 3% 이상 + 운영 활성화 2% 이상','진로진학과','','','도서구입비 조기 집행, 자료구입비의 5% 이상 고전·인문학 권장.'],
+ ['r','21','진로교육 활성화','초중고특','진로체험 15천원 × 학생, 진로심리검사 5천원 × 학생 (강사당 70천원)','진로진학과','','',''],
+ ['r','22','특성화고 실험·실습비','고','표준교육비의 5~15% 이상','진로진학과','','',''],
+ ['r','23','학생 독서·토론동아리','초중고특','교당 1,000천원 이상','진로진학과','','',''],
+ ['r','24','학생 경제·금융동아리','초중고특','교당 1,000천원','진로진학과','','',''],
+ ['r','25','학교 보건실 시설·설비 구축비','유초중고특','보건실 시설 확충비','체육건강예술교육과','','',''],
+ ['r','26','응급환자 후송 및 초진비','유초중고특','교당 700천원 (후송 20천원 × 10건 + 초진 50천원 × 10건)','체육건강예술교육과','','',''],
+ ['r','27','감염병 예방 필수 방역물품','유초중고특','학급당 50천원 이내 (비축 부족분)','체육건강예술교육과','','',''],
+ ['r','28','교직원 심폐소생술 등 응급처치 연수','유초중고특','강사 1인 230천원, 외부기관 연수 1인 40천원','체육건강예술교육과','','',''],
+ ['r','29','초등학생 문화예술 체험비','초','5학년 학생 1인 15천원','체육건강예술교육과 등','','',''],
+ ['r','30','학생 문화예술동아리','초중고특','교당 1,000천원 내외','체육건강예술교육과 등','','',''],
+ ['r','31','학생 별도검사','초중고특','소변검사 초 2·3·5·6학년 1인 1,530원 등','체육건강예술교육과','','',''],
+ ['r','32','건강체력교실 운영','초중고','교당 500천원','체육건강예술교육과','','',''],
+ ['r','33','교직원 결핵검진','유초중고특','1인 8,300원 (잠복결핵 단가는 2027. 1. 확정)','체육건강예술교육과','','',''],
+ ['r','34','자동심장충격기(AED) 설치·유지관리','유초중고특','교체 대당 2,500천원, 배터리·패드 500천원','체육건강예술교육과','','',''],
+ ['r','35','교내 학교스포츠클럽 리그','초중고','교당 1,500천원 (학기당 1회 이상)','체육건강예술교육과','','',''],
+ ['r','36','어린이 놀 권리 보장 사업','초','교당 1,000천원','인성생활교육과','','',''],
+ ['r','37','자살예방(생명존중) 교육','초중고특','학생 6차시 이상 등, 일정액 이상','인성생활교육과','','',''],
+ ['r','38','학교상담실(Wee클래스) 운영','초중고특','교당 2,000천원 (12학급 기준)','인성생활교육과','','',''],
+ ['r','39','교원 안심번호 서비스','유초중고특','5천원 × 12개월 × 희망 교원','인성생활교육과','','',''],
+ ['r','40','개별학생교육지원·학교폭력 분리학생 지도비','초중고특','시간당 10천원','인성생활교육과','','',''],
+ ['r','41','지방공무원 역량 강화','유초중고특','1인 250천원','총무과','','',''],
+ ['r','42','생태전환교육 운영','유초중고특','교당 1,000천원 내외','시민협치진흥원','','',''],
+ ['r','43','기후위기 비상행동 실천단 운영','유초중고특','교당 500천원','시민협치진흥원','','','지침 안에서 표기가 서로 달라요. 별첨3(주요 변경 사항)은 ‘폐지’라고 하지만 권장사업 목록에는 남아 있어요. 편성 전에 교육청에 확인하세요.']
+];
+const ADK = {g:['가산금','g'], t:['총액배분','t'], r:['권장(자율)','r']};
+S.addon = [
+ {id:'ad-kind', t:'세 가지 목록은 무엇이 다른가요?', k:'가산금 총액배분사업 권장 자율사업 차이 정의 남으면 정산 반납 가용재원', h:''},
+ {id:'ad-rule', t:'쓸 때 꼭 지킬 조건', k:'업무추진비 비율 20% 10% 공약 이행 700천원 친목회비 상품권 문구점 몰아주기 조건 제한', h:''},
+ {id:'ad-list', t:'사업 찾아보기', k:'사업 목록 찾기', h:''}
+];
+const ADRULE = [
+ ['학생자치회 운영비','g','교당 700천원 이상을 학생회 공약 이행에 집행, 단순 비품 구입은 원칙적으로 불가'],
+ ['학부모 학교참여 활동','g','목적사업업무추진비 20% 이내, 학부모회 의견 수렴, 개산급 집행 가능'],
+ ['학부모동아리','g','업무추진비(식사·간식) 20%, 최대 160천원'],
+ ['전문적 학습공동체','g','업무추진비 10% 이내, 취미 동호회 성격 동아리 지원 불가'],
+ ['교직원회 운영비','g','친목회비 성격 집행 금지'],
+ ['학습준비물','g','필수 편성(학생 1인 30천원 이상), 학습준비물이 아닌 물품 구매 금지, 15% 이상 인근 문구점 권장'],
+ ['위험성평가 컨설팅','g','남은 돈은 재해예방 예산으로 집행 가능'],
+ ['학생맞춤통합지원','t','업무추진비 20% 이내, 학원비·현금·상품권 불가'],
+ ['학교폭력 책임교사 수업경감','t','책임교사에게 수업 시수 몰아주기 지양'],
+ ['학급운영비','r','담임 자율권 보장, 연말 1회성 간식·학년 운영비 성격 집행 금지'],
+ ['교원 자율연수비','r','1인 연 최대 250천원(본인 부담액 기준), 학교별 지급 기준 마련']
+];
+let adState = {k:'all', lv:'초', hideSp:true, q:''};
+function renderAddon(focus){
+  const p = pageById('addon');
+  if(focus){ adState = {k:'all', lv:'all', hideSp:false, q:focus}; }
+  const cnt = (k)=>ADDON.filter(a=>a[0]===k).length;
+  app.innerHTML = pageHead(p) + tocHtml(S.addon) + `
+  <section class="card" id="ad-kind"><h3>세 가지 목록은 무엇이 다른가요?</h3>
+   <div class="tscroll"><table class="tbl"><tr><th></th><th>가산금 (${cnt('g')}개)</th><th>총액배분사업 (${cnt('t')}개)</th><th>권장(자율)사업 (${cnt('r')}개)</th></tr>
+   <tr><th>뜻</th><td>개별 학교의 특수성을 감안해 차등 지원하는 경비. 2026 통합사업 상당수가 옮겨 왔어요.</td><td>학교기본운영비로 충당하기 어려운 특정 사업 수요에 총액으로 주는 목적성 경비</td><td>교육청이 학교 자체 예산으로 편성하라고 <b>권장</b>하는 사업</td></tr>
+   <tr><th>돈은</th><td>교육청이 줘요 (학교기본운영비)</td><td>교육청이 줘요 (학교운영비에 포함)</td><td>학교 자체 재원으로</td></tr>
+   <tr><th>남으면</th><td>사업 목적 달성 후 <b>학교 가용재원</b>으로 사용 가능 (필요시 교부액 조정)</td><td>사업마다 <b>정산·반납</b> 여부가 달라요 (목록의 ○/X)</td><td>학교 돈</td></tr>
+   <tr><th>꼬리표</th><td><span class="tg g">[가산금]</span></td><td><span class="tg t">[총액배분]</span></td><td><span class="tg s">[자체]</span></td></tr></table></div>
+   <div class="note">권장(자율)사업은 의무가 아니에요. 학교장이 교육과정과 재정 상황을 고려해 자율적으로 편성해요. ${LOC}</div></section>
+  <section class="card" id="ad-rule"><h3>쓸 때 꼭 지킬 조건</h3>
+   <div class="tscroll"><table class="tbl"><tr><th>사업</th><th>종류</th><th>조건</th></tr>${ADRULE.map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="tg ${r[1]}">${ADK[r[1]][0]}</span></td><td>${r[2]}</td></tr>`).join('')}</table></div>
+   <p style="font-size:14px;color:var(--muted)">비율 한도는 <b>그 사업 지원 총액</b>을 기준으로 계산해요. 예: 학생맞춤통합지원 1,000천원이면 업무추진비는 200천원까지.</p></section>
+  <section class="card" id="ad-list"><h3>사업 찾아보기</h3>
+   <div class="seg ad-k" role="group" aria-label="종류">${[['all','전체'],['g','가산금'],['t','총액배분'],['r','권장(자율)']].map(x=>`<label><input type="radio" name="adk" value="${x[0]}" ${adState.k===x[0]?'checked':''}> ${x[1]}</label>`).join('')}</div>
+   <div class="row2"><div class="fld"><label class="l" for="adLv">학교급</label><select id="adLv">${[['초','초등학교'],['all','전체'],['유','유치원'],['중','중학교'],['고','고등학교'],['특','특수학교']].map(x=>`<option value="${x[0]}" ${adState.lv===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+   <div class="fld"><label class="l" for="adQ">사업 이름·내용 찾기</label><input type="text" id="adQ" placeholder="예: 생존수영, 업무추진비, 학급" value="${esc(adState.q)}"></div></div>
+   <label class="chk"><input type="checkbox" id="adSp" ${adState.hideSp?'checked':''}> 일부 지정 학교만 받는 사업은 숨기기</label>
+   <p class="rcount" id="adCnt"></p><div id="adBox"></div>
+   <p class="ig-cap">기준 금액 단위는 천원이에요(단가는 원). 실제 교부액은 교육청 통보액을 확인하세요. 출처: 2027학년도 학교회계 예산편성 기본지침 Ⅵ·Ⅶ·Ⅷ ${LOC}</p>
+   <p><button class="btn pri" data-go="calc" data-calc="base">우리 학교 기준액 계산하기</button></p></section>` + pnHtml('addon');
+  const box = document.getElementById('adBox');
+  const draw = ()=>{
+    adState.k = app.querySelector('input[name=adk]:checked').value; adState.lv = document.getElementById('adLv').value;
+    adState.hideSp = document.getElementById('adSp').checked; adState.q = document.getElementById('adQ').value.trim();
+    const toks = expand(adState.q);
+    const rows = ADDON.filter(a=> (adState.k==='all'||a[0]===adState.k) && (adState.lv==='all'||a[3].includes(adState.lv)) && !(adState.hideSp && a[7].includes('s'))
+      && (!adState.q || toks.every(g=>g.some(t=>(a[2]+' '+a[4]+' '+a[5]+' '+a[8]).includes(t)))));
+    document.getElementById('adCnt').textContent = rows.length+'개 사업';
+    let last = '';
+    box.innerHTML = rows.length? rows.map(a=>{
+      const head = (adState.k==='all' && a[0]!==last)? `<div class="ad-h">${ADK[a[0]][0]}</div>` : ''; last = a[0];
+      const st = a[0]==='t'? `<span class="ad-st">정산 ${a[6][0]==='O'?'○':'✕'} · 반납 ${a[6][1]==='O'?'○':'✕'}</span>` : '';
+      return head + `<div class="ad-i" id="ad-${a[0]}${a[1]}"><div class="ad-t"><span class="tg ${a[0]}">${ADK[a[0]][0]} ${esc(a[1])}</span> <b>${hlText(a[2],toks)}</b>${a[7].includes('n')?' <span class="badge b-new">신규</span>':''}${a[7].includes('s')?' <span class="badge b-loc">지정교</span>':''}</div>
+      <div class="ad-c">${hlText(a[4],toks)}</div><div class="ad-m">${esc(a[3].split('').join('·'))} · ${esc(a[5])} ${st}</div>${a[8]?`<div class="ad-n">${hlText(a[8],toks)}</div>`:''}</div>`;
+    }).join('') : '<div class="empty">조건에 맞는 사업이 없어요. 학교급을 ‘전체’로 바꾸거나 다른 말로 찾아보세요.</div>';
+  };
+  app.querySelectorAll('input[name=adk]').forEach(r=>r.addEventListener('change',draw));
+  ['adLv','adSp'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
+  document.getElementById('adQ').addEventListener('input',draw);
+  draw();
+}
+
+/* ───────── 요구서 엑셀 점검기 ───────── */
+S.check = [{id:'x-tool', t:'요구서 엑셀 점검기', k:'점검기 엑셀 업로드 자가점검 산출식 계산 불일치 등호 중복 천원 단위 꼬리표 통합 오타 기준 미달 증감', h:''}];
+const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+let xlsxP = null;
+function loadXlsx(){
+  if(window.XLSX) return Promise.resolve();
+  if(!xlsxP) xlsxP = new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=XLSX_URL; s.onload=()=>ok(); s.onerror=()=>{ xlsxP=null; no(new Error('load')); }; document.head.appendChild(s); });
+  return xlsxP;
+}
+const CK_COLS = {dept:['부서명','부서'],biz:['세부사업명','세부사업'],item:['세부항목명','세부항목'],cost:['원가통계비목명','원가통계비목','비목'],desc:['산출내역'],f:['산출식','산출기초'],amt:['요구금액','예산액','요구액'],pf:['전년산출식'],pamt:['전년요구금액','전년예산액'],diff:['증감']};
+const CK_SAMPLE = [
+ ['부서명','세부사업명','세부항목명','원가통계비목명','산출내역','산출식','요구금액','사업담당자','전년산출식','전년요구금액','증감'],
+ ['교무부','교과활동지원','학습준비물구입지원','학습준비물','학습준비물구입비[가산금]','25,000원*550명=',13750000,'가','30,000원*540명=',16200000,-2450000],
+ ['교무부','자율·자치활동','학급운영비','교육운영비','학급운영비','350,000원*24학급*1회',8400000,'가','350,000원*24학급*1회=',8400000,0],
+ ['교무부','교직원복지','교직원생일기념경비','교직원복지비','교직원생일기념경비','35,000원*45명*1회=',1575000,'가','30,000원*45명*1회=',1350000,225000],
+ ['교육과정운영팀','교무학사운영','입학식및졸업식','교육운영비','입학식물품구입비','900,000원*1회=',900000,'나','900,000원*1회=',900000,0],
+ ['교육과정운영팀','교무학사운영','입학식및졸업식','교육운영비','입학식물품구입비','900,000원*1회=',900000,'나','900,000원*1회=',900000,0],
+ ['교육과정운영팀','학생복지운영','졸업앨범제작','학생복지비','졸업앨범제작비[통합]','60,000원*92부=',5520000,'다','60,000원*90부=',5400000,120000],
+ ['교육과정운영팀','현장체험학습활동','현장학습','교육운영비','현장체험학습비[가산금]','30,000원*550명*1회=',16500000,'다','30,000원*540명*1회=',16200000,300000],
+ ['보건실','학생및교직원보건안전관리','교직원건강검사비','교직원복지비','교직원 결핵검진비','8,130원*30명=',244000,'라','8,130원*30명=',244000,0],
+ ['보건실','학교환경위생관리','먹는물관리','일반수용비','정수기렌탈비','30,000원*9대*12개월=',3420000,'라','30,000원*9대*12개월=',3240000,180000],
+ ['연구부','교원역량강화','교원자율연수','교직원복지비','교원자율연수비','200,000원*40명=',8000000,'마','200,000원*38명=',7600000,400000],
+ ['연구부','교원역량강화','전문적학습공동체','목적사업업무추진비','협의회비[가산금]','45,000원*20명*2회=',1800000,'마','40,000원*20명*2회=',1600000,200000],
+ ['병설유치원','유치원 교과활동','교과운영','교육운영비','현장체험 교사입장료','10,000월*4명=',40000,'바','10,000월*4명=',40000,0],
+ ['행정실','학교시설관리','시설유지관리','일반수용비','소규모수선비[자체]','5,000,000원*1식=',5000000,'사','2,000,000원*1식=',2000000,3000000]
+];
+function ckNum(v){ if(typeof v==='number') return v; const s=String(v||'').replace(/[,\s원]/g,''); const n=parseFloat(s); return isNaN(n)?null:n; }
+function ckEval(f){
+  let s = String(f||'').replace(/=\s*$/,'').replace(/[×xX]/g,'*');
+  if(!s.trim()) return null;
+  const terms = s.split('+'); let sum = 0, any = false;
+  for(const t of terms){ const nums = (t.match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>parseFloat(x.replace(/,/g,''))).filter(x=>!isNaN(x)); if(!nums.length) continue; any = true; sum += nums.reduce((a,b)=>a*b,1); }
+  return any? sum : null;
+}
+function ckFirst(f){ const m = String(f||'').match(/\d[\d,]*(?:\.\d+)?/); return m? parseFloat(m[0].replace(/,/g,'')) : null; }
+function ckFindHeader(rows){
+  for(let r=0;r<Math.min(rows.length,15);r++){
+    const row = rows[r].map(c=>String(c).replace(/\s/g,''));
+    const idx = {};
+    Object.keys(CK_COLS).forEach(k=>{ const i = row.findIndex(c=>CK_COLS[k].some(n=>c===n)); if(i>=0) idx[k]=i; });
+    if(idx.f!==undefined && idx.amt!==undefined) return {r, idx};
+  }
+  return null;
+}
+function ckAnalyze(rows){
+  const h = ckFindHeader(rows); if(!h) return null;
+  const I = h.idx, get = (row,k)=> I[k]===undefined? '' : row[I[k]];
+  const items = [], issues = [], seen = {}, byTag = {}, byDept = {};
+  let total = 0, noTag = 0, n = 0;
+  for(let r=h.r+1;r<rows.length;r++){
+    const row = rows[r]; if(!row || !row.some(c=>String(c).trim()!=='')) continue;
+    const f = String(get(row,'f')||'').trim(), amt = ckNum(get(row,'amt')), desc = String(get(row,'desc')||'').trim();
+    if(!f && !amt && !desc) continue;
+    n++;
+    const it = {r:r+1, dept:String(get(row,'dept')||''), biz:String(get(row,'biz')||''), item:String(get(row,'item')||''), cost:String(get(row,'cost')||''), desc, f, amt:amt||0};
+    items.push(it); total += it.amt||0;
+    byDept[it.dept||'(부서 없음)'] = (byDept[it.dept||'(부서 없음)']||0) + (it.amt||0);
+    const tags = (desc.match(/\[([^\]]+)\]/g)||[]).map(t=>t.slice(1,-1));
+    const tk = tags.length? tags.join('+') : '(꼬리표 없음)'; if(!tags.length) noTag++;
+    byTag[tk] = (byTag[tk]||0) + (it.amt||0);
+    const add = (lv,msg)=>issues.push({lv,msg,it});
+    const val = ckEval(f);
+    if(f && val===null) add('w','산출식에서 숫자를 찾지 못했어요.');
+    if(!f && amt) add('w','요구금액은 있는데 산출식이 비어 있어요.');
+    if(f && !amt) add('i','산출식은 있는데 요구금액이 비어 있거나 0이에요.');
+    if(val!==null && amt){
+      const ok = Math.abs(val-amt)<1 || Math.ceil(val/1000-1e-9)*1000===amt || Math.round(val/1000)*1000===amt || Math.floor(val/1000)*1000===amt;
+      if(!ok) add('e',`산출식 계산값 ${won(val)}과 요구금액 ${won(amt)}이 달라요.`);
+      else if(amt%1000) add('i','요구금액이 천원 단위가 아니에요. 예산서에는 천원 단위로 올려 적어요.');
+    }
+    if(f && !/=\s*$/.test(f)) add('i','산출식 끝에 = 이 빠졌어요.');
+    if(/\d[\d,]{2,}\s*월/.test(f.replace(/개월/g,''))) add('w','금액 뒤에 ‘원’ 대신 ‘월’로 적은 것 같아요.');
+    if(/(^|\*)\s*1\s*식/.test(f) && !tags.some(t=>/총액배분|목적/.test(t))) add('i','‘1식’(총액)으로 잡았어요. 교부액을 그대로 옮긴 것이 아니면 단가 × 수량으로 풀어 써 주세요.');
+    if(tags.includes('통합')) add('w','옛 꼬리표 [통합]이에요. 2027년에는 [가산금] 또는 [총액배분]으로 바꿔 적어요.');
+    if(tags.some(t=>/가산금|총액배분/.test(t)) && /일반업무추진비|기관운영업무추진비|사업추진업무추진비/.test(it.cost)) add('w','가산금·총액배분사업 안의 업무추진비는 ‘목적사업업무추진비’로 편성해요.');
+    const key = [it.dept,it.biz,it.item,it.cost,desc,f].join('|');
+    if(seen[key]) add('w',`${seen[key]}행과 내용이 똑같아요. 중복이 아닌지 확인하세요.`); else seen[key] = it.r;
+    const pamt = ckNum(get(row,'pamt'));
+    if(pamt && amt){ const d = amt-pamt; if(Math.abs(d)>=1000000 && Math.abs(d)>=pamt*0.5) add('i',`전년보다 ${d>0?'+':''}${won(d)} 바뀌었어요. 조정협의회에서 사유를 물을 수 있어요.`); }
+    const u = ckFirst(f), name = desc || it.item, perHead = /\d\s*(명|인)/.test(f);
+    HINT.forEach(hh=>{ if(!hh[4] || u===null || !hh[0].test(name)) return;
+      if(hh[3]==='min' && u<hh[1]) add(hh[0].source.indexOf('학습준비물')>=0?'w':'i', hh[2]+` — 지금 단가 ${won(u)}`);
+      if(hh[3]==='max' && perHead && u>hh[1]) add('w', hh[2]+` — 지금 1인 단가 ${won(u)}`); });
+  }
+  return {items, issues, total, noTag, n, byTag, byDept, sheetHdr:h.r+1};
+}
+let ckLast = null, ckFilter = 'all';
+function renderCheck(){
+  const p = pageById('check');
+  app.innerHTML = pageHead(p) + `<section class="card" id="x-tool"><h3>요구서 엑셀 점검기</h3>
+  <div class="tip"><b>파일은 어디에도 보내지 않아요</b>선택한 엑셀은 이 브라우저 안에서만 읽고, 화면을 닫으면 사라져요. 사업담당자 이름 칸은 결과에 보여 주지 않아요.</div>
+  <div class="ck-in"><label class="btn pri ck-file">엑셀 파일 고르기 (.xls, .xlsx)<input type="file" id="ckFile" accept=".xls,.xlsx,.xlsm,.csv"></label><button class="btn" type="button" id="ckDemo">예시 파일로 해 보기</button></div>
+  <p class="ig-cap" id="ckMsg">‘산출식’과 ‘요구금액’ 칸이 있는 시트를 찾아 점검해요. 학교 양식이 달라도 칸 이름이 같으면 읽을 수 있어요.</p>
+  <div id="ckOut"></div></section>
+  <section class="card" id="x-what"><h3>무엇을 점검하나요?</h3>
+  <table class="tbl"><tr><th>구분</th><th>점검 내용</th></tr>
+  <tr><td><span class="ck-lv e">오류</span></td><td>산출식을 계산한 값과 요구금액이 다름 (천원 단위 올림·반올림은 맞는 것으로 봐요)</td></tr>
+  <tr><td><span class="ck-lv w">주의</span></td><td>똑같은 행 중복, 옛 꼬리표 [통합], ‘원’을 ‘월’로 적은 오타, 산출식 없는 요구금액, 학습준비물 1인 30천원 미만, 간담회 1인 40천원·생일 30천원 초과</td></tr>
+  <tr><td><span class="ck-lv i">참고</span></td><td>산출식 끝 = 누락, 천원 단위가 아닌 요구금액, ‘1식’ 총액 편성, 전년 대비 큰 증감(50% 이상이면서 100만원 이상), 권장 기준(학급운영비 400천원, 자율연수비 250천원) 미만</td></tr></table>
+  <div class="note">점검 결과는 참고용이에요. 학교마다 꼬리표 쓰는 법과 양식이 달라서, ‘참고’는 문제가 아닐 수도 있어요. 기준 금액은 ${LOC} 기준이에요.</div></section>` + pnHtml('check');
+  const msg = document.getElementById('ckMsg');
+  const run = (rows,label)=>{ const res = ckAnalyze(rows); if(!res){ msg.innerHTML = '<b style="color:var(--red)">‘산출식’과 ‘요구금액’ 칸을 찾지 못했어요.</b> 첫 줄(또는 위쪽 15줄 안)에 칸 이름이 있는지 확인해 주세요.'; document.getElementById('ckOut').innerHTML=''; return; }
+    ckLast = res; ckFilter = 'all'; msg.textContent = label+' · '+res.n+'개 행을 점검했어요.'; drawCheck(); };
+  document.getElementById('ckDemo').onclick = ()=>run(CK_SAMPLE,'예시 파일(가상 데이터)');
+  document.getElementById('ckFile').addEventListener('change',e=>{
+    const file = e.target.files[0]; if(!file) return;
+    msg.textContent = '파일을 읽는 중이에요…';
+    loadXlsx().then(()=>file.arrayBuffer()).then(buf=>{
+      const wb = XLSX.read(buf,{type:'array'});
+      let best = null;
+      for(const name of wb.SheetNames){ const rows = XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''}); if(ckFindHeader(rows)){ best = {name,rows}; break; } }
+      if(!best){ msg.innerHTML = '<b style="color:var(--red)">‘산출식’과 ‘요구금액’ 칸이 있는 시트를 찾지 못했어요.</b>'; return; }
+      run(best.rows, esc(file.name)+' › ‘'+esc(best.name)+'’ 시트');
+    }).catch(()=>{ msg.innerHTML = '<b style="color:var(--red)">파일을 읽지 못했어요.</b> 인터넷 연결(엑셀 읽기 도구를 내려받아요)과 파일 형식을 확인해 주세요.'; });
+    e.target.value = '';
+  });
+}
+function drawCheck(){
+  const res = ckLast, o = document.getElementById('ckOut'); if(!res||!o) return;
+  const c = {e:0,w:0,i:0}; res.issues.forEach(x=>c[x.lv]++);
+  const list = res.issues.filter(x=>ckFilter==='all'||x.lv===ckFilter).sort((a,b)=>'ewi'.indexOf(a.lv)-'ewi'.indexOf(b.lv)||a.it.r-b.it.r);
+  const tagRows = Object.entries(res.byTag).sort((a,b)=>b[1]-a[1]);
+  const deptRows = Object.entries(res.byDept).sort((a,b)=>b[1]-a[1]);
+  const LV = {e:'오류',w:'주의',i:'참고'};
+  o.innerHTML = `<div class="out"><div class="tot"><small>요구금액 합계 · ${res.n}개 행</small>${won(res.total)}</div>
+  <div class="ck-sum">${['e','w','i'].map(k=>`<button type="button" class="ck-chip ${k} ${ckFilter===k?'on':''}" data-ckf="${k}"><b>${c[k]}</b>${LV[k]}</button>`).join('')}<button type="button" class="ck-chip all ${ckFilter==='all'?'on':''}" data-ckf="all"><b>${res.issues.length}</b>전체</button></div>
+  ${res.issues.length?'':'<p style="margin:10px 0 0">눈에 띄는 문제를 찾지 못했어요.</p>'}</div>
+  ${list.length?`<div class="tscroll"><table class="tbl ck-t"><tr><th class="n">행</th><th>부서 · 세부항목 · 산출내역</th><th>산출식 · 요구금액</th><th>점검 결과</th></tr>${list.map(x=>`<tr><td class="n">${x.it.r}</td><td><span class="ck-d">${esc(x.it.dept)} · ${esc(x.it.item)}</span>${esc(x.it.desc)}</td><td class="mono">${esc(x.it.f)}<br><span class="ck-d">${x.it.amt?won(x.it.amt):'—'}</span></td><td><span class="ck-lv ${x.lv}">${LV[x.lv]}</span> ${esc(x.msg)}</td></tr>`).join('')}</table></div>`:''}
+  <div class="jbtns"><button class="btn" type="button" id="ckCopy">점검 결과 복사 (엑셀에 붙여 넣기)</button></div>
+  <div class="gg-w ck-agg"><div><h4>재원 꼬리표별</h4><table class="tbl">${tagRows.map(t=>`<tr><td>${esc(t[0])}</td><td class="n">${won(t[1])}</td></tr>`).join('')}</table>${res.noTag?`<p class="ig-cap">꼬리표 없는 행 ${res.noTag}개 — 학교에 따라 자체 재원은 꼬리표를 생략하기도 해요.</p>`:''}</div>
+  <div><h4>부서별</h4><table class="tbl">${deptRows.map(t=>`<tr><td>${esc(t[0])}</td><td class="n">${won(t[1])}</td></tr>`).join('')}</table></div></div>`;
+  o.querySelectorAll('[data-ckf]').forEach(b=>b.onclick=()=>{ ckFilter = b.dataset.ckf; drawCheck(); });
+  document.getElementById('ckCopy').onclick = (e)=>{ const t = ['행\t구분\t부서\t세부항목\t산출내역\t산출식\t요구금액\t점검 결과'].concat(list.map(x=>[x.it.r,LV[x.lv],x.it.dept,x.it.item,x.it.desc,x.it.f,x.it.amt,x.msg].join('\t'))).join('\n'); fbCopy(t,e.target); };
+}
+
 let flowRO = null;
 function bindWidgets(){
   if(flowRO){ flowRO.disconnect(); flowRO = null; }
   const fl = document.getElementById('igFlow');
   if(fl){ drawFlow(fl); flowRO = new ResizeObserver(()=>drawFlow(fl)); flowRO.observe(fl); }
   if(document.getElementById('spOut')){ ['spA','spB','spC','spD','spE','spF'].forEach(id=>document.getElementById(id).addEventListener('input',drawSurplus)); drawSurplus(); }
-  if(document.getElementById('rbN')){ document.getElementById('rbN').addEventListener('input',drawRun); drawRun(); }
+  if(document.getElementById('rbN')){ ['rbN','rbC'].forEach(id=>document.getElementById(id).addEventListener('input',drawRun)); drawRun(); }
+  if(document.getElementById('pcA')){ document.getElementById('pcA').addEventListener('input',drawPay); drawPay(); }
+  if(document.getElementById('prQ')) initPrices();
+  if(document.getElementById('fbRows')) initFormula();
+  if(document.getElementById('ddIn')) initDday();
   app.querySelectorAll('[data-jr]').forEach(b=>b.addEventListener('click',()=>{ judgeStep('R:'+b.dataset.jr, ['예산 옮기기 지도']); scrollToAnchor('j-tool'); }));
   app.querySelectorAll('[data-tk]').forEach(b=>b.addEventListener('click',()=>{ const r = document.querySelector('input[name=tk][value='+b.dataset.tk+']'); if(r){ r.checked = true; r.dispatchEvent(new Event('change',{bubbles:true})); r.closest('.fld').scrollIntoView({behavior:'smooth',block:'center'}); } }));
 }
@@ -1445,14 +2413,16 @@ function renderHome(){
       <table class="gj" aria-hidden="true"><tr><th>담당</th><th>교감</th><th>교장</th></tr><tr><td><span class="sig">확인</span></td><td><span class="sig">확인</span></td><td><span class="seal">한눈에</span></td></tr></table>
     </div>
     <form class="sbox" id="homeSearch" role="search"><span class="lb">${svg('search')}<span>찾기</span></span><input id="homeQ" type="search" placeholder="예: 출장비, 전용, 이월" autocomplete="off" aria-label="검색어"><button type="submit">검색</button></form>
-    <div class="chips"><span class="cl-l">자주 찾는 말</span>${['강사수당','출장 여비','전용','성립전예산','세금계산서','학생 간식','이월','업무추진비 한도','품의'].map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join('')}</div>
+    <div class="chips"><span class="cl-l">자주 찾는 말</span>${['예산요구서','가산금','강사수당','출장 여비','전용','성립전예산','세금계산서','학생 간식','이월','업무추진비 한도','품의'].map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join('')}</div>
   </section>
   <section class="sheet now">
     <div class="stampm" aria-hidden="true"><div>${m}월<small>점검</small></div></div>
     <div class="lbl">지금 이 시기에 점검할 것</div>
     <h3>${esc(c.t)}</h3>
     <ul>${items}</ul>
+    ${ddHome()}
     <button class="lk" data-go="calendar" data-anchor="c-${c.m||'mo'}">1년 예산 달력에서 자세히 보기</button>
+    ${[11,12,1].includes(m)?'<span class="now-sep">·</span><button class="lk" data-go="request">예산요구서 쓰기</button>':''}
   </section>
   <div class="sec-t">누구신가요?</div>
   <div class="who">
@@ -1465,11 +2435,16 @@ function renderHome(){
   f.addEventListener('submit',e=>{e.preventDefault(); const q=document.getElementById('homeQ').value.trim(); if(q) go('search',null,{q});});
 }
 
+function ddHome(){
+  const v = ddGet(), d = ddDiff(v);
+  if(!v || d===null || d< -3 || d>120) return '';
+  return `<div class="dd-home${d<=3?' late':''}"><span>우리 학교 예산요구서 제출 마감</span><b>${ddLabel(v)}</b><small>${ddDate(v)}</small><button class="lk" data-go="request" data-anchor="q-submit">체크리스트</button></div>`;
+}
 function fmtItem(t,plain){
   let s = t.replace(/^TEXT/,'');
-  const loc = /LOC/.test(s), nw = /NEW/.test(s);
-  s = s.replace(/LOC|NEW/g,'').trim();
-  if(!plain){ if(loc) s+=' '+LOC; if(nw) s+=' '+NEW; }
+  const loc = /LOC/.test(s), nw = /NEW/.test(s), ck = /CHK/.test(s);
+  s = s.replace(/LOC|NEW|CHK/g,'').trim();
+  if(!plain){ if(loc) s+=' '+LOC; if(nw) s+=' '+NEW; if(ck) s+=' '+CHK; }
   return s;
 }
 
@@ -1489,10 +2464,10 @@ function renderGeneric(id){
   const p = pageById(id);
   let list = S[id];
   let body = sectionCards(list);
-  body = body.replace('CHECK1', checkHtml('b',CHECK_BUDGET)).replace('CHECK2', checkHtml('m',CHECK_MONTH));
+  body = body.replace('CHECK1', checkHtml('b',CHECK_BUDGET)).replace('CHECK2', checkHtml('m',CHECK_MONTH)).replace('CHECK3', checkHtml('q',CHECK_REQ));
   body = body.replace('RUNCOST', runCostHtml()).replace('INBARS', barsHtml(EX_IN,'')).replace('OUTBARS', barsHtml(EX_OUT,'a'));
   app.innerHTML = pageHead(p) + tocHtml(list) + body + pnHtml(id);
-  if(id==='admin') bindChecks();
+  bindChecks();
 }
 
 /* 체크리스트 (브라우저에 가볍게 저장) */
@@ -1535,12 +2510,21 @@ function runCostHtml(){
 }
 
 /* 어느 비목 */
-function renderWhere(hl){
+function renderWhere(hl,bz,act){
   const p = pageById('where');
-  app.innerHTML = pageHead(p) + `<section class="card" id="w-list"><h3>지출별 예산 과목 찾기</h3>
+  app.innerHTML = pageHead(p) + tocHtml([{id:'w-act',t:'활동별 편성 안내'},{id:'w-list',t:'지출별 예산 과목 찾기'},{id:'w-biz',t:'이 활동은 어느 세부사업?'}]) + `<section class="card" id="w-act"><h3>활동별 편성 안내</h3>
+  <p style="font-size:14.5px">자주 묻는 활동을 고르면 <b>어디에</b>(세부사업·세부항목), <b>무엇으로</b>(지출별 비목), <b>얼마나</b>(재원·기준)를 한 번에 보여 줘요.</p>
+  <div class="act-chips">${ACT.map((a,i)=>`<button type="button" class="act-chip" data-ai="${i}">${esc(a.n)}</button>`).join('')}</div>
+  <div id="actBox"></div></section>
+  <section class="card" id="w-list"><h3>지출별 예산 과목 찾기</h3>
   <div class="fld"><input type="text" id="whereQ" placeholder="예: 간식, 강사, 도서, 생일" aria-label="지출 찾기" value="${esc(hl||'')}"></div>
   <div id="whereList"></div>
-  <div class="note">원가통계비목(예: 일반수용비)은 목(예: B10 학교운영비)보다 한 단계 아래 분류예요. 어느 세부사업에 넣을지는 그 교육활동이 속한 사업에 따라 달라져요. ${LOC}</div></section>` + pnHtml('where');
+  <div class="note">원가통계비목(예: 일반수용비)은 목(예: B10 학교운영비)보다 한 단계 아래 분류예요. 어느 세부사업에 넣을지는 아래 ‘세부사업 찾기’에서 찾아보세요. ${LOC}</div></section>
+  <section class="card" id="w-biz"><h3>이 활동은 어느 세부사업?</h3>
+  <p style="font-size:14.5px">정책사업 → 단위사업 → 세부사업 구조에서 내 활동이 들어갈 자리를 찾아요. 세부항목 예시는 학교 여건에 맞게 더할 수 있어요.</p>
+  <div class="fld"><input type="text" id="bizQ" placeholder="예: 학습준비물, 학급운영비, 생존수영, 배움터지킴이, 도서" aria-label="세부사업 찾기" value="${esc(bz||'')}"></div>
+  <p class="rcount" id="bizCnt"></p><div id="bizBox"></div>
+  <p class="ig-cap">출처: 2027 예산편성 기본지침 제4장 별표2(세출예산 사업별 예산구조)에서 초등학교에 해당하는 부분을 골랐어요. ${LOC}</p></section>` + pnHtml('where');
   const inp = document.getElementById('whereQ'), box = document.getElementById('whereList');
   const draw = ()=>{
     const q = inp.value.trim();
@@ -1549,6 +2533,21 @@ function renderWhere(hl){
     box.innerHTML = rows.length? rows.map(r=>`<div class="wh"><span class="w">${hlText(r[0],toks)}</span><span class="t">${hlText(r[1],toks)}</span>${r[2]?`<span class="d">${hlText(r[2],toks)}</span>`:''}</div>`).join('') : '<div class="empty">찾는 지출이 없어요. 다른 말로 검색해 보세요.</div>';
   };
   inp.addEventListener('input',draw); draw();
+  const bq = document.getElementById('bizQ'), bb = document.getElementById('bizBox');
+  const drawB = ()=>{
+    const toks = expand(bq.value.trim());
+    const rows = BIZ.filter(r=>!toks.length || toks.every(g=>g.some(t=>r.join(' ').includes(t))));
+    document.getElementById('bizCnt').textContent = rows.length+'개 세부사업';
+    bb.innerHTML = rows.length? rows.map(r=>`<div class="bz"><div class="bz-p">${hlText(r[0],toks)} › ${hlText(r[1],toks)}</div><div class="bz-n">${hlText(r[2],toks)}</div><div class="bz-d">${hlText(r[3],toks)}</div><div class="bz-e"><span>세부항목 예</span>${hlText(r[4],toks)}</div></div>`).join('') : '<div class="empty">찾는 세부사업이 없어요. 다른 말로 찾아보세요.</div>';
+  };
+  bq.addEventListener('input',drawB); drawB();
+  if(bz) setTimeout(()=>scrollToAnchor('w-biz'),60);
+  const ab = document.getElementById('actBox');
+  const showAct = (i)=>{ app.querySelectorAll('.act-chip').forEach(c=>c.classList.toggle('on', +c.dataset.ai===i)); ab.innerHTML = actCard(ACT[i]); };
+  app.querySelectorAll('.act-chip').forEach(c=>c.onclick=()=>showAct(+c.dataset.ai));
+  const ai = act? ACT.findIndex(a=>a.n===act) : -1;
+  showAct(ai>=0? ai : 0);
+  if(ai>=0) setTimeout(()=>scrollToAnchor('w-act'),60);
 }
 
 /* 용어사전 */
@@ -1606,10 +2605,10 @@ function renderCalc(tab){
   if(tab) calcTab = tab;
   const p = pageById('calc');
   app.innerHTML = pageHead(p) + `<div class="note">${LOC} 단가는 2027 전남광주 지침과 「공무원보수 등의 업무지침」 여비 기준을 썼어요. 소속 교육청 지침이나 사업부서 지침이 따로 있으면 그것이 우선이에요. 계산 결과는 참고용이에요.</div>
-  <div class="tabs" role="tablist">${[['lec','강사수당'],['trip','출장여비'],['biz','업무추진비'],['com','위원회 수당']].map(t=>`<button role="tab" data-tab="${t[0]}" class="${calcTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+  <div class="tabs" role="tablist">${[['lec','강사수당'],['trip','출장여비'],['biz','업무추진비'],['com','위원회 수당'],['base','기준액']].map(t=>`<button role="tab" data-tab="${t[0]}" class="${calcTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
   <section class="card" id="calcCard"></section>` + pnHtml('calc');
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{calcTab=b.dataset.tab; state=Object.assign({},state,{tab:calcTab,anchor:null}); history.replaceState(state,'',location.pathname+location.search); saveState(state); renderCalc();});
-  ({lec:calcLec,trip:calcTrip,biz:calcBiz,com:calcCom})[calcTab]();
+  (({lec:calcLec,trip:calcTrip,biz:calcBiz,com:calcCom,base:calcBase})[calcTab]||calcLec)();
 }
 function num(id){ const v = parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
 function bindAll(card,fn){ card.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',fn); el.addEventListener('change',fn);}); fn(); }
@@ -1737,7 +2736,7 @@ function calcTrip(){
 function calcBiz(){
   const c = document.getElementById('calcCard');
   c.innerHTML = `<h3 id="k-biz">업무추진비 한도 계산기 ${LOC}</h3>
-  <div class="row2"><div class="fld"><label class="l" for="bC">학급 수</label><input type="number" id="bC" min="0" value="24" inputmode="numeric"><div class="h">병설유치원 학급도 더해요(교당 기본액은 학교 1회만).</div></div>
+  <div class="row2"><div class="fld"><label class="l" for="bC">학급 수</label><input type="number" id="bC" min="0" value="24" inputmode="numeric"><div class="h">병설유치원 학급도 더해요. 병설유치원은 교당 기준 없이 학급당·교직원 1인당만 적용돼요.</div></div>
   <div class="fld"><label class="l" for="bS">교직원 수</label><input type="number" id="bS" min="0" value="55" inputmode="numeric"><div class="h">정원 기준, 1년 이상 계약 교원·공무직 포함 (현원이 많으면 현원)</div></div></div>
   <div class="row2"><div class="fld"><label class="l" for="bW">학교운영위원 수</label><input type="number" id="bW" min="0" value="11" inputmode="numeric"></div>
   <div class="fld"><label class="l" for="bP">간담회 참석 인원 (선택)</label><input type="number" id="bP" min="0" value="10" inputmode="numeric"></div></div>
@@ -1803,6 +2802,104 @@ function calcCom(){
   bindAll(c,draw);
 }
 
+function calcBase(){
+  const c = document.getElementById('calcCard');
+  const G = [[4,90],[4,92],[4,92],[4,92],[4,92],[4,92]];
+  c.innerHTML = `<h3 id="k-base">우리 학교 기준액 계산기 (초등) ${LOC}</h3>
+  <p style="font-size:14.5px">학년별 학급·학생 수를 넣으면 초등학교에 공통으로 해당하는 <b>가산금·총액배분사업·권장(자율)사업</b>의 편성 기준액을 보여 줘요. 예산요구서를 쓸 때 “이 사업은 얼마부터?”를 확인하는 용도예요.</p>
+  <div class="tscroll"><table class="tbl gtab"><tr><th>학년</th>${[1,2,3,4,5,6].map(g=>`<th class="n">${g}학년</th>`).join('')}<th class="n">합계</th></tr>
+  <tr><td>학급 수</td>${G.map((x,i)=>`<td><input type="number" min="0" id="bg${i+1}c" value="${x[0]}" inputmode="numeric" aria-label="${i+1}학년 학급 수"></td>`).join('')}<td class="n" id="bgCs">—</td></tr>
+  <tr><td>학생 수</td>${G.map((x,i)=>`<td><input type="number" min="0" id="bg${i+1}n" value="${x[1]}" inputmode="numeric" aria-label="${i+1}학년 학생 수"></td>`).join('')}<td class="n" id="bgNs">—</td></tr></table></div>
+  <div class="row2"><div class="fld"><label class="l" for="bgSp">특수학급 수</label><input type="number" min="0" id="bgSp" value="1" inputmode="numeric"></div>
+  <div class="fld"><label class="l" for="bgT">교원 정원</label><input type="number" min="0" id="bgT" value="40" inputmode="numeric"></div></div>
+  <div class="row2"><div class="fld"><label class="l" for="bgCare">초등돌봄교실 수</label><input type="number" min="0" id="bgCare" value="2" inputmode="numeric"></div>
+  <div class="fld"><label class="l" for="bgTrip">수학여행 가는 학년</label><select id="bgTrip">${[6,5,4,3].map(g=>`<option value="${g}">${g}학년</option>`).join('')}<option value="0">안 가요</option></select></div></div>
+  <div class="row2"><div class="fld"><label class="l" for="bgArea">건물 연면적 (㎡)</label><input type="number" min="0" id="bgArea" value="8000" inputmode="numeric"><div class="h">건물유지비 계산용. 0이면 빼고 계산해요.</div></div>
+  <div class="fld"><label class="l" for="bgAge">건물 경과 연수</label><select id="bgAge">${BLD_AGE.map(a=>`<option value="${a[0]}" ${a[0]==='2.1'?'selected':''}>${a[1]} (지수 ${a[0]})</option>`).join('')}</select></div></div>
+  <details class="bg-ov"><summary>교육청 통보액으로 바꿔 넣기 (선택)</summary>
+  <div class="row2"><div class="fld"><label class="l" for="bgStd">표준교육비 (천원)</label><input type="number" min="0" id="bgStd" placeholder="비우면 자동 계산값" inputmode="numeric"><div class="h">도서관·특수교육운영비 권장액 계산에 써요.</div></div>
+  <div class="fld"><label class="l" for="bgRun">표준운영비 (천원)</label><input type="number" min="0" id="bgRun" placeholder="비우면 자동 계산값" inputmode="numeric"><div class="h">과학실험교구 권장액 계산에 써요.</div></div></div></details>
+  <div id="bgOut"></div>`;
+  const draw = ()=>{
+    const g = [1,2,3,4,5,6].map(i=>({c:Math.max(0,Math.round(num('bg'+i+'c'))), n:Math.max(0,Math.round(num('bg'+i+'n')))}));
+    const gc = g.reduce((a,b)=>a+b.c,0), N = g.reduce((a,b)=>a+b.n,0), sp = Math.max(0,Math.round(num('bgSp'))), all = gc+sp;
+    const T = Math.max(0,Math.round(num('bgT'))), care = Math.max(0,Math.round(num('bgCare'))), tg = +document.getElementById('bgTrip').value;
+    const SR = stdRunCalc(all, N, Math.max(0,num('bgArea')), parseFloat(document.getElementById('bgAge').value)||1);
+    const std = num('bgStd') || SR.std, run = num('bgRun') || SR.tot;
+    const stdRows = [
+     ['교당경비',all+'학급 기준표'+(all<3?' (3학급 값 적용)':all>60?' (60학급 값 적용)':''),SR.k],
+     ['학급당경비','2,839.6천원 × '+all+'학급',SR.gr],
+     ['학생당경비','128천원 × '+N+'명',SR.st],
+     ['건물유지비',SR.bld?'12,000천원 + '+ok(num('bgArea'))+'㎡ × 0.9천원 × '+document.getElementById('bgAge').value:'연면적 미입력',SR.bld],
+     ['전기요금 추가 지원',SR.elT+'천원 × '+all+'학급',SR.el],
+     ['교원장기재직휴가 수업지원비',all<=20?'20학급 이하':all<=40?'21~40학급':'41학급 이상',SR.lv]
+    ];
+    document.getElementById('bgCs').textContent = gc+'학급'; document.getElementById('bgNs').textContent = N+'명';
+    const f = (v)=>chun(v);
+    const tier = (x,arr)=>{ for(const t of arr){ if(x<=t[0]) return t[1]; } return arr[arr.length-1][1]; };
+    const gasan = [
+     ['학습준비물','30천원 × '+N+'명 (이상, 필수)',30*N,'25'],
+     ['현장체험학습비','30천원 × '+N+'명',30*N,'11'],
+     ['수학여행비',tg?('150천원 × '+tg+'학년 '+g[tg-1].n+'명'):'수학여행 없음',tg?150*g[tg-1].n:0,'11'],
+     ['초등 생존수영 학생운송','250천원 × ('+g[1].c+' + '+g[2].c+'×2 + '+g[3].c+' + '+g[4].c+')학급',250*(g[1].c+g[2].c*2+g[3].c+g[4].c),'33'],
+     ['졸업앨범비','60천원 × 6학년 '+g[5].n+'명',60*g[5].n,'42'],
+     ['학생자치회 운영비','교당 (700천원 이상 공약 이행)',1300,'14'],
+     ['학부모 학교참여 활동','교당',1000,'12'],
+     ['교직원회 운영비','교당',500,'13'],
+     ['학부모동아리','교당',800,'49'],
+     ['학교폭력 예방 프로그램','교당',1400,'40'],
+     ['학업중단 예방','초 교당',400,'41'],
+     ['5·18민주화운동 기념사업',all+'학급 (특수 포함)',tier(all,[[18,500],[35,600],[1e9,800]]),'15'],
+     ['전문적 학습공동체',all+'학급 (특수 포함)',tier(all,[[12,1200],[24,1800],[36,2100],[48,2400],[1e9,3000]]),'24'],
+     ['기초학력 맞춤형 지원비',gc+'학급 (일반학급만)',gc<=10?2000:gc<=32?200*gc:gc<=45?7300:8300,'26'],
+     ['교육용 소프트웨어',all+'학급',all<25?1000:2000,'17'],
+     ['화장실 청소인력',all+'학급'+(all<=30?' (30학급 이하는 해당 없음)':''),all<=30?0:tier(all,[[40,2600],[50,3900],[1e9,6500]]),'19'],
+     ['화장실 위생용품','59천원 × '+all+'학급',59*all,'19'],
+     ['공기청정기 유지관리','200천원 × '+gc+' + 480천원 × '+sp+'학급',200*gc+480*sp,'20'],
+     ['배움터지킴이 활동비','1인 45,000원 × 240일',10800,'21'],
+     ['위험성평가 컨설팅','교당 (공립)',1000,'23'],
+     ['초등돌봄교실 운영비','5,000천원 × '+care+'실',5000*care,'50']
+    ];
+    const n12 = g[0].n+g[1].n, n34 = g[2].n+g[3].n, sm = all<=23?1000:1500;
+    const total = [
+     ['학생맞춤통합지원 운영비',all+'학급 (업무추진비 '+f(sm*0.2)+' 이내)',sm,'9'],
+     ['방과후교육 프로그램 이용권','300천원 × '+n12+'명 + 500천원 × '+n34+'명',300*n12+500*n34,'14'],
+     ['친환경 우수식재료비','1,000원 × 190일 × '+N+'명',N*190,'10-1'],
+     ['Non-GMO 식품비','120원 × 190일 × '+N+'명',N*190*0.12,'10-2']
+    ];
+    const rec = [
+     ['학급운영비','400천원 × '+all+'학급 (이상)',400*all],
+     ['교원 자율연수비','250천원 × '+T+'명 (이상)',250*T],
+     ['감염병 예방 방역물품','50천원 × '+all+'학급 (이내)',50*all],
+     ['장애인식 개선 교육(학생)','50천원 × '+all+'학급',50*all],
+     ['진로교육(체험·심리검사)','(15 + 5)천원 × '+N+'명',20*N],
+     ['초등 문화예술 체험비','15천원 × 5학년 '+g[4].n+'명',15*g[4].n],
+     ['학교상담실(Wee클래스)','교당',2000],
+     ['교내 스포츠클럽 리그','교당',1500],
+     ['어린이 놀 권리 보장','교당',1000],
+     ['응급환자 후송·초진비','교당',700],
+     ['학생참여예산제','교당',500],
+     ['건강체력교실','교당',500],
+     ['교과서 분배 경비','교당 (내외)',300]
+    ];
+    { rec.push(['학교도서관 자료구입비','표준교육비 '+f(std)+' × 3%',std*0.03]); rec.push(['도서관 운영 활성화','표준교육비 × 2%',std*0.02]); if(sp) rec.push(['특수교육운영비','표준교육비 × 1%',std*0.01]); }
+    rec.push(['과학실험교구·안전장구','표준운영비 '+f(run)+' × 3%',run*0.03]);
+    const tbl = (rows,link)=>`<table>${rows.map(r=>`<tr><td>${link&&r[3]?`<button class="lk2" data-adf="${esc(r[0])}">${esc(r[0])}</button>`:esc(r[0])}<span class="bg-c">${esc(r[1])}</span></td><td>${f(r[2])}</td></tr>`).join('')}</table>`;
+    const sum = (rows)=>rows.reduce((a,b)=>a+b[2],0);
+    document.getElementById('bgOut').innerHTML = `
+    <div class="out"><div class="tot"><small>표준운영비 (자동 추정)</small>${f(SR.tot)}</div>${tbl(stdRows,0)}
+    <div class="src">표준교육비(교당 + 학급당 + 학생당) ${f(SR.std)}. 교육청 조정액은 빠져 있어요. 학급 수는 일반학급 + 특수학급으로 셈했어요(장기재직휴가 지원비는 병설유치원 학급도 포함). 분교는 교당경비 106,169천원을 써요.</div></div>
+    <div class="out"><div class="tot"><small>가산금 (초등 공통 항목)</small>${f(sum(gasan))}</div>${tbl(gasan,1)}</div>
+    <div class="out"><div class="tot"><small>총액배분사업 (초등 공통 항목)</small>${f(sum(total))}</div>${tbl(total,1)}
+    <div class="src">학교무상급식비 본액, 방학 중 돌봄 중식 위탁비, 자유수강권은 학교별로 따로 통보돼요.</div></div>
+    <div class="out"><div class="tot"><small>권장(자율)사업 편성 권장액</small>${f(sum(rec))}</div>${tbl(rec,0)}
+    <div class="src">권장(자율)사업은 학교 자체 재원으로 학교장이 자율 편성해요. 도서관·과학·특수교육 권장액은 위 표준운영비 추정값(또는 직접 넣은 통보액)으로 계산했어요.</div></div>
+    <div class="note">학교마다 대상 여부가 달라요(위험성평가는 공립, 화장실 청소인력은 BTL 학교 제외, 배움터지킴이는 과대학교 2인 등). 지정교만 받는 사업(혁신학교, 작은학교 등)은 넣지 않았어요. 실제 금액은 교육청이 통보한 학교운영비 교부액을 기준으로 하세요.</div>`;
+    c.querySelectorAll('[data-adf]').forEach(b=>b.onclick=()=>go('addon',null,{focus:b.dataset.adf.replace(/ (운영비|활동비|학생운송)$/,'')}));
+  };
+  bindAll(c,draw);
+}
+
 /* ───────── 검색 ───────── */
 const SYN = {
  '출장비':['여비','출장'],'출장':['여비'],'여비':['출장'],'교통비':['운임','여비'],'기름값':['연료비','유가'],'주유':['연료비','유가','주유'],
@@ -1813,7 +2910,9 @@ const SYN = {
  '영수증':['증빙','영수증'],'증빙':['영수증','증빙'],'계산서':['세금계산서','계산서'],'에듀파인':['K-에듀파인','에듀파인'],
  '물품':['비품','소모','물품','일반수용비'],'책':['도서'],'도서':['도서'],'옮기':['이용','전용'],'옮기기':['이용','전용'],
  '학부모':['수익자부담','학부모'],'체험학습':['현장체험학습','체험'],'급식':['급식','무상급식'],'운영비':['학교운영비','운영비'],
- '회의':['위원회','간담회','회의'],'수당':['수당','강사수당','참석수당'],'생일':['생일'],'카드':['신용카드','카드']
+ '회의':['위원회','간담회','회의'],'수당':['수당','강사수당','참석수당'],'생일':['생일'],'카드':['신용카드','카드'],
+ '요구서':['예산요구서','요구서'],'예산요구서':['요구서','산출식'],'꼬리표':['재원 꼬리표','꼬리표'],'통합사업':['가산금','총액배분'],
+ '보결':['보결'],'캠프':['캠프'],'원어민':['원어민','원어민보조교사'],'지도수당':['지도수당','운영수당'],'강사비':['강사수당','강사료','운영수당'],'현수막':['현수막','일반수용비'],'다과':['다과','간담회','업무추진비'],'버스':['버스','차량임차','임차'],'상장':['상장','상패'],'상패':['상패','상장'],'전학공':['전문적 학습공동체','전학공'],'518':['5·18'],'수영':['생존수영'],'지킴이':['배움터지킴이'],'돌봄':['돌봄','늘봄'],'점검기':['점검기','점검'],'엑셀':['엑셀','요구서']
 };
 function expand(q){
   if(!q) return [];
@@ -1841,6 +2940,7 @@ function buildIndex(){
       if(p.id==='calendar'){ const c = CAL.find(x=>'c-'+(x.m||'mo')===s.id); body = c.items.map(t=>strip(fmtItem(t,true))).join(' '); }
       if(s.h==='CHECK1') body = CHECK_BUDGET.join(' ');
       if(s.h==='CHECK2') body = CHECK_MONTH.join(' ');
+      if(s.h.indexOf('CHECK3')>=0) body = CHECK_REQ.join(' ');
       if(p.id==='glossary' || p.id==='where') return;
       idx.push({type:'sec', page:p.id, pt:p.title, anchor:s.id, title:s.t, kw:s.k||'', body});
     });
@@ -1848,6 +2948,11 @@ function buildIndex(){
   idx.push({type:'sec', page:'calendar', pt:'1년 예산 달력', anchor:'c-clock', title:S.calendarClock.t, kw:S.calendarClock.k, body:'3~5월에는 지난해 결산과 올해 집행이, 11~2월에는 올해 집행과 내년 편성이 겹쳐요.'});
   GL.forEach(g=>idx.push({type:'gl', page:'glossary', pt:'예산 용어사전', anchor:null, focus:g[0], title:g[0]+(g[1]?' ('+g[1]+')':''), kw:g[1]||'', body:g[2]+' '+(g[3]||'')}));
   WHERE.forEach(w=>idx.push({type:'wh', page:'where', pt:'어느 비목에 넣을까?', anchor:null, focus:w[0].split(/[ ,]/)[0], title:w[0]+' → '+w[1], kw:w[1], body:w[2]}));
+  ACT.forEach(a=>idx.push({type:'ac', page:'where', pt:'어느 비목에 넣을까?', anchor:null, act:a.n, title:a.n+' 편성 안내', kw:a.s, body:a.w.map(w=>w[1]+' › '+w[2]).join(' ')+' '+a.c.map(c=>c[0]+' '+c[1]).join(' ')}));
+  BIZ.forEach(b=>b[4].split(/,\s*/).forEach(x=>{ const t = x.replace(/\(.*\)/,'').trim(); if(t) idx.push({type:'bi', page:'where', pt:'어느 비목에 넣을까?', anchor:null, biz:b[2], title:t+' (세부항목)', kw:b[2], body:b[0]+' › '+b[1]+' › '+b[2]+' › '+t}); }));
+  BIZ.forEach(b=>idx.push({type:'bz', page:'where', pt:'어느 비목에 넣을까?', anchor:null, biz:b[2], title:b[2]+' (세부사업)', kw:b[0]+' '+b[1], body:b[3]+' '+b[4]}));
+  PRICE.forEach(r=>idx.push({type:'pr', page:'request', pt:'예산요구서 쓰기', anchor:'q-price', title:r[1]+(r[2]?' ('+r[2]+')':'')+' '+r[3].toLocaleString('ko-KR')+'천원', kw:'물품단가 기준단가 '+r[0], body:r[0]+' '+r[2]+' '+(r[5]||'')}));
+  ADDON.forEach(a=>idx.push({type:'ad', page:'addon', pt:'가산금·총액배분·권장사업', anchor:null, focus:a[2], title:a[2]+' ('+ADK[a[0]][0]+')', kw:ADK[a[0]][0]+' '+a[5], body:a[4]+' '+a[8]}));
   Object.keys(JR).forEach(k=>idx.push({type:'jr', jk:k, page:'judge', pt:'상황별 판별기', anchor:'j-tool', title:JR[k][0], kw:'', body:strip(JR[k][1])}));
   return idx;
 }
@@ -1855,9 +2960,9 @@ function search(q){
   if(!INDEX) INDEX = buildIndex();
   const toks = expand(q.trim());
   if(!toks.length) return {toks, res:[]};
-  const res = [];
+  const res = [], part = [];
   INDEX.forEach(it=>{
-    let score = 0, ok = true;
+    let score = 0, ok = true, hit = 0;
     toks.forEach(g=>{
       let best = 0;
       g.forEach((t,gi)=>{
@@ -1866,12 +2971,15 @@ function search(q){
         else if(it.kw.includes(t)) best = Math.max(best, 4*w);
         else if(it.body.includes(t)) best = Math.max(best, 2*w);
       });
-      if(!best) ok = false; score += best;
+      if(!best) ok = false; else hit++; score += best;
     });
-    if(ok){ if(it.type==='gl') score += 1.5; if(it.type==='jr') score -= .5; res.push([score,it]); }
+    if(it.type==='gl') score += 1.5; if(it.type==='bi') score += .6; if(it.type==='jr') score -= .5;
+    if(ok) res.push([score,it]); else if(hit && toks.length>1) part.push([hit*10+score,it]);
   });
-  res.sort((a,b)=>b[0]-a[0]);
-  return {toks, res:res.map(r=>r[1])};
+  const partial = !res.length && part.length>0;
+  const out = partial? part : res;
+  out.sort((a,b)=>b[0]-a[0]);
+  return {toks, res:out.map(r=>r[1]), partial};
 }
 function snippet(body,toks){
   if(!body) return '';
@@ -1891,12 +2999,17 @@ function renderSearch(q){
     const v = inp.value.trim(); const box = document.getElementById('sRes');
     if(!v){ box.innerHTML = '<div class="empty">검색어를 입력하면 사이트 전체에서 찾아 드려요.<br>예: “자가용 영수증”, “남은 예산”, “간식 단가”</div>'; return; }
     const {toks,res} = search(v);
+    const sc = ACT.map(a=>[actScore(a,toks),a]).filter(x=>x[0]>0); const top = sc.length? Math.max(...sc.map(x=>x[0])) : 0;
+    const acts = sc.filter(x=>x[0]===top).slice(0,2).map(x=>x[1]);
+    const cards = acts.map(a=>actCard(a,toks)).join('');
+    if(!res.length && cards){ box.innerHTML = cards; return; }
     if(!res.length){ box.innerHTML = `<div class="empty">‘${esc(v)}’에 대한 결과가 없어요.<br>더 짧은 낱말로 검색하거나 <button class="btn" data-go="glossary">용어사전</button>을 둘러보세요.</div>`; return; }
-    box.innerHTML = `<p class="rcount">${res.length}개 결과</p>` + res.slice(0,40).map((it,i)=>`<button class="res" data-ri="${i}"><div class="rp">${esc(it.pt)}${it.type==='gl'?' · 용어':it.type==='jr'?' · 판별 결과':''}</div><div class="rt">${hlText(it.title,toks)}</div><div class="rs">${snippet(it.body||it.kw,toks)}</div></button>`).join('');
+    const {partial} = search(v);
+    box.innerHTML = cards + `<p class="rcount">${partial?'모든 낱말이 맞는 결과가 없어서, 일부 낱말이 맞는 결과를 보여 드려요 · ':''}${res.length}개 결과</p>` + res.slice(0,40).map((it,i)=>`<button class="res" data-ri="${i}"><div class="rp">${esc(it.pt)}${it.type==='gl'?' · 용어':it.type==='jr'?' · 판별 결과':it.type==='ad'?' · 사업 목록':it.type==='bz'?' · 세부사업':it.type==='bi'?' · 세부항목':it.type==='ac'?' · 활동별 안내':it.type==='pr'?' · 물품단가':''}</div><div class="rt">${hlText(it.title,toks)}</div><div class="rs">${snippet(it.body||it.kw,toks)}</div></button>`).join('');
     box.querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>{
       const it = res[+b.dataset.ri];
-      if(it.page==='calc'){ calcTab = {'k-lec':'lec','k-trip':'trip','k-biz':'biz','k-com':'com'}[it.anchor]||'lec'; }
-      go(it.page, it.anchor, it.focus?{focus:it.focus}:null);
+      if(it.page==='calc'){ calcTab = {'k-lec':'lec','k-trip':'trip','k-biz':'biz','k-com':'com','k-base':'base'}[it.anchor]||'lec'; }
+      go(it.page, it.anchor, it.focus?{focus:it.focus}:it.biz?{biz:it.biz}:it.act?{act:it.act}:null);
       if(it.jk) judgeStep('R:'+it.jk, ['검색: '+inp.value.trim()]);
     });
   };
@@ -1917,9 +3030,11 @@ function render(st, scroll){
   else if(p==='search') renderSearch(st.q||'');
   else if(p==='calendar') renderCalendar();
   else if(p==='judge') renderJudge();
-  else if(p==='where') renderWhere(st.focus);
+  else if(p==='where') renderWhere(st.focus, st.biz, st.act);
   else if(p==='glossary') renderGlossary(st.focus);
   else if(p==='calc') renderCalc(st.tab);
+  else if(p==='addon') renderAddon(st.focus);
+  else if(p==='check') renderCheck();
   else if(pageById(p)) renderGeneric(p);
   else { state={page:'home'}; renderHome(); }
   bindWidgets();
@@ -1963,7 +3078,7 @@ document.addEventListener('click',e=>{
   if(!b) return;
   if(b.dataset.q!==undefined && !b.dataset.go){ e.preventDefault(); go('search',null,{q:b.dataset.q}); return; }
   if(b.dataset.calc) calcTab = b.dataset.calc;
-  if(b.dataset.go){ e.preventDefault(); go(b.dataset.go, b.dataset.anchor||null); return; }
+  if(b.dataset.go){ e.preventDefault(); go(b.dataset.go, b.dataset.anchor||null, b.dataset.focus?{focus:b.dataset.focus}:b.dataset.biz?{biz:b.dataset.biz}:b.dataset.act?{act:b.dataset.act}:null); return; }
   if(b.dataset.anchor){ e.preventDefault(); go(state.page, b.dataset.anchor); }
 });
 
