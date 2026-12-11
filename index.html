@@ -625,6 +625,17 @@ details.lq p{margin:6px 0 2px;font-size:14.5px}
 .ck-copy{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule)}
 .ck-copy pre{margin:4px 0 8px;white-space:pre-wrap;font:14px/1.6 var(--sans);background:var(--grn-t);padding:8px 10px;border-radius:3px}
 @media print{ .ly-c .jbtns,.toc,.ly{display:none!important} details.lq,details.fc{border:0} }
+.sc-sug{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.sc-sug:empty{display:none}
+.cover .sc-sug{margin-left:14px}
+@media (max-width:560px){.cover .sc-sug{margin-left:16px}}
+.sc-i{display:flex;align-items:center;gap:8px;border:1.5px solid var(--grn);background:#fff;border-radius:4px;padding:9px 12px;margin-top:4px;cursor:pointer;text-align:left;font-size:15px}
+.sc-i.on{background:var(--grn-t)}
+.sc-a{font-size:12px;font-weight:700;color:#fff;background:var(--grn);border-radius:3px;padding:1px 6px}
+.sc-i b{flex:1}
+.sc-k{font-size:11.5px;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 5px}
+.sc-i:not(.on) .sc-k{visibility:hidden}
+.sc-ban{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 10px;padding:8px 12px;background:#fff8d6;border:1px solid #ecd98a;border-radius:4px;font-size:14px}
 .b-chk{color:#6b4a00;border-color:#e0c46a;background:#fff6cf}
 /* 교부 달력 */
 .pc{border-top:1.5px solid var(--ink);padding-top:6px;margin-top:8px}
@@ -2439,7 +2450,7 @@ function renderHome(){
       <table class="gj" aria-hidden="true"><tr><th>담당</th><th>교감</th><th>교장</th></tr><tr><td><span class="sig">확인</span></td><td><span class="sig">확인</span></td><td><span class="seal">한눈에</span></td></tr></table>
     </div>
     <form class="sbox" id="homeSearch" role="search"><span class="lb">${svg('search')}<span>찾기</span></span><input id="homeQ" type="search" placeholder="예: 출장비, 전용, 이월" autocomplete="off" aria-label="검색어"><button type="submit">검색</button></form>
-    <div class="chips"><span class="cl-l">자주 찾는 말</span>${['예산요구서','가산금','강사수당','출장 여비','전용','성립전예산','세금계산서','학생 간식','이월','업무추진비 한도','품의'].map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join('')}</div>
+    <div class="chips"><span class="cl-l">자주 찾는 말</span>${['예산요구서','가산금','강사료','출장 여비','전용','성립전예산','세금계산서','학생 간식','이월','업무추진비 한도','품의'].map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join('')}</div>
   </section>
   <section class="sheet now">
     <div class="stampm" aria-hidden="true"><div>${m}월<small>점검</small></div></div>
@@ -2459,6 +2470,7 @@ function renderHome(){
   <div class="grid">${PAGES.map(p=>`<button class="mcard ${p.cls}" data-go="${p.id}"><span class="ic">${svg(p.icon)}</span><span><b>${esc(p.title)}</b><span>${esc(p.desc)}</span></span></button>`).join('')}</div>`;
   const f = document.getElementById('homeSearch');
   f.addEventListener('submit',e=>{e.preventDefault(); const q=document.getElementById('homeQ').value.trim(); if(q) go('search',null,{q});});
+  attachSuggest(document.getElementById('homeQ'), f);
 }
 
 function ddHome(){
@@ -3071,6 +3083,44 @@ function calcBase(){
   bindAll(c,draw);
 }
 
+
+/* ───────── 검색 바로 가기 ───────── */
+const SHORTCUT = [
+ {k:['강사료','강사비','강사수당','원고료','외부강사수당','외부강사비'], go:'lecture', label:'강사수당·원고료 한눈에'},
+ {k:['출장비','여비','출장여비','출장 여비'], go:'calc', calc:'trip', label:'출장여비 계산기'},
+ {k:['업무추진비 한도','업추 한도','업무추진비한도'], go:'calc', calc:'biz', label:'업무추진비 한도 계산기'},
+ {k:['요구서','예산요구서','본예산요구서','예산요구서 쓰기'], go:'request', label:'예산요구서 쓰기'},
+ {k:['점검기','요구서 점검','엑셀 점검','요구서 점검기'], go:'check', label:'요구서 엑셀 점검기'},
+ {k:['가산금','총액배분','총액배분사업','권장사업','권장(자율)사업','자율사업'], go:'addon', label:'가산금·총액배분·권장사업'}
+];
+const scNorm = (q)=> String(q||'').trim().replace(/\s+/g,'').toLowerCase();
+function shortcutFor(q){ const n = scNorm(q); if(!n) return null; return SHORTCUT.find(e=>e.k.some(k=>scNorm(k)===n)) || null; }
+function suggestFor(q){
+  const n = scNorm(q); if(n.length<2) return [];
+  return SHORTCUT.filter(e=>e.k.some(k=>{ const kk = scNorm(k); return kk.indexOf(n)===0 || (n.length>=2 && kk.includes(n)); }));
+}
+function goShortcut(e,q){ if(e.calc) calcTab = e.calc; go(e.go, null, {fromQ:q}); }
+function attachSuggest(inp, form){
+  const box = document.createElement('div'); box.className = 'sc-sug'; box.setAttribute('role','listbox'); form.insertAdjacentElement('afterend', box);
+  let list = [], act = 0;
+  const draw = ()=>{
+    list = suggestFor(inp.value); act = 0;
+    box.innerHTML = list.map((e,i)=>`<button type="button" role="option" class="sc-i ${i===act?'on':''}" data-si="${i}"><span class="sc-a">바로 가기</span><b>${esc(e.label)}</b><span class="sc-k">Enter</span></button>`).join('');
+    box.querySelectorAll('[data-si]').forEach(b=>b.onmousedown=(ev)=>{ ev.preventDefault(); goShortcut(list[+b.dataset.si], inp.value.trim()); });
+  };
+  const mark = ()=> box.querySelectorAll('.sc-i').forEach((b,i)=>b.classList.toggle('on', i===act));
+  inp.addEventListener('input', draw);
+  inp.addEventListener('focus', draw);
+  inp.addEventListener('blur', ()=>setTimeout(()=>{ box.innerHTML=''; list=[]; },150));
+  inp.addEventListener('keydown', ev=>{
+    if(!list.length) return;
+    if(ev.key==='ArrowDown'){ ev.preventDefault(); act = (act+1)%list.length; mark(); }
+    else if(ev.key==='ArrowUp'){ ev.preventDefault(); act = (act-1+list.length)%list.length; mark(); }
+    else if(ev.key==='Enter' && !ev.isComposing){ ev.preventDefault(); goShortcut(list[act], inp.value.trim()); }
+    else if(ev.key==='Escape'){ box.innerHTML=''; list=[]; }
+  });
+}
+
 /* ───────── 검색 ───────── */
 const SYN = {
  '출장비':['여비','출장'],'출장':['여비'],'여비':['출장'],'교통비':['운임','여비'],'기름값':['연료비','유가'],'주유':['연료비','유가','주유'],
@@ -3185,7 +3235,8 @@ function renderSearch(q){
       if(it.jk) judgeStep('R:'+it.jk, ['검색: '+inp.value.trim()]);
     });
   };
-  document.getElementById('sForm').addEventListener('submit',e=>{e.preventDefault(); inp.blur(); history.replaceState({page:'search',q:inp.value.trim()},'',location.pathname+location.search); saveState({page:'search',q:inp.value.trim()}); draw();});
+  attachSuggest(inp, document.getElementById('sForm'));
+  document.getElementById('sForm').addEventListener('submit',e=>{e.preventDefault(); const sc = shortcutFor(inp.value); if(sc){ goShortcut(sc, inp.value.trim()); return; } inp.blur(); history.replaceState({page:'search',q:inp.value.trim()},'',location.pathname+location.search); saveState({page:'search',q:inp.value.trim()}); draw();});
   let tm; inp.addEventListener('input',()=>{clearTimeout(tm); tm=setTimeout(()=>{ state={page:'search',q:inp.value.trim()}; history.replaceState(state,'',location.pathname+location.search); saveState(state); draw(); },180);});
   draw();
   if(!q) setTimeout(()=>inp.focus(),50);
@@ -3213,6 +3264,7 @@ function render(st, scroll){
   bindWidgets();
   document.title = (p==='home'?'':(p==='search'?'검색':(pageById(p)||{title:''}).title)+' - ')+'학교회계 한눈에';
   markDrawer();
+  if(st.fromQ) app.insertAdjacentHTML('afterbegin', `<div class="sc-ban"><span>‘<b>${esc(st.fromQ)}</b>’ 검색으로 바로 왔어요.</span><button type="button" class="lk2" data-qall="${esc(st.fromQ)}">전체 검색 결과 보기</button></div>`);
   if(scroll!==false){
     if(st.anchor){ setTimeout(()=>scrollToAnchor(st.anchor),30); }
     else window.scrollTo(0,0);
@@ -3226,6 +3278,7 @@ function scrollToAnchor(a){
   if(card){ card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
 }
 function go(page, anchor, extra){
+  if(page==='search' && extra && extra.q && !extra.all){ const sc = shortcutFor(extra.q); if(sc){ goShortcut(sc, extra.q); return; } }
   const st = Object.assign({page}, anchor?{anchor}:{}, extra||{});
   if(page==='calc') st.tab = calcTab;
   if(state.page===page && page!=='search' && !extra){
@@ -3247,8 +3300,9 @@ window.addEventListener('popstate',e=>{
 
 /* 전역 클릭 위임 */
 document.addEventListener('click',e=>{
-  const b = e.target.closest('[data-go],[data-anchor],[data-q]');
+  const b = e.target.closest('[data-go],[data-anchor],[data-q],[data-qall]');
   if(!b) return;
+  if(b.dataset.qall!==undefined){ e.preventDefault(); go('search',null,{q:b.dataset.qall, all:true}); return; }
   if(b.dataset.q!==undefined && !b.dataset.go){ e.preventDefault(); go('search',null,{q:b.dataset.q}); return; }
   if(b.dataset.calc) calcTab = b.dataset.calc;
   if(b.dataset.go){ e.preventDefault(); go(b.dataset.go, b.dataset.anchor||null, b.dataset.focus?{focus:b.dataset.focus}:b.dataset.biz?{biz:b.dataset.biz}:b.dataset.act?{act:b.dataset.act}:null); return; }
@@ -3276,7 +3330,7 @@ totop.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
 let init = {page:'home'};
 try{ const s = JSON.parse(sessionStorage.getItem('hgState')||'null'); if(s && s.page) init = s; }catch(e){}
 /* 학교 연장통 등에서 ?q=검색어 로 들어오면 그 검색 결과를 바로 엽니다 */
-try{ const qp = new URLSearchParams(location.search).get('q'); if(qp && qp.trim()){ init = {page:'search', q:qp.trim()}; history.replaceState(null,'',location.pathname); } }catch(e){}
+try{ const qp = new URLSearchParams(location.search).get('q'); if(qp && qp.trim()){ const sc = shortcutFor(qp); if(sc){ if(sc.calc) calcTab = sc.calc; init = {page:sc.go, fromQ:qp.trim()}; if(sc.calc) init.tab = sc.calc; } else init = {page:'search', q:qp.trim()}; history.replaceState(null,'',location.pathname); } }catch(e){}
 if(init.tab) calcTab = init.tab;
 history.replaceState({page:'home',guard:true},'',location.pathname+location.search);
 history.pushState({page:'home'},'',location.pathname+location.search);
