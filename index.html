@@ -600,6 +600,31 @@ footer p{margin:4px 0}
 .act-chip{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
 .act-chip:hover{border-color:var(--grn)}
 .act-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 강사수당·원고료 */
+.ly{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.ly-b{border:0;background:#fff;padding:10px 12px;text-align:left;cursor:pointer;border-left:1.5px solid var(--ink)}
+.ly-b:first-child{border-left:0}
+.ly-b b{display:block;font:700 15.5px var(--serif)}
+.ly-b span{display:block;font-size:12.5px;color:var(--muted)}
+.ly-b.on{background:var(--ink);color:#fff}
+.ly-b.on span{color:#cfd8de}
+.ly-t{font:600 12.5px var(--sans);color:var(--grn-d);background:var(--grn-t);border-radius:3px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.lg-i{padding:11px 0;border-bottom:1px solid var(--rule2)}
+.lg-i:last-child{border-bottom:0}
+.lg-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
+.lg-h b{font:700 16.5px var(--serif)}
+.lg-p{font-size:13.5px;color:var(--muted)}
+.lg-p em{font-style:normal;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.lg-i ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.lg-i li{margin:1px 0}
+.lg-n{padding-left:18px;font-size:14.5px}
+.lg-n li{margin:5px 0}
+details.lq{border-bottom:1px solid var(--rule2);padding:9px 0}
+details.lq summary{cursor:pointer;font-weight:700;font-size:15px}
+details.lq p{margin:6px 0 2px;font-size:14.5px}
+.ck-copy{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule)}
+.ck-copy pre{margin:4px 0 8px;white-space:pre-wrap;font:14px/1.6 var(--sans);background:var(--grn-t);padding:8px 10px;border-radius:3px}
+@media print{ .ly-c .jbtns,.toc,.ly{display:none!important} details.lq,details.fc{border:0} }
 .b-chk{color:#6b4a00;border-color:#e0c46a;background:#fff6cf}
 /* 교부 달력 */
 .pc{border-top:1.5px solid var(--ink);padding-top:6px;margin-top:8px}
@@ -713,6 +738,7 @@ const I = {
   search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   sheet:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M4 14h16M10 4v16"/>',
   list:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/>',
+  mic:'<rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v3.5M9 20.5h6"/>',
   check:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 14l2 2 3.5-4"/>'
 };
 const svg = (k)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||'')+'</svg>';
@@ -732,6 +758,7 @@ const PAGES = [
  {id:'basics', title:'학교회계 첫걸음', icon:'book', desc:'학교 돈이 어디서 와서 어디로 가는지', cls:''},
  {id:'calendar', title:'1년 예산 달력', icon:'cal', desc:'이 시기에 점검할 예산 일정', cls:''},
  {id:'teacher', title:'선생님 예산 사용법', icon:'pen', desc:'예산요구서부터 품의·정산까지', cls:''},
+ {id:'lecture', title:'강사수당·원고료 한눈에', icon:'mic', desc:'강사 구분 판별, 2026·2027 단가표, 계산기', cls:'acc'},
  {id:'request', title:'예산요구서 쓰기', icon:'sheet', desc:'엑셀 한 줄 채우기, 재원 꼬리표, 산출식 만들기', cls:'acc'},
  {id:'addon', title:'가산금·총액배분·권장사업', icon:'list', desc:'110개 사업의 편성 기준과 쓸 때 조건 찾기', cls:''},
  {id:'check', title:'요구서 엑셀 점검기', icon:'check', desc:'제출 전에 계산·형식·기준을 자동으로 확인', cls:'blu'},
@@ -876,8 +903,7 @@ const CAL = [
   'TEXT교육청 본예산 분석 결과가 학교로 환류돼요. LOC']},
  {m:6, sub:'6~8월', t:'상반기 집행 점검', items:[
   'TEXT학사 일정과 무관한 물품·도서 구입은 <b>상반기 안에</b> 적극 집행해요.',
-  'TEXT확정된 <b>결산서</b>를 학교 누리집에 공개해요. 교육청 재정공개창을 링크했다면 파일을 따로 올리지 않아도 돼요. LOC',
-  'TEXT결산서 공개 시기 ‘7월 10일까지’는 종전 기준이에요. 2027 지침에는 날짜가 없어서 교육청 안내를 확인하세요. CHK',
+  'TEXT결산서는 <b>7월 10일까지</b>(그 전에 확정했다면 심의 결과 통보일부터 10일 이내) 누리집에 공개해요. 교육청 재정공개창을 링크했다면 파일을 따로 올리지 않아도 돼요. LOC',
   'TEXT교육청의 학교회계 결산 분석(재정분석)이 진행돼요. LOC']},
  {m:9, sub:'9~10월', t:'하반기 집행·추경', items:[
   'TEXT2학기 사업 예산을 점검하고 필요하면 추경을 해요.',
@@ -939,7 +965,7 @@ ${docLink('공문서 작성 가이드에서 품의 예시 보기','공문 쓰는
 <tr><td>위원회 참석수당(외부위원)</td><td class="n">100,000원</td><td>2시간 이상이면 50,000원 추가(1일 1회)</td></tr>
 <tr><td>특근매식비</td><td class="n">9,000원</td><td></td></tr>
 <tr><td>일직비·숙직비</td><td class="n">60,000원</td><td>1일·1야</td></tr>
-<tr><td>원고료(A4)</td><td class="n">매당 20,000원</td><td>강의 원고는 시간당 3매 이내</td></tr>
+<tr><td>원고료(A4)</td><td class="n">매당 20,000원</td><td>강의 원고는 시간당 3매 이내 (2026 광주: 매당 14,000원·4매) → <button class="btn" data-go="lecture">강사수당·원고료 한눈에</button></td></tr>
 <tr><td>버스 임차(45인승, 1일 왕복)</td><td class="n">500 / 700 / 1,000천원</td><td>관내 / 특별시 내 관할 외 / 특별시 외</td></tr>
 </table></div>
 <p>강사수당·여비는 <button class="btn" data-go="calc">계산기</button>로 바로 계산해 보세요.</p>`},
@@ -1155,7 +1181,7 @@ S.where = [{id:'w-list', t:'지출별 예산 과목 찾기', k:WHERE.map(r=>r.jo
 
 /* ── 7. 계산기 ── */
 S.calc = [
- {id:'k-lec', t:'외부강사 수당 계산기', k:'강사수당 강사료 강사비 외부강사 특별강사 일반강사 보조강사 다수인 그룹강사 원고료 파워포인트 30분', h:''},
+ {id:'k-lec', t:'외부강사 수당 계산기', k:'2026 2027 할증 차시 재활용 산출식 강사수당 강사료 강사비 외부강사 특별강사 일반강사 보조강사 다수인 그룹강사 원고료 파워포인트 30분', h:''},
  {id:'k-trip', t:'출장여비 계산기', k:'출장여비 출장비 여비 근무지내 근무지외 4시간 일비 식비 숙박비 운임 자가용 연료비 유가 연비 통행료 주차료 공용차량', h:''},
  {id:'k-biz', t:'업무추진비 한도 계산기', k:'업무추진비 한도 일반업무추진비 교당 급당 교직원 1인당 학교운영위원 직책급 업무수행경비 간담회', h:''},
  {id:'k-com', t:'위원회 참석수당 계산기', k:'위원회 참석수당 심사 컨설팅 기타수당 외부위원 학교운영위원회 참석 경비 일직 숙직', h:''},
@@ -1279,13 +1305,13 @@ S.admin = [
 <div class="tscroll"><table class="tbl">
 <tr><th>무엇</th><th>어디에</th><th>언제</th></tr>
 <tr><td>(추경)예산서</td><td>학교 누리집</td><td>확정 후 10일 이내</td></tr>
-<tr><td>결산서</td><td>학교 누리집</td><td>확정 후 공개 (종전 ‘7월 10일까지’) ${CHK}</td></tr>
+<tr><td>결산서</td><td>학교 누리집</td><td>7월 10일까지 (그 전에 확정했다면 심의 결과 통보일부터 10일 이내)</td></tr>
 <tr><td>수의계약 내역(100만원 이상)</td><td>교육청 누리집 재정공개(K-에듀파인 자동 연계)</td><td>계약 다음 달 10일까지, 5년간</td></tr>
 <tr><td>업무추진비 사용내역</td><td>교육청 누리집</td><td>월별 (없어도 ‘해당없음’)</td></tr>
 <tr><td>수익자부담경비 정산</td><td>학교 누리집</td><td>사업 종료 후 10일 이내 정산, 정산 후 30일 이내 공개</td></tr>
-<tr><td>신용카드 사용내역</td><td>학교 누리집</td><td>월별 (종전 기준: 업무추진비 건당 50만원↑, 그 외 100만원↑) ${CHK}</td></tr>
+<tr><td>신용카드 사용내역 (업무추진비 건당 50만원↑, 그 외 경비 건당 100만원↑)</td><td>학교 누리집</td><td>월별</td></tr>
 </table></div>
-<div class="note">K-에듀파인에서 내려받은 파일은 편집하지 말고 원본 그대로, 총칙 등 구성요소를 모두 포함해 공개해요. 학교 누리집 예·결산서 공개창에 <b>교육청 재정공개창</b>을 링크하면 예·결산서 파일을 따로 올리지 않아도 돼요. ${NEW}<br>‘종전 기준·확인 필요’ 표시는 2027 지침에서 근거 문구를 찾지 못한 항목이에요. 교육청 안내를 확인하세요.</div>`},
+<div class="note">K-에듀파인에서 내려받은 파일은 편집하지 말고 원본 그대로, 총칙 등 구성요소를 모두 포함해 공개해요. 학교 누리집 예·결산서 공개창에 <b>교육청 재정공개창</b>을 링크하면 예·결산서 파일을 따로 올리지 않아도 돼요. ${NEW}</div>`},
 {id:'a-biz', t:'업무추진비 집행 원칙', k:'업무추진비 신용카드 원칙 심야 자택 현금 축의 부의 50만원 상대방 간담회 40000 성금 직책급 업무수행경비 250000 4000', h:`
 <ul>
 <li>접대성 경비·물품 구매는 <b>신용카드(현금영수증카드) 사용이 원칙</b>이에요.</li>
@@ -1637,7 +1663,7 @@ W.RATIO = ()=>`<div class="ra">${[['2026','5월·9월',77,23],['2027','5월·10�
 /* 12. 공개 달력 */
 W.OPENCAL = ()=>{
   const ms = [3,4,5,6,7,8,9,10,11,12,1,2];
-  const rows = [['예산서',[3],'확정 후 10일'],['추경 예산서',[],'확정 후 10일, 수시','~'],['결산서',[],'확정 후 공개 (시기 확인 필요)','~'],['업무추진비 사용내역',ms,'매월'],['신용카드 사용내역',ms,'매월'],['수의계약 내역',ms,'다음 달 10일까지'],['수익자부담 정산',[],'사업 종료 후 10일 정산 + 30일 공개','~']];
+  const rows = [['예산서',[3],'확정 후 10일'],['추경 예산서',[],'확정 후 10일, 수시','~'],['결산서',[7],'7월 10일까지'],['업무추진비 사용내역',ms,'매월'],['신용카드 사용내역',ms,'매월'],['수의계약 내역',ms,'다음 달 10일까지'],['수익자부담 정산',[],'사업 종료 후 10일 정산 + 30일 공개','~']];
   return `<div class="oc tscroll"><table class="oc-t"><tr><th></th>${ms.map(m=>`<th>${m}</th>`).join('')}</tr>`
    + rows.map(r=>`<tr><th>${r[0]}<small>${r[2]}</small></th>${ms.map(m=>`<td>${r[3]?'<i class="w"></i>':r[1].includes(m)?'<i></i>':''}</td>`).join('')}</tr>`).join('')
    + `</table></div><p class="ig-cap">■ 정해진 달 · 물결 줄은 확정·사업 종료 때마다 수시로 공개 ${LOC}</p>`;
@@ -2589,22 +2615,85 @@ function judgeStep(key,path){
 }
 
 /* ───────── 계산기 ───────── */
-const LEC = [
- ['특별강사Ⅰ — 해당 분야 권위자(기관장 인정)',300000,200000],
- ['특별강사Ⅱ — 장·차관, 국회의원, 대학총장, 전·현직 교육감, 인간문화재·유명 예술인 등',200000,150000],
- ['일반강사Ⅰ — 대학 전임교원, 기업 임원, 판·검사·변호사·의사 등 자격증 소지자, 유초중등 교장·장학관, 5급 이상·24호봉 이상 공무원 등',160000,90000],
- ['일반강사Ⅱ — 대학 시간강사, 기업·공사 직원, 원어민 강사, 23호봉 이하 공무원 등',110000,60000],
- ['일반강사Ⅲ — 각종 평생교육 프로그램 강사',70000,40000],
- ['일반강사Ⅲ — 외국어·체육·전산강사 등',50000,30000],
- ['보조강사 — 실기실습 보조자',40000,20000],
- ['다수인(그룹강사) — 음악·무용·연극 등 4인 이상 공동',500000,50000]
+/* ───────── 강사수당·원고료 (2026 광주 / 2027 전남광주) ───────── */
+const LG = { /* 등급: [이름, 기본 1시간, 초과 1시간당] */
+ s1:['특별강사Ⅰ',300000,200000], s2:['특별강사Ⅱ',200000,150000], g1:['일반강사Ⅰ',160000,90000], g2:['일반강사Ⅱ',110000,60000],
+ g3a:['일반강사Ⅲ (평생교육)',70000,40000], g3b:['일반강사Ⅲ (외국어·체육·전산)',50000,30000], as:['보조강사',40000,20000], as2:['보조강사 (전산 실기실습)',30000,15000], grp:['다수인(그룹)강사',500000,50000]
+};
+const LECY = {
+ 2026:{label:'2026학년도 · 광주', period:'2026. 3. 1. ~ 2027. 2. 28.', src:'광주광역시교육청 「2026학년도 학교회계 예산편성 기본지침」 제4장 Ⅲ',
+  order:['s1','s2','g1','g2','g3a','g3b','as','as2','grp'],
+  who:{
+   s1:['해당분야의 권위자로 기관장이 인정하는 자'],
+   s2:['장·차관, 전·현직 국회의원','대학총장(급), 전·현직 교육감','대기업 총수(회장), 국영기업체장, 정부출연 연구기관장','인간문화재, 유명 예술인','교육 운영상 기관장이 특별히 인정하는 강사'],
+   g1:['대학 전임교원 또는 조교수 이상','대(중소)기업·국영기업·공사의 임원(이사급 이상)','판·검사, 변호사, 변리사, 의사, 공인회계사, 기술사 등 자격(면허)증 소지자','정부 출연 연구기관 연구원','문화·예술 등 특별 분야의 전문강사','4급(상당) 이상 공무원','과장 직위 이상의 장학관(교육연구관)','유·초·중등학교장','전·현직 5급 공무원·장학관·교육연구관 중 박사학위 소지자','해당분야 시민단체(활동가) 활동경력 10년 이상인 자','해당분야 전문가로 특별·일반 2~3급, 보조강사, 다수인강사 이외의 강사'],
+   g2:['대학 비전임교원(시간강사, 연구교수 등) 또는 대학 강사','대(중소)기업·국영기업·공사의 직원, 1급에 해당하지 않는 시민단체(활동가)','5급 이하 공무원 및 교육공무원 (장학관, 교육연구관, 교감, 장학사, 교육연구사, 교사)','외국인(원어민) 강사'],
+   g3a:['각종 평생교육 프로그램 강사'], g3b:['외국어·체육·전산강사 등 강사'],
+   as:['각종 실기실습 보조자 (전산보조 제외)'], as2:['전산 실기실습 보조자'],
+   grp:['현대·전통 음악 및 무용, 연극 등 예술 활동으로 다수인이 공동 참여 (기본: 4인·2시간 / 초과: 1인당)']
+  },
+  notes:['30분 미만 강의는 1시간 지급단가의 <b>반액</b>',
+   '지리적 접근성 등으로 우수강사 확보가 어려우면 <b>강사료 할증</b> 가능 (100명 이하 20%, 101~200명 30%, 201~300명 40%, 301명 이상 50%)',
+   '세미나·심포지엄·패널 토의의 기조연설자·주제발표자도 같은 기준',
+   '강사 구분별 대상에는 <b>전·현직</b> 직급·경력자 포함',
+   '<b>학생 대상 강의</b>는 해당 학교의 <b>수업 시수 단위</b>로 강의 시수를 산출할 수 있어요 (예: 초등 40분 수업 = 1시간)'],
+  ms:[['국문·외국어 원고','A4(12pt, 행간 160, 상하 20·좌우 25mm) 매당 · 시간당 4매 이내','14,000원'],['파워포인트','면당 · 시간당 8면 이내','7,000원'],['도서발행 원고','A4 매당 · 1인 권당 50만원 한도','10,000원'],
+      ['녹음 제작','10분(40매)','100,000원'],['콘텐츠 제작','10분 (1시간 수업용, 동영상)','150,000원'],['일러스트 삽화(사진)','매','40,000원'],['표지 삽화','매','80,000원'],['영상 등 출연료','편당 한도','30,000원']],
+  msNotes:['기존 원고를 활용하면 <b>30% 미만 수정 미지급</b>, 30~70% 수정 50%, 70% 초과 수정 전액','5분 미만 녹음·콘텐츠 제작은 지급단가의 반액','원고료 항목·구분 간 <b>중복 지급 불가</b>']
+ },
+ 2027:{label:'2027학년도 · 전남광주', period:'2027. 3. 1. ~ 2028. 2. 29.', src:'전남광주통합특별시교육청 「2027학년도 학교회계 예산편성 기본지침」 제3장 Ⅲ',
+  order:['s1','s2','g1','g2','g3a','g3b','as','grp'],
+  who:{
+   s1:['해당분야의 권위자로 기관장이 인정하는 자'],
+   s2:['장·차관(급), 국회의원','대학총장(급), 전·현직 교육감','대기업 총수(회장), 국영기업체장, 정부출연 연구기관장','인간문화재, 유명 예술인','교육 운영상 기관장이 특별히 인정하는 강사'],
+   g1:['대학 전임교원 또는 대학 조교수 이상','대(중소)기업·국영기업·공사의 임원(이사급 이상)','판·검사, 변호사, 변리사, 의사, 공인회계사, 기술사 등 자격(면허)증 소지자','정부 출연 연구기관 연구원','문화·예술 등 특별분야의 전문강사','해당분야 시민단체(활동가) 활동경력 10년 이상인 자','해당분야 전문가로 특별·일반 2~3급, 보조강사, 다수인강사 이외의 강사','유·초·중등학교장, 장학관, 교육연구관','5급(상당) 이상 및 <b>24호봉 이상 공무원</b> (교사 등 교육공무원 포함)'],
+   g2:['대학 비전임교원(시간강사, 연구교수 등) 또는 대학 강사','대(중소)기업·국영기업·공사의 직원, 1급에 해당하지 않는 시민단체(활동가)','외국인(원어민) 강사','<b>23호봉 이하의 공무원</b> (교사 등 교육공무원 포함)'],
+   g3a:['각종 평생교육 프로그램 강사'], g3b:['외국어·체육·전산강사 등 강사'],
+   as:['각종 실기실습 보조자 (원어민 보조교사 제외)'],
+   grp:['현대·전통 음악 및 무용, 연극 등 예술 활동으로 다수인이 공동 참여 (기본: 4인·2시간 / 초과: 1인당)']
+  },
+  notes:['특별강사Ⅰ은 기관장이 특별히 인정하면 예산 범위에서 기관별 자체 기준으로 제한적으로 지급할 수 있어요',
+   '30분 미만 강의는 1시간 지급단가의 <b>반액</b>',
+   '세미나·심포지엄·패널 토의의 기조연설자·주제발표자도 같은 기준',
+   '강사 구분별 대상에는 <b>전·현직</b> 직급·경력자 포함',
+   '2026 지침에 있던 ‘강사료 할증’과 ‘학생 대상 강의는 수업 시수 단위로 산출’ 문구는 2027 지침에 없어요'],
+  ms:[['국문·외국어 원고','A4(12pt, 행간 160, 상하 20·좌우 25mm) 매당 · 강의 원고 시간당 3매 이내 (기타 원고는 내용·전문성에 따라 매수 기준 설정)','20,000원'],['파워포인트','시간당 10매 미만','30,000원'],['파워포인트','시간당 10매 이상','60,000원'],['도서발행 원고','A4 매당 · 1인 권당 50만원 한도','10,000원']],
+  msNotes:['기존 원고를 활용하면 <b>30% 미만 수정 미지급</b>, 30~70% 수정 50%, 70% 초과 수정 전액','원고료 항목·구분 간 <b>중복 지급 불가</b>','녹음·콘텐츠 제작료, 삽화, 출연료는 2027 표에서 빠졌어요 → 학교 기준·교육청 안내를 확인하세요']
+ }
+};
+const LEC_COMMON = ['강의를 하는 강사의 원고료는 <b>운영수당</b>, 강의 없이 책자만 만드는 원고료는 <b>일반수용비</b>','외부강사 교통비·숙박비는 실비로 <b>운영수당</b>에 편성','강사료·원고료의 소득세·지방소득세 원천징수는 행정실에서 처리해요','지침 단가는 <b>예산편성 기준단가</b>예요. 학교에 별도 집행 기준이 있으면 그 기준을 따라요'];
+let lecYear = (new Date() < new Date(2027,2,1)) ? 2026 : 2027;
+/* 판별기: [직업, 2026 판정, 2027 판정] 판정 = 등급 키 또는 {q:질문, a:[[답, 키]]} */
+const HB = {q:'호봉이 몇 호봉인가요?', a:[['24호봉 이상','g1'],['23호봉 이하','g2']]};
+const LWHO = [
+ ['현직 교사 (다른 학교·연수 강사)','g2',HB],
+ ['교감','g2',HB],
+ ['장학사·교육연구사','g2',HB],
+ ['유·초·중등학교장 (전·현직)','g1','g1'],
+ ['장학관·교육연구관',{q:'과장 직위 이상이거나 박사학위가 있나요?', a:[['예','g1'],['아니요','g2']]},'g1'],
+ ['일반 공무원',{q:'직급은요?', a:[['4급(상당) 이상','g1'],['5급, 박사학위 소지','g1'],['5급 이하 (그 밖)','g2']]},{q:'직급·호봉은요?', a:[['5급(상당) 이상','g1'],['24호봉 이상','g1'],['6급 이하이고 23호봉 이하','g2']]}],
+ ['대학 전임교원 (조교수 이상)','g1','g1'],
+ ['대학 시간강사·연구교수','g2','g2'],
+ ['기업·공사 임원 (이사급 이상)','g1','g1'],
+ ['기업·공사 직원','g2','g2'],
+ ['변호사·의사·회계사 등 자격(면허)증 소지자','g1','g1'],
+ ['정부출연 연구기관 연구원','g1','g1'],
+ ['문화·예술 등 특별분야 전문강사','g1','g1'],
+ ['시민단체 활동가',{q:'해당 분야 활동 경력이 10년 이상인가요?', a:[['예','g1'],['아니요','g2']]},{q:'해당 분야 활동 경력이 10년 이상인가요?', a:[['예','g1'],['아니요','g2']]}],
+ ['외국인(원어민) 강사','g2','g2'],
+ ['평생교육 프로그램 강사','g3a','g3a'],
+ ['외국어·체육·전산 강사','g3b','g3b'],
+ ['실기실습 보조자',{q:'전산 실기실습 보조인가요?', a:[['예 (전산)','as2'],['아니요','as']]},'as'],
+ ['4인 이상 예술 공연팀 (음악·무용·연극)','grp','grp'],
+ ['해당 분야 권위자 (기관장 인정)','s1','s1'],
+ ['장·차관, 국회의원, 대학총장, 교육감, 인간문화재·유명 예술인','s2','s2']
 ];
 const FUEL = [['휘발유',11.97,'원/L'],['경유',12.52,'원/L'],['LPG',8.83,'원/L'],['하이브리드(휘발유)',15.37,'원/L'],['플러그인 하이브리드',10.61,'원/L'],['전기',5.22,'원/kWh'],['수소',94.9,'원/kg']];
 let calcTab = 'lec';
 function renderCalc(tab){
   if(tab) calcTab = tab;
   const p = pageById('calc');
-  app.innerHTML = pageHead(p) + `<div class="note">${LOC} 단가는 2027 전남광주 지침과 「공무원보수 등의 업무지침」 여비 기준을 썼어요. 소속 교육청 지침이나 사업부서 지침이 따로 있으면 그것이 우선이에요. 계산 결과는 참고용이에요.</div>
+  app.innerHTML = pageHead(p) + `<div class="note">${LOC} 단가는 2027 전남광주 지침(강사수당은 2026·2027 선택)과 「공무원보수 등의 업무지침」 여비 기준을 썼어요. 소속 교육청 지침이나 사업부서 지침이 따로 있으면 그것이 우선이에요. 계산 결과는 참고용이에요.</div>
   <div class="tabs" role="tablist">${[['lec','강사수당'],['trip','출장여비'],['biz','업무추진비'],['com','위원회 수당'],['base','기준액']].map(t=>`<button role="tab" data-tab="${t[0]}" class="${calcTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
   <section class="card" id="calcCard"></section>` + pnHtml('calc');
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{calcTab=b.dataset.tab; state=Object.assign({},state,{tab:calcTab,anchor:null}); history.replaceState(state,'',location.pathname+location.search); saveState(state); renderCalc();});
@@ -2613,48 +2702,130 @@ function renderCalc(tab){
 function num(id){ const v = parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
 function bindAll(card,fn){ card.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',fn); el.addEventListener('change',fn);}); fn(); }
 
+function lecYearSeg(id){ return `<div class="ly" role="group" aria-label="적용 연도">${[2026,2027].map(y=>`<button type="button" class="ly-b ${lecYear===y?'on':''}" data-ly="${y}" data-lyid="${id}"><b>${LECY[y].label}</b><span>${LECY[y].period}</span></button>`).join('')}</div>`; }
+function bindLecYear(root, redraw){ root.querySelectorAll('[data-ly]').forEach(b=>b.onclick=()=>{ lecYear = +b.dataset.ly; redraw(); }); }
+function lecFee(key,h){ const g = LG[key]; if(key==='grp') return g[1]; if(h<1) return g[1]/2; return g[1] + (h-1)*g[2]; }
+function lecGradeCards(y){
+  const Y = LECY[y];
+  return `<div class="lg">${Y.order.map(k=>{ const g = LG[k]; return `<div class="lg-i"><div class="lg-h"><b>${g[0]}</b><span class="lg-p">${k==='grp'?'기본료 ':'기본 1시간 '}<em>${won(g[1])}</em> · ${k==='grp'?'초과 1인당':'초과 1시간당'} <em>${won(g[2])}</em></span></div><ul>${Y.who[k].map(w=>`<li>${w}</li>`).join('')}</ul></div>`; }).join('')}</div>`;
+}
+function lecMsTable(y){
+  const Y = LECY[y];
+  return `<div class="tscroll"><table class="tbl"><tr><th>항목</th><th>기준</th><th class="n">단가</th></tr>${Y.ms.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')}</table></div><ul class="lg-n">${Y.msNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`;
+}
+S.lecture = [
+ {id:'l-who', t:'이 강사는 몇 급? (강사 구분 판별)', k:'강사 구분 판별 등급 특별강사 일반강사 보조강사 다수인 교사 교감 교장 장학사 호봉 24호봉 원어민 시간강사 교수', h:''},
+ {id:'l-fee', t:'강사수당 단가표', k:'강사수당 강사료 강사비 단가표 기본 초과 1시간 30분 할증 전현직', h:''},
+ {id:'l-ms', t:'원고료 단가표', k:'원고료 A4 매당 파워포인트 PPT 면당 도서발행 녹음 콘텐츠 제작료 삽화 출연료 재활용 중복지급', h:''},
+ {id:'l-note', t:'지급할 때 주의할 점', k:'주의 30분 미만 반액 할증 수업 시수 운영수당 일반수용비 교통비 숙박비 원천징수 소득세', h:''},
+ {id:'l-faq', t:'자주 묻는 질문', k:'FAQ 원어민 보조교사 PPT 15장 재활용 원고 퇴직 교장 40분 차시', h:''}
+];
+const LFAQ = [
+ ['우리 학교 선생님(24호봉)이 다른 학교 연수 강사로 가면?', y=> y===2026? '2026 기준으로는 교사가 <b>일반강사Ⅱ</b>(기본 110,000원, 초과 60,000원)예요.' : '2027 기준으로는 24호봉 이상 공무원이라 <b>일반강사Ⅰ</b>(기본 160,000원, 초과 90,000원)이에요. 23호봉 이하면 일반강사Ⅱ예요.'],
+ ['초등 학생 대상으로 40분씩 2차시 강의하면 몇 시간인가요?', y=> y===2026? '2026 지침은 학생 대상 강의를 <b>학교 수업 시수 단위</b>로 산출할 수 있게 해요. 2차시 = 2시간(기본 1시간 + 초과 1시간)으로 계산할 수 있어요.' : '2027 지침에는 수업 시수 단위 문구가 없어요. 실제 강의 시간(80분)을 기준으로 하되, 학교 집행 기준이나 행정실과 확인하세요.'],
+ ['PPT 15장으로 2시간 강의하면 원고료는?', y=> y===2026? '2026: 면당 7,000원, 시간당 8면까지 → 2시간이면 16면까지 인정 → 15면 × 7,000원 = <b>105,000원</b>' : '2027: 시간당 7.5매라 10매 미만 → 30,000원 × 2시간 = <b>60,000원</b>'],
+ ['한글 원고 10매를 내고 2시간 강의하면?', y=> y===2026? '2026: 시간당 4매까지 → 8매 인정 × 14,000원 = <b>112,000원</b>' : '2027: 강의 원고는 시간당 3매까지 → 6매 인정 × 20,000원 = <b>120,000원</b>'],
+ ['작년에 쓴 원고를 조금 고쳐서 냈어요.', ()=>'수정 비율이 <b>30% 미만이면 원고료를 주지 않아요.</b> 30~70% 수정은 50%, 70%를 넘게 고쳤으면 전액이에요.'],
+ ['한글 원고와 PPT를 둘 다 냈어요.', ()=>'원고료는 항목·구분 간 <b>중복 지급이 안 돼요.</b> 하나만 골라 지급해요.'],
+ ['퇴직하신 교장 선생님을 모시면?', ()=>'강사 구분에는 <b>전·현직</b> 직급·경력자가 포함돼요. 유·초·중등학교장이면 <b>일반강사Ⅰ</b>이에요.'],
+ ['원어민 보조교사가 실기 수업을 도우면 보조강사 수당을 주나요?', y=> y===2026? '2026 지침의 보조강사는 ‘각종 실기실습 보조자’예요. 원어민 보조교사에 대한 별도 문구는 없으니 행정실과 확인하세요.' : '2027 지침은 보조강사 대상에서 <b>원어민 보조교사를 제외</b>했어요.'],
+ ['외부 강사 교통비도 줄 수 있나요?', ()=>'외부강사 교통비·숙박비는 실비로 <b>운영수당</b>에 편성해 지급할 수 있어요.']
+];
+function renderLecture(){
+  const p = pageById('lecture'), Y = LECY[lecYear];
+  app.innerHTML = pageHead(p) + `<section class="card ly-c" id="l-year"><h3>어느 해 기준을 볼까요?</h3>${lecYearSeg('page')}
+  <p class="ig-cap" style="margin-top:8px">학교 회계연도는 3월 1일에 바뀌어요. 지금 집행하는 강사료는 <b>올해 회계연도 지침</b>, 내년 예산요구서는 <b>다음 해 지침</b>을 봐요. 출처: ${Y.src} ${lecYear===2026?'':LOC}</p>
+  <div class="jbtns"><button class="btn pri" data-go="calc" data-calc="lec">강사수당 계산기 (${Y.label})</button><button class="btn" type="button" id="lPrint">한 장으로 인쇄</button></div></section>
+  ${tocHtml(S.lecture)}
+  <section class="card" id="l-who"><h3>이 강사는 몇 급?</h3><div class="fld"><label class="l" for="lwSel">강사는 어떤 분인가요?</label><select id="lwSel"><option value="">— 골라 주세요 —</option>${LWHO.map((w,i)=>`<option value="${i}">${esc(w[0])}</option>`).join('')}</select></div><div id="lwQ"></div><div id="lwOut"></div></section>
+  <section class="card" id="l-fee"><h3>강사수당 단가표 <small class="ly-t">${Y.label}</small></h3>${lecGradeCards(lecYear)}</section>
+  <section class="card" id="l-ms"><h3>원고료 단가표 <small class="ly-t">${Y.label}</small></h3>${lecMsTable(lecYear)}
+   <details class="fc"><summary>${lecYear===2026?'2027학년도':'2026학년도'} 원고료와 비교해 보기</summary>${lecMsTable(lecYear===2026?2027:2026)}</details></section>
+  <section class="card" id="l-note"><h3>지급할 때 주의할 점</h3><ul class="lg-n">${Y.notes.concat(LEC_COMMON).map(n=>`<li>${n}</li>`).join('')}</ul></section>
+  <section class="card" id="l-faq"><h3>자주 묻는 질문 <small class="ly-t">${Y.label}</small></h3>${LFAQ.map(f=>`<details class="lq"><summary>${esc(f[0])}</summary><p>${f[1](lecYear)}</p></details>`).join('')}</section>` + pnHtml('lecture');
+  bindLecYear(app, ()=>{ const y = window.scrollY; renderLecture(); window.scrollTo(0,y); });
+  document.getElementById('lPrint').onclick = ()=>{ app.querySelectorAll('details').forEach(d=>d.open=true); window.print(); };
+  const sel = document.getElementById('lwSel'), qb = document.getElementById('lwQ'), ob = document.getElementById('lwOut');
+  const show = (key, path)=>{ const g = LG[key];
+    ob.innerHTML = `<div class="jres"><div class="jpath">${esc(path)}</div><h4>${g[0]}</h4><p>${key==='grp'?'기본료(4인·2시간)':'기본 1시간'} <b>${won(g[1])}</b> · ${key==='grp'?'초과 1인당':'초과 1시간당'} <b>${won(g[2])}</b></p>
+    <p style="font-size:14px;color:var(--muted)">2시간 강의면 ${key==='grp'?won(g[1])+' (4인 기준)':won(g[1]+g[2])}. ${LECY[lecYear].label} 기준이에요.</p>
+    <div class="jbtns"><button class="btn pri" type="button" id="lwCalc">이 등급으로 계산하기</button></div></div>`;
+    document.getElementById('lwCalc').onclick = ()=>{ lecPreset = key; calcTab = 'lec'; go('calc'); };
+  };
+  sel.onchange = ()=>{ qb.innerHTML=''; ob.innerHTML=''; if(sel.value==='') return; const w = LWHO[+sel.value], r = w[lecYear===2026?1:2];
+    if(typeof r==='string'){ show(r, w[0]); return; }
+    qb.innerHTML = `<div class="jq" style="font-size:16px">${esc(r.q)}</div><div class="jopts">${r.a.map((a,i)=>`<button type="button" data-lwa="${i}">${esc(a[0])}</button>`).join('')}</div>`;
+    qb.querySelectorAll('[data-lwa]').forEach(b=>b.onclick=()=>{ const a = r.a[+b.dataset.lwa]; show(a[1], w[0]+' → '+a[0]); });
+  };
+}
+
+/* 강사수당 계산기 (연도별) */
+let lecPreset = null;
 function calcLec(){
-  const c = document.getElementById('calcCard');
-  c.id='calcCard';
-  c.innerHTML = `<h3 id="k-lec">외부강사 수당 계산기</h3>
-  <div class="fld"><label class="l" for="lecT">강사 구분</label><select id="lecT">${LEC.map((l,i)=>`<option value="${i}" ${i===2?'selected':''}>${esc(l[0].split(' — ')[0])} (${(l[1]/10000)}만원)</option>`).join('')}</select><div class="h" id="lecH"></div></div>
+  const c = document.getElementById('calcCard'); const Y = LECY[lecYear], y26 = lecYear===2026;
+  const keys = Y.order, pre = (lecPreset && keys.includes(lecPreset))? lecPreset : 'g1'; lecPreset = null;
+  c.innerHTML = `<h3 id="k-lec">외부강사 수당 계산기</h3>${lecYearSeg('calc')}
+  <div class="fld" style="margin-top:12px"><label class="l" for="lecT">강사 구분 <button class="lk2" type="button" data-go="lecture" data-anchor="l-who" style="font-size:13px;margin-left:6px">몇 급인지 모르겠어요</button></label><select id="lecT">${keys.map(k=>`<option value="${k}" ${k===pre?'selected':''}>${LG[k][0]} (기본 ${LG[k][1]/10000}만원)</option>`).join('')}</select><div class="h" id="lecH"></div></div>
+  ${y26?`<label class="chk"><input type="checkbox" id="lecCh"> 학생 대상 강의라 <b>수업 차시 단위</b>로 계산해요 (2026 지침)</label>`:''}
   <div class="row2">
-   <div class="fld" id="hrsF"><label class="l" for="lecHr">강의 시간</label><select id="lecHr"><option value="0.5">30분 미만</option>${[1,2,3,4,5,6,7,8].map(h=>`<option value="${h}" ${h===2?'selected':''}>${h}시간</option>`).join('')}</select></div>
-   <div class="fld" id="grpF" style="display:none"><label class="l" for="lecN">참여 인원</label><input type="number" id="lecN" min="1" value="4" inputmode="numeric"><div class="h">기본 4인·2시간 기준, 초과 1인당 50,000원</div></div>
+   <div class="fld" id="hrsF"><label class="l" for="lecHr" id="lecHrL">강의 시간</label><select id="lecHr"><option value="0.5">30분 미만</option>${[1,2,3,4,5,6,7,8].map(h=>`<option value="${h}" ${h===2?'selected':''}>${h}시간</option>`).join('')}</select></div>
+   <div class="fld" id="grpF" style="display:none"><label class="l" for="lecN">참여 인원</label><input type="number" id="lecN" min="1" value="4" inputmode="numeric"><div class="h">기본 4인·2시간, 초과 1인당</div></div>
    <div class="fld"><label class="l" for="lecCnt">같은 강의 횟수</label><input type="number" id="lecCnt" min="1" value="1" inputmode="numeric"></div>
   </div>
-  <div class="fld"><label class="l" for="lecM">원고료</label><select id="lecM"><option value="none">없음</option><option value="a4">한글 원고 (A4 매당 20,000원, 시간당 3매 이내)</option><option value="ppt">파워포인트 (시간당 10매 미만 30,000원 / 10매 이상 60,000원)</option></select></div>
-  <div class="fld" id="mF" style="display:none"><label class="l" for="lecPg">원고 매수</label><input type="number" id="lecPg" min="0" value="3" inputmode="numeric"><div class="h" id="mH"></div></div>
+  ${y26?`<div class="fld"><label class="l" for="lecUp">강사료 할증 (2026, 우수강사 확보가 어려울 때)</label><select id="lecUp"><option value="0">할증 없음</option><option value="20">20% (100명 이하)</option><option value="30">30% (101~200명)</option><option value="40">40% (201~300명)</option><option value="50">50% (301명 이상)</option></select></div>`:''}
+  <div class="fld"><label class="l" for="lecM">원고료</label><select id="lecM"><option value="none">없음</option>${y26?`<option value="a4">한글·외국어 원고 (매당 14,000원, 시간당 4매 이내)</option><option value="ppt">파워포인트 (면당 7,000원, 시간당 8면 이내)</option><option value="rec">녹음 제작 (10분당 100,000원)</option><option value="vod">콘텐츠(동영상) 제작 (10분당 150,000원)</option><option value="ill">일러스트 삽화 (매당 40,000원)</option><option value="cov">표지 삽화 (매당 80,000원)</option>`:`<option value="a4">한글·외국어 원고 (매당 20,000원, 시간당 3매 이내)</option><option value="ppt">파워포인트 (시간당 10매 미만 30,000원 / 이상 60,000원)</option>`}</select></div>
+  <div class="row2" id="mF" style="display:none"><div class="fld"><label class="l" for="lecPg" id="lecPgL">원고 매수</label><input type="number" id="lecPg" min="0" value="6" inputmode="numeric"><div class="h" id="mH"></div></div>
+   <div class="fld"><label class="l" for="lecRe">원고 재활용</label><select id="lecRe"><option value="1">새로 쓴 원고 (또는 70% 초과 수정)</option><option value="0.5">기존 원고 30~70% 수정 (50%)</option><option value="0">기존 원고 30% 미만 수정 (미지급)</option></select></div></div>
   <div class="fld"><label class="l" for="lecTr">교통비·숙박비 (실비, 선택)</label><input type="number" id="lecTr" min="0" value="0" step="1000" inputmode="numeric"></div>
   <div class="out" id="lecOut"></div>`;
+  bindLecYear(c, ()=>renderCalc('lec'));
   const draw = ()=>{
-    const i = +document.getElementById('lecT').value, L = LEC[i], grp = i===7;
-    document.getElementById('lecH').textContent = L[0].split(' — ')[1]+' · 기본(첫 1시간) '+won(L[1])+' / 초과 1시간당 '+won(L[2]) + (grp?' (다수인: 기본 4인·2시간, 초과 1인당)':'');
-    document.getElementById('hrsF').style.display = grp?'none':'';
-    document.getElementById('grpF').style.display = grp?'':'none';
-    const hr = parseFloat(document.getElementById('lecHr').value), cnt = Math.max(1,num('lecCnt'));
-    let fee;
-    if(grp){ const n=Math.max(1,num('lecN')); fee = L[1] + Math.max(0,n-4)*L[2]; }
-    else if(hr<1){ fee = L[1]/2; }
-    else { fee = L[1] + (hr-1)*L[2]; }
-    const mt = document.getElementById('lecM').value;
-    document.getElementById('mF').style.display = mt==='none'?'none':'';
-    let ms = 0, mnote='';
-    const pg = Math.max(0,num('lecPg')); const h = grp?2:Math.max(1,hr);
-    if(mt==='a4'){ const cap = Math.ceil(h)*3; const used = Math.min(pg,cap); ms = used*20000; mnote = '강의 원고는 시간당 3매 이내 → 최대 '+cap+'매 인정'; }
-    if(mt==='ppt'){ const ph = pg/Math.ceil(h); ms = (ph>=10?60000:30000)*Math.ceil(h); mnote = '시간당 '+(Math.round(ph*10)/10)+'매 → '+(ph>=10?'10매 이상 60,000원':'10매 미만 30,000원')+' × '+Math.ceil(h)+'시간'; }
-    document.getElementById('mH').textContent = mnote;
-    const tr = Math.max(0,num('lecTr'));
-    const one = fee+ms;
-    const tot = one*cnt + tr;
-    document.getElementById('lecOut').innerHTML = `<div class="tot"><small>총 지급 예정액</small>${won(tot)}</div>
-    <table><tr><td>강사수당 ${grp?'(다수인)':(hr<1?'(30분 미만: 1시간 단가의 반액)':'('+hr+'시간)')}</td><td>${won(fee)}</td></tr>
-    <tr><td>원고료</td><td>${won(ms)}</td></tr>
+    const k = document.getElementById('lecT').value, L = LG[k], grp = k==='grp';
+    const ch = y26 && document.getElementById('lecCh') && document.getElementById('lecCh').checked;
+    document.getElementById('lecH').innerHTML = Y.who[k].join(' · ');
+    document.getElementById('hrsF').style.display = grp?'none':''; document.getElementById('grpF').style.display = grp?'':'none';
+    document.getElementById('lecHrL').textContent = ch? '수업 차시 (1차시 = 1시간)' : '강의 시간';
+    const hr = parseFloat(document.getElementById('lecHr').value), cnt = Math.max(1,Math.round(num('lecCnt')));
+    let fee = grp? L[1] + Math.max(0,Math.round(num('lecN'))-4)*L[2] : lecFee(k,hr);
+    const up = y26? +document.getElementById('lecUp').value : 0, upAmt = Math.round(fee*up/100);
+    const mt = document.getElementById('lecM').value; document.getElementById('mF').style.display = mt==='none'?'none':'';
+    const pg = Math.max(0,num('lecPg')), H = grp? 2 : Math.max(1,Math.ceil(hr)), re = +document.getElementById('lecRe').value;
+    let ms = 0, mnote = '', mlabel = '원고료', unit = '매';
+    if(mt==='a4'){ const per = y26?4:3, rate = y26?14000:20000, cap = H*per, used = Math.min(pg,cap); ms = used*rate; mnote = `시간당 ${per}매 이내 → 최대 ${cap}매 인정, ${used}매 × ${won(rate)}`; mlabel='원고료(한글)'; }
+    if(mt==='ppt'){ if(y26){ const cap = H*8, used = Math.min(pg,cap); ms = used*7000; unit='면'; mnote = `시간당 8면 이내 → 최대 ${cap}면 인정, ${used}면 × 7,000원`; } else { const ph = pg/H; ms = (ph>=10?60000:30000)*H; mnote = `시간당 ${Math.round(ph*10)/10}매 → ${ph>=10?'10매 이상 60,000원':'10매 미만 30,000원'} × ${H}시간`; } mlabel='원고료(PPT)'; }
+    if(mt==='rec'||mt==='vod'){ const rate = mt==='rec'?100000:150000; unit='분'; ms = pg<5? rate/2 : Math.ceil(pg/10)*rate; mnote = pg<5? '5분 미만이라 반액' : `10분 단위로 올려 ${Math.ceil(pg/10)} × ${won(rate)} (학교 기준 확인)`; mlabel = mt==='rec'?'녹음 제작료':'콘텐츠 제작료'; }
+    if(mt==='ill'||mt==='cov'){ const rate = mt==='ill'?40000:80000; ms = pg*rate; mnote = `${pg}매 × ${won(rate)}`; mlabel = mt==='ill'?'삽화료':'표지 삽화료'; }
+    document.getElementById('lecPgL').textContent = unit==='분'? '제작 분량 (분)' : (mt==='ppt'&&y26? '파워포인트 면수' : '원고 매수');
+    const msPaid = Math.round(ms*re);
+    document.getElementById('mH').textContent = mnote + (re<1? (re? ' → 재활용 50%' : ' → 재활용 30% 미만이라 미지급') : '');
+    const tr = Math.max(0,num('lecTr')), one = fee+upAmt+msPaid, tot = one*cnt + tr;
+    const hrTxt = grp? '다수인' : (hr<1? '30분 미만' : (ch? hr+'차시' : hr+'시간'));
+    const lines = [`외부강사수당(${L[0]}, ${hrTxt}) ${ok(fee+upAmt)}원*1명*${cnt}회=`];
+    if(msPaid) lines.push(`${mlabel} ${ok(msPaid)}원*1명*${cnt}회=`);
+    if(tr) lines.push(`외부강사 교통비·숙박비 ${ok(tr)}원*1명*1회=`);
+    document.getElementById('lecOut').innerHTML = `<div class="tot"><small>총 지급 예정액 · ${Y.label}</small>${won(tot)}</div>
+    <table><tr><td>강사수당 (${hrTxt}${grp?'':' · 기본 '+won(L[1])+(hr>1?' + 초과 '+won(L[2])+' × '+(hr-1):'')})</td><td>${won(fee)}</td></tr>
+    ${up?`<tr><td>할증 ${up}%</td><td>${won(upAmt)}</td></tr>`:''}
+    <tr><td>${mlabel}${re<1&&ms?` (재활용 ${re?'50%':'미지급'})`:''}</td><td>${won(msPaid)}</td></tr>
     ${cnt>1?`<tr><td>× 강의 횟수</td><td>${cnt}회</td></tr>`:''}
     <tr><td>교통비·숙박비(실비)</td><td>${won(tr)}</td></tr></table>
-    <div class="src">근거: 교육비특별회계 예산편성 지침 ‘교육강사수당’·‘원고료’ ${LOC}. 기존 원고를 활용하면 수정 비율에 따라 원고료를 줄이거나 지급하지 않아요(30% 미만 수정: 미지급). 세금 원천징수는 행정실에서 처리해요.</div>`;
+    <div class="ck-copy"><div class="act-l">품의·요구서용 산출식</div><pre class="mono">${lines.map(esc).join('\n')}</pre><button class="btn" type="button" id="lecCopy">산출식 복사</button></div>
+    <div class="src">근거: ${Y.src}. ${y26?'30분 미만은 반액, 학생 대상 강의는 수업 시수 단위 산출 가능.':'30분 미만은 반액. 2027 지침에는 할증·수업 시수 단위 문구가 없어요.'} 원고료는 항목 간 중복 지급 불가. 소득세 원천징수는 행정실에서 해요.</div>`;
+    document.getElementById('lecCopy').onclick = (e)=>fbCopy(lines.join('\n'), e.target);
   };
   bindAll(c,draw);
+}
+
+/* 검색: 강사수당·원고료 요약 카드 */
+const LEC_KW = ['강사','강사수당','강사비','강사료','외부강사','원고','원고료','PPT','ppt','파워포인트','강의'];
+function lecCard(){
+  const Y = LECY[lecYear];
+  return `<div class="act"><div class="act-h"><span class="act-k">강사수당·원고료 바로 보기 · ${Y.label}</span><b>강사수당·원고료</b>는 이렇게 지급해요</div>
+  <div class="act-s"><div class="act-l">강사수당 <small>기본 1시간 / 초과 1시간당</small></div><table class="act-t">${Y.order.map(k=>`<tr><td>${LG[k][0]}</td><td><b>${won(LG[k][1])}</b><span>${k==='grp'?'4인·2시간 기준, 초과 1인당 ':'초과 '}${won(LG[k][2])}</span></td></tr>`).join('')}</table></div>
+  <div class="act-s"><div class="act-l">원고료</div><table class="act-t">${Y.ms.slice(0,4).map(r=>`<tr><td>${r[0]}</td><td><b>${r[2]}</b><span>${r[1].replace(/A4\(12pt.*?\) /,'')}</span></td></tr>`).join('')}</table></div>
+  <div class="act-x">${lecYear===2026?'교사는 일반강사Ⅱ(110,000원). 30분 미만 반액, 학생 대상 강의는 수업 시수 단위로 산출 가능.':'24호봉 이상 공무원(교사 포함)은 일반강사Ⅰ(160,000원), 23호봉 이하는 일반강사Ⅱ. 30분 미만 반액.'}</div>
+  <div class="jbtns"><button class="btn pri" data-go="lecture" data-anchor="l-who">몇 급인지 판별하기</button><button class="btn" data-go="calc" data-calc="lec">계산기</button><button class="btn" data-go="lecture">강사수당·원고료 한눈에</button></div>
+  <p class="act-n">${Y.src} 기준이에요. 다른 해 기준은 ‘한눈에’에서 바꿔 볼 수 있어요.</p></div>`;
 }
 
 function calcTrip(){
@@ -3001,7 +3172,8 @@ function renderSearch(q){
     const {toks,res} = search(v);
     const sc = ACT.map(a=>[actScore(a,toks),a]).filter(x=>x[0]>0); const top = sc.length? Math.max(...sc.map(x=>x[0])) : 0;
     const acts = sc.filter(x=>x[0]===top).slice(0,2).map(x=>x[1]);
-    const cards = acts.map(a=>actCard(a,toks)).join('');
+    const lecHit = toks.some(g=>g.some(t=>LEC_KW.some(k=>t===k || (t.length>=2 && k.indexOf(t)===0))));
+    const cards = (lecHit? lecCard() : '') + acts.slice(0, lecHit?1:2).map(a=>actCard(a,toks)).join('');
     if(!res.length && cards){ box.innerHTML = cards; return; }
     if(!res.length){ box.innerHTML = `<div class="empty">‘${esc(v)}’에 대한 결과가 없어요.<br>더 짧은 낱말로 검색하거나 <button class="btn" data-go="glossary">용어사전</button>을 둘러보세요.</div>`; return; }
     const {partial} = search(v);
@@ -3034,6 +3206,7 @@ function render(st, scroll){
   else if(p==='glossary') renderGlossary(st.focus);
   else if(p==='calc') renderCalc(st.tab);
   else if(p==='addon') renderAddon(st.focus);
+  else if(p==='lecture') renderLecture();
   else if(p==='check') renderCheck();
   else if(pageById(p)) renderGeneric(p);
   else { state={page:'home'}; renderHome(); }
