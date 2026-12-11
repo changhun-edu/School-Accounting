@@ -3439,7 +3439,10 @@ const SHORTCUT = [
  {k:['업무추진비 한도','업추 한도','업무추진비한도'], go:'calc', calc:'biz', label:'업무추진비 한도 계산기'},
  {k:['요구서','예산요구서','본예산요구서','예산요구서 쓰기'], go:'request', label:'예산요구서 쓰기'},
  {k:['점검기','요구서 점검','엑셀 점검','요구서 점검기'], go:'check', label:'요구서 엑셀 점검기'},
- {k:['가산금','총액배분','총액배분사업','권장사업','권장(자율)사업','자율사업'], go:'addon', label:'가산금·총액배분·권장사업'}
+ {k:['가산금','총액배분','총액배분사업','권장사업','권장(자율)사업','자율사업'], go:'addon', label:'가산금·총액배분·권장사업'},
+ {k:['점검표','본예산 점검표','본예산 편성 점검표','편성 점검표','예산 점검표'], go:'admin', anchor:'a-check', label:'본예산 편성 점검표'},
+ {k:['매월 점검표','월별 점검표','출납검사','출납 검사'], go:'admin', anchor:'a-month', label:'매월 점검표(출납검사)'},
+ {k:['제출 체크리스트','요구서 체크리스트','요구서 제출','제출 전 체크리스트'], go:'request', anchor:'q-submit', label:'요구서 제출 체크리스트'}
 ];
 const scNorm = (q)=> String(q||'').trim().replace(/\s+/g,'').toLowerCase();
 function shortcutFor(q){ const n = scNorm(q); if(!n) return null; return SHORTCUT.find(e=>e.k.some(k=>scNorm(k)===n)) || null; }
@@ -3447,7 +3450,7 @@ function suggestFor(q){
   const n = scNorm(q); if(n.length<2) return [];
   return SHORTCUT.filter(e=>e.k.some(k=>{ const kk = scNorm(k); return kk.indexOf(n)===0 || (n.length>=2 && kk.includes(n)); }));
 }
-function goShortcut(e,q){ if(e.calc) calcTab = e.calc; go(e.go, null, {fromQ:q}); }
+function goShortcut(e,q){ if(e.calc) calcTab = e.calc; go(e.go, e.anchor||null, {fromQ:q}); }
 function attachSuggest(inp, form){
   const box = document.createElement('div'); box.className = 'sc-sug'; box.setAttribute('role','listbox'); form.insertAdjacentElement('afterend', box);
   let list = [], act = 0;
@@ -3678,7 +3681,7 @@ totop.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
 let init = {page:'home'};
 try{ const s = JSON.parse(sessionStorage.getItem('hgState')||'null'); if(s && s.page) init = s; }catch(e){}
 /* 학교 연장통 등에서 ?q=검색어 로 들어오면 그 검색 결과를 바로 엽니다 */
-try{ const qp = new URLSearchParams(location.search).get('q'); if(qp && qp.trim()){ const sc = shortcutFor(qp); if(sc){ if(sc.calc) calcTab = sc.calc; init = {page:sc.go, fromQ:qp.trim()}; if(sc.calc) init.tab = sc.calc; } else init = {page:'search', q:qp.trim()}; history.replaceState(null,'',location.pathname); } }catch(e){}
+try{ const qp = new URLSearchParams(location.search).get('q'); if(qp && qp.trim()){ const sc = shortcutFor(qp); if(sc){ if(sc.calc) calcTab = sc.calc; init = {page:sc.go, fromQ:qp.trim()}; if(sc.anchor) init.anchor = sc.anchor; if(sc.calc) init.tab = sc.calc; } else init = {page:'search', q:qp.trim()}; history.replaceState(null,'',location.pathname); } }catch(e){}
 if(init.tab) calcTab = init.tab;
 history.replaceState({page:'home',guard:true},'',location.pathname+location.search);
 history.pushState({page:'home'},'',location.pathname+location.search);
