@@ -636,6 +636,126 @@ details.lq p{margin:6px 0 2px;font-size:14.5px}
 .sc-k{font-size:11.5px;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 5px}
 .sc-i:not(.on) .sc-k{visibility:hidden}
 .sc-ban{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 10px;padding:8px 12px;background:#fff8d6;border:1px solid #ecd98a;border-radius:4px;font-size:14px}
+/* ── 인포그래픽 ── */
+.sb{margin:12px 0 4px}
+.sb-t{display:flex;height:16px;border-radius:2px;overflow:hidden;background:var(--rule2)}
+.sb-t i{display:block;height:100%}
+.sb-k{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:6px;font-size:13px}
+.sb-k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sb-k b{font-weight:700;font-variant-numeric:tabular-nums} .sb-k em{font-style:normal;color:var(--muted)}
+/* 강사료 계단 */
+.st2{margin:4px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.st2-r{display:grid;grid-template-columns:118px minmax(0,1fr) 78px;gap:8px;align-items:center;padding:4px 0;font-size:13.5px}
+.st2-l{font-weight:700;line-height:1.25} .st2-l small{font-weight:500;color:var(--muted);font-size:11.5px}
+.st2-t{position:relative;display:flex;height:18px;background:repeating-linear-gradient(90deg,transparent 0 19.6%,var(--rule2) 19.6% 20%)}
+.st2-t i{display:block;height:100%} .st2-t i.b{background:var(--ink)} .st2-t i.o{background:#9fb3a6}
+.st2-m{position:absolute;left:calc(var(--w,0%) + 4px);top:0;font-style:normal;font-size:11.5px;font-weight:800;color:var(--red);white-space:nowrap;line-height:18px;padding-left:4px}
+.st2-t:has(.st2-m) .st2-m{left:auto;right:0;background:#fff;border:1px solid #efc0b8;border-radius:3px;padding:0 5px;line-height:16px}
+.st2-v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums} .st2-v small{font-weight:500;color:var(--muted);margin-left:2px}
+.st2-g{font-size:13px;color:var(--muted);margin-top:4px}
+/* 원고료 비교 */
+.mc{margin:2px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.mc-r{padding:7px 0;border-bottom:1px dotted var(--rule)}
+.mc-h{display:flex;justify-content:space-between;font-size:14px}
+.mc-h span{font-weight:800;font-size:13px} .mc-h .up{color:var(--grn-d)} .mc-h .dn{color:var(--red)}
+.mc-b{display:grid;grid-template-columns:38px minmax(0,1fr) 80px;gap:6px;align-items:center;font-size:12.5px;margin-top:3px}
+.mc-b span{color:var(--muted)} .mc-b i{display:block;height:12px;border-radius:2px} .mc-b i.y6{background:#9fb3a6} .mc-b i.y7{background:var(--ink)}
+.mc-b em{font-style:normal;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+/* 일정 타임라인 */
+.rtl-w{margin:4px 0 14px}
+.rtl{position:relative;height:150px;margin:0 6px}
+.rtl-line{position:absolute;left:0;right:0;top:80px;height:6px;background:linear-gradient(90deg,var(--grn-t),var(--grn));border-radius:3px}
+.rtl-mo{position:absolute;top:90px;transform:translateX(-1px);font-size:11.5px;color:var(--muted);border-left:1px solid var(--rule);padding-left:3px;height:14px;line-height:14px}
+.rtl-d{position:absolute;top:76px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid var(--grn-d)}
+.rtl-d.me{border-color:var(--red);background:var(--red)}
+.rtl-l{position:absolute;transform:translateX(-50%);font-size:12px;line-height:1.3;font-weight:700;white-space:nowrap;text-align:center}
+.rtl-l.t{top:40px} .rtl-l.b{top:108px}
+.rtl-l.r{transform:translateX(-100%);text-align:right} .rtl-l.l{transform:none;text-align:left}
+.rtl-l.me{color:var(--red)} .rtl-l b{display:block;font-size:11px;font-weight:600;color:var(--muted)} .rtl-l.me b{color:var(--red);font-weight:800}
+.rtl-today{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:3px;padding:0 5px;line-height:16px}
+.rtl-today i{position:absolute;left:50%;top:16px;margin-left:-1px;width:2px;height:62px;background:var(--red);opacity:.55}
+/* 수익자부담 일생 */
+.lf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:6px 0 4px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:#fff}
+.lf-i{position:relative;padding:10px 8px 10px;border-left:1px solid var(--rule2);font-size:12.5px;line-height:1.4}
+.lf-i:first-child{border-left:0}
+.lf-n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--grn);color:#fff;font:700 12px var(--serif);margin-bottom:4px}
+.lf-i b{display:block;font-size:14px}
+.lf-d{display:block;color:var(--muted)}
+.lf-t{display:inline-block;margin-top:4px;font-weight:800;color:var(--grn-d);background:var(--grn-t);border-radius:3px;padding:0 5px}
+.lf-x{display:block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--red);background:var(--red-t);border-radius:3px;padding:2px 5px}
+/* 남은 돈은 어디로 */
+.lo{margin:14px 0 4px;padding:12px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.lo-r{display:grid;grid-template-columns:112px 22px minmax(0,1fr);gap:6px;align-items:start;padding:7px 0;border-top:1px dotted var(--rule)}
+.lo-s{text-align:center;padding:4px 6px!important;white-space:normal!important}
+.lo-a{font-weight:800;color:var(--muted);padding-top:3px}
+.lo-ds{display:grid;gap:4px}
+.lo-x{border-radius:3px;padding:5px 9px;font-size:13.5px;border-left:4px solid}
+.lo-x b{margin-right:6px} .lo-x span{color:var(--muted);font-size:12.5px}
+.lo-x.k{border-color:var(--grn);background:#f5faf7} .lo-x.r{border-color:var(--red);background:#fdf6f4} .lo-x.p{border-color:#6b3fa0;background:#f6f1fb}
+.lo-d{font-size:12px;margin-top:2px} .lo-d summary{cursor:pointer;color:var(--grn-d)}
+/* 숫자로 보는 2027 */
+.nt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.nt-i{border:1px solid var(--rule);border-top:3px solid var(--red);border-radius:4px;background:#fff;padding:9px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.nt-l{flex-basis:100%;font-size:12.5px;color:var(--muted);font-weight:600}
+.nt-o{font-size:14px;color:var(--muted);text-decoration:line-through}
+.nt-a{color:var(--red);font-weight:800}
+.nt-n{font:900 24px/1.1 var(--serif);color:var(--ink)}
+.nt-i small{font-size:12px;color:var(--muted)}
+/* 비목 지도 */
+.mm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mm-b{border:1.5px solid var(--rule);border-radius:4px;padding:8px;background:#fff}
+.mm-b.B{grid-column:1/-1;border-color:var(--grn)}
+.mm-h{display:flex;gap:6px;align-items:baseline;margin-bottom:4px} .mm-h span{font:800 12px var(--sans);color:#fff;background:var(--ink);border-radius:3px;padding:0 5px} .mm-h b{font:700 15px var(--serif)}
+.mm-g{font-size:12px;font-weight:700;color:var(--grn-d);margin:6px 0 3px}
+.mm-c{display:flex;flex-wrap:wrap;gap:4px}
+.mm-i{border:1px solid var(--rule);background:var(--paper);border-radius:3px;padding:3px 7px;text-align:left;cursor:pointer;font-size:13px;line-height:1.3}
+.mm-i:hover{border-color:var(--grn);background:var(--grn-t)}
+.mm-i span{display:block;font-size:11px;color:var(--muted)}
+/* 개산급 */
+.gs{display:flex;align-items:stretch;gap:6px;margin:4px 0 10px}
+.gs-i{flex:1;border:1px solid var(--rule);border-radius:4px;background:#fff;padding:7px 9px;font-size:13px}
+.gs-i b{display:block;font-size:14px} .gs-i span{color:var(--muted);font-size:12.5px}
+.gs-i.hl{border-color:var(--red);background:var(--red-t)}
+.gs-a{align-self:center;font-weight:800;color:var(--muted)}
+/* 엑셀 한 줄 */
+.xr-w{margin:4px 0}
+.xr{border-collapse:collapse;font-size:12.5px;min-width:980px;background:#fff}
+.xr th,.xr td{border:1px solid #c8d0cc;padding:5px 6px;white-space:nowrap}
+.xr-c th{background:#eef1ef;color:var(--muted);font-weight:600;text-align:center}
+.xr tr th:first-child{background:#eef1ef;color:var(--muted);width:24px;text-align:center;font-weight:600}
+.xr-h td{background:#f5f7f6;font-weight:700;cursor:pointer}
+.xr-v td{cursor:pointer;font-variant-numeric:tabular-nums}
+.xr td.me{background:#fff6c4;box-shadow:inset 0 0 0 2px var(--red)}
+.xr td.me2{background:#fffbe6}
+.xr td.sel{outline:3px solid var(--grn);outline-offset:-3px}
+.xr-n{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;margin-right:4px;vertical-align:1px}
+.xr-k{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.xr-k i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border:1px solid #c8d0cc;background:#fff}
+.xr-k i.me{background:#fff6c4;border:2px solid var(--red)} .xr-k i.me2{background:#fffbe6}
+.xr-d{margin-top:8px;padding:9px 12px;border:1px dashed var(--grn);border-radius:4px;background:#f5faf7;font-size:14px;min-height:42px}
+.xr-who{font-size:12px;font-weight:700;color:var(--amb);background:var(--amb-t);border-radius:3px;padding:0 6px;margin-left:4px}
+.xr-eg{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+/* 막대 목록 · 간담회 인원 */
+.hb-r{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.hb-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-t{height:12px;background:var(--rule2)} .hb-t i{display:block;height:100%;background:var(--grn)}
+.hb-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px;font-size:13px}
+.pp-l{font-weight:700}
+.pp-i{display:flex;flex-wrap:wrap;gap:2px}
+.pp-i i{width:10px;height:14px;border-radius:5px 5px 2px 2px;background:var(--grn)}
+@media (max-width:560px){
+ .st2-r{grid-template-columns:86px minmax(0,1fr) 62px;font-size:12.5px}
+ .lf{grid-template-columns:1fr}
+ .lf-i{border-left:0;border-top:1px solid var(--rule2);display:grid;grid-template-columns:28px 1fr;column-gap:8px}
+ .lf-i:first-child{border-top:0}
+ .lf-n{grid-row:1/5} .lf-i>*:not(.lf-n){grid-column:2}
+ .lo-r{grid-template-columns:1fr;gap:4px} .lo-a{display:none} .lo-s{justify-self:start}
+ .mm{grid-template-columns:1fr}
+ .gs{flex-direction:column} .gs-a{transform:rotate(90deg);align-self:flex-start;margin-left:14px}
+ .hb-r{grid-template-columns:84px minmax(0,1fr) 92px;font-size:12px}
+ .rtl-l{font-size:11px}
+}
 .b-chk{color:#6b4a00;border-color:#e0c46a;background:#fff6cf}
 /* 교부 달력 */
 .pc{border-top:1.5px solid var(--ink);padding-top:6px;margin-top:8px}
@@ -981,7 +1101,7 @@ ${docLink('공문서 작성 가이드에서 품의 예시 보기','공문 쓰는
 </table></div>
 <p>강사수당·여비는 <button class="btn" data-go="calc">계산기</button>로 바로 계산해 보세요.</p>`},
 {id:'t-benefit', t:'학부모가 내는 돈(수익자부담경비)을 다룰 때', k:'수익자부담경비 현장체험학습비 방과후 졸업앨범 학운위 심의 징수 독촉 현금 수납 정산 10일 반환 공개 30일 인솔교사 여비', h:`
-<ul>
+{{BENEFIT}}<ul>
 <li>학부모가 부담하는 경비는 <b>학교운영위원회 심의</b>를 거치고, 반드시 <b>세입예산에 편입</b>해요.</li>
 <li><b>선생님은 경비를 직접 걷거나 미납을 독촉할 수 없어요.</b> 수납은 스쿨뱅킹·지로·카드 등 학교회계 계좌로 받아요(현금 수납은 원칙적으로 금지).</li>
 <li>다른 용도로 쓸 수 없고, 사업이 끝나면 <b>10일 이내 정산</b>해서 남은 돈을 돌려줘요. (1인당 1,000원 미만이라 돌려주기 어려운 경우 등은 해당 사업에 이월 가능)</li>
@@ -990,6 +1110,7 @@ ${docLink('공문서 작성 가이드에서 품의 예시 보기','공문 쓰는
 </ul>`},
 {id:'t-rule', t:'학교회계 규칙(2027.3.1. 시행)에서 알아 둘 조항', k:'공립학교회계 규칙 지출품의 생략 개산급 5일 정산 영수증 서명 50만원 200만원 공급자 날인 수입 직접 사용 금지 임시출납원 5년 보존', h:`
 <div class="rl"><div class="rl-i"><div class="rl-h"><b>제35조</b> 지출품의 생략</div><div class="rl-c">보수, 월정액 업무추진비, 공공요금·제세공과금, <b>여비</b>, 월정액 용역계약, 월정액 인건비는 지출품의를 생략할 수 있어요.</div><div class="rl-m">→ 출장 여비는 품의 대신 여비 청구로 처리해요.</div></div><div class="rl-i"><div class="rl-h"><b>제43조</b> 개산급</div><div class="rl-c">여비·직책급업무추진비, <b>학급운영비</b>, <b>수련활동비</b>, 사회적 배려 학생 복지사업, 학부모회 활동 등은 미리 어림해 받아 쓸 수 있어요.</div><div class="rl-m">→ 쓴 뒤 <b>5일 이내</b> 정산서와 증빙을 출납원에게 내요. (여비·직책급은 과부족이 없으면 정산서 생략)</div></div><div class="rl-i"><div class="rl-h"><b>제41조</b> 증빙서류</div><div class="rl-c">지출액 <b>50만원 이하</b>는 영수증 도장 대신 서명으로 수령을 확인할 수 있어요.</div><div class="rl-m">→ 소액 강사료 등은 서명으로 충분해요.</div></div><div class="rl-i"><div class="rl-h"><b>제36조</b> 지출원인행위</div><div class="rl-c">계약금액 <b>200만원 이하</b>는 공급자가 날인한 증빙이 있으면 지출결의서 승낙사항의 공급자 날인을 생략할 수 있어요.</div><div class="rl-m">→ 업체에 날인을 따로 받으러 다니지 않아도 돼요.</div></div><div class="rl-i"><div class="rl-h"><b>제6조</b> 수입 직접 사용 금지</div><div class="rl-c">학교회계 수입은 모두 지정 금융기관에 예치하고, 그대로 직접 쓰지 못해요.</div><div class="rl-m">→ 걷은 돈을 바로 물품 구입에 쓰면 안 돼요.</div></div><div class="rl-i"><div class="rl-h"><b>제23조</b> 수익자부담경비</div><div class="rl-c">사업 종료 후 10일 이내 정산, 정산 완료 후 30일 이내 공개</div><div class="rl-m">→ 체험학습이 끝나면 정산 자료를 빨리 넘겨요.</div></div><div class="rl-i"><div class="rl-h"><b>제46조</b> 임시출납원</div><div class="rl-c">수학여행·현장학습 등 업무에 필요하면 학교장이 임시출납원을 임명할 수 있어요.</div><div class="rl-m">→ 현장에서 돈을 다뤄야 하면 미리 임명을 받아요.</div></div></div>
+<div class="act-l" style="margin-top:12px">개산급은 이렇게 (제43조)</div>{{GSFLOW}}
 <div class="note">근거: 「전남광주통합특별시 공립학교회계 규칙」(2027. 3. 1. 시행) ${LOC}${NEW}</div>`},
 {id:'t-dont', t:'이것만은 피하세요', k:'금지 주의 개인계좌 현금 근거 없는 수당 내부결재 인건비성 업무추진비 심야 자택 성금 목적 외 사용 예비비', h:`
 <ul>
@@ -1030,8 +1151,8 @@ const CHECK_REQ = [
  '출력물과 엑셀 파일을 모두 제출했다'
 ];
 S.request = [
-{id:'q-flow', t:'본예산 요구서 공지가 오면 이렇게 흘러가요', k:'본예산 요구서 공지 제출 안내 일정 접수 조정협의회 학운위 제출 심의 확정 행정실 마감', h:`
-<p>12월이 되면 행정실에서 <b>“○○회계연도 본예산 요구서 제출 안내”</b>가 와요. 첨부는 보통 <b>예산요구서 엑셀</b>과 <b>가산금·총액배분사업·권장(자율)사업 목록</b>이에요.</p>
+{id:'q-flow', t:'본예산 요구서 공지가 오면 이렇게 흘러가요', k:'본예산 요구서 공지 제출 안내 일정 접수 조정협의회 학운위 제출 심의 확정 행정실 마감 타임라인', h:`
+{{REQTL}}<p>12월이 되면 행정실에서 <b>“○○회계연도 본예산 요구서 제출 안내”</b>가 와요. 첨부는 보통 <b>예산요구서 엑셀</b>과 <b>가산금·총액배분사업·권장(자율)사업 목록</b>이에요.</p>
 <ol class="steps">
 <li><b>부서별 예산요구서 접수</b>12월 중순 (예: 12. 18.) — 선생님이 내 사업의 산출식을 채워서 내요.</li>
 <li><b>예산(안) 조정협의회</b>1월 초 (예: 1. 5.) — 교육청 교부 규모에 맞춰 부서별 요구액을 조정해요.</li>
@@ -1164,7 +1285,7 @@ const WHERE = [
  ['장학금, 학생자치활동, 학교안전공제회비, 졸업앨범','학생복지비','학생 정서행동 검사·치료비, 교복 구입도'],
  ['교직원 생일, 스승의 날 행사, 동호회 지원','교직원복지비','생일기념 경비 1인 연 3만원 이하. 6개월 이상 계약한 기간제 포함, 봉사직·휴직자 제외, 파견자는 원소속에서 (전남광주 예시)'],
  ['간담회, 격려, 기관운영·사업추진 경비','일반업무추진비','1인 4만원 이내 간담회 (전남광주 예시). 학생·학부모 대상은 교육운영비 가능'],
- ['전기요금, 상하수도료','공공요금','전년도 실소요액 + 인상률 반영해 충분히'],
+ ['전기요금, 상하수도료','전기요금 / 상하수도료','각각 따로 있는 원가통계비목. 전년도 실소요액 + 인상률 반영해 충분히'],
  ['도시가스, 지역난방, 차량 연료','연료비',''],
  ['우편, 전화, 인터넷, 보험료','기타공공요금','자동차세, 환경개선부담금 포함'],
  ['자산이 되는 비품·기자재','비품구입비','목 C20'],
@@ -1390,6 +1511,7 @@ S.example = [
 
 /* ── 11. 2027 달라지는 점 ── */
 S.changes = [
+{id:'n-num', t:'숫자로 보는 2027', k:'숫자 변경 인상 2027 단가 비교 전후', h:'{{NUM27}}'},
 {id:'n-struct', t:'학교운영비 구조가 단순해졌어요', k:'학교운영비 구조 변경 표준운영비 가산금 통합사업비 자치학교운영비 총액배분사업비', h:`
 {{STRUCT}}
 <p>자치학교운영비는 가산금 안의 ‘자율학교 준비학교 운영비’로 바뀌었어요.</p>`},
@@ -1711,24 +1833,112 @@ function initPrices(){
 W.FACIL = ()=>`<details class="fc"><summary>개축·보수 시설단가 펼쳐 보기 (${FACIL.length}개)</summary><div class="tscroll"><table class="tbl"><tr><th>공종</th><th>기준</th><th class="n">단가(천원)</th></tr>${FACIL.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td class="n">${f[2].toLocaleString('ko-KR')}</td></tr>`).join('')}</table></div>
 <p class="ig-cap">육지 단가예요. 도서 지역은 가 35%·나 25%·다 15%·라 5% 가산(설계·감리비 제외). 실제 공사비는 설계·견적으로 정해요. ${LOC}</p></details>`;
 
-/* 14. 요구서 한 줄 해부 */
-W.REQROW = ()=>{
-  const cols = [
-   ['부서명','교육과정운영팀','내 사업이 속한 부서','행정실'],
-   ['세부사업명','현장체험학습활동','예산서의 기본 단위(작은 서랍)','행정실'],
-   ['세부항목명','현장학습','품의할 때 고르는 단위','행정실'],
-   ['원가통계비목명','교육운영비','돈의 성질. 비목이 다르면 행을 나눠요','행정실·선생님'],
-   ['산출내역','현장체험학습비[가산금]','무엇에 쓰는지 + 재원 꼬리표','선생님'],
-   ['산출식','30,000원*550명*1회=','단가 × 수량 × 횟수, 원 단위','선생님'],
-   ['요구금액','16,500,000','산출식 계산값. 예산서에는 천원 단위','자동·선생님'],
-   ['사업담당자','(내 이름)','품의하고 결과를 확인할 사람','선생님'],
-   ['전년산출식','30,000원*540명*1회=','작년에 쓴 식. 고칠 때 참고','행정실'],
-   ['전년요구금액','16,200,000','작년 요구액','행정실'],
-   ['증감','300,000','올해 − 작년. 크면 사유를 준비','자동']
-  ];
-  return `<div class="tscroll"><table class="tbl rq"><tr><th>칸</th><th>예시</th><th>뜻</th><th>주로 채우는 사람</th></tr>${cols.map((c,i)=>`<tr class="${c[3].indexOf('선생님')===0?'me':''}"><td><b>${i+1}. ${c[0]}</b></td><td class="mono">${esc(c[1])}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</table></div>
-  <p class="ig-cap">진하게 칠한 줄이 선생님이 주로 고치는 칸이에요. 1~3번은 ‘정책 → 단위 → 세부사업 → 세부항목’ 서랍 구조와 같아요. 예시는 가상 숫자예요.</p>`;
+/* ───────── 인포그래픽 모음 ───────── */
+function stackBar(parts, unit){
+  const tot = parts.reduce((a,b)=>a+Math.max(0,b[1]),0) || 1;
+  return `<div class="sb"><div class="sb-t">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}" title="${esc(p[0])}"></i>`).join('')}</div><div class="sb-k">${parts.filter(p=>p[1]>0).map(p=>`<span><i style="background:${p[2]}"></i>${esc(p[0])} <b>${unit==='천원'?chun(p[1]):won(p[1])}</b> <em>${Math.round(p[1]/tot*100)}%</em></span>`).join('')}</div></div>`;
+}
+/* 1. 강사료 계단 */
+function lecStair(y){
+  const Y = LECY[y], keys = Y.order.filter(k=>k!=='grp'), mx = LG.s1[1]+LG.s1[2];
+  const tag = {2026:{g2:'교사·교감'}, 2027:{g1:'교사 24호봉↑', g2:'교사 23호봉↓'}}[y];
+  return `<div class="st2">${keys.map(k=>{ const g = LG[k]; return `<div class="st2-r"><span class="st2-l">${g[0].replace(' (','<small> (').replace(')',')</small>')}</span><span class="st2-t"><i class="b" style="width:${g[1]/mx*100}%"></i><i class="o" style="width:${g[2]/mx*100}%"></i>${tag[k]?`<em class="st2-m">◀ ${tag[k]}</em>`:''}</span><span class="st2-v">${(g[1]/10000)}만<small>+${g[2]/10000}만</small></span></div>`; }).join('')}
+  <div class="st2-g">다수인(그룹)강사: 기본료 50만원 (4인·2시간), 초과 1인당 5만원</div>
+  <div class="ig-legend"><span><i style="background:var(--ink)"></i>기본 1시간</span><span><i style="background:#9fb3a6"></i>초과 1시간 (2시간 강의면 둘을 더해요)</span></div></div>`;
+}
+/* 2. 원고료 2026 vs 2027 */
+function msPay(y,type,pg,h){ const y26 = y===2026;
+  if(type==='a4') return Math.min(pg, h*(y26?4:3)) * (y26?14000:20000);
+  return y26? Math.min(pg, h*8)*7000 : ((pg/h)>=10?60000:30000)*h; }
+function msComp(){
+  const SC = [['한글 원고 3매 · 1시간','a4',3,1],['한글 원고 10매 · 2시간','a4',10,2],['PPT 15장 · 2시간','ppt',15,2],['PPT 25장 · 2시간','ppt',25,2],['PPT 40장 · 3시간','ppt',40,3]];
+  const rows = SC.map(s=>[s[0], msPay(2026,s[1],s[2],s[3]), msPay(2027,s[1],s[2],s[3])]);
+  const mx = Math.max(...rows.map(r=>Math.max(r[1],r[2])));
+  return `<div class="mc"><div class="act-l">같은 원고, 해마다 얼마?</div>${rows.map(r=>{ const d = r[2]-r[1]; return `<div class="mc-r"><div class="mc-h"><b>${r[0]}</b><span class="${d>0?'up':d<0?'dn':''}">${d>0?'▲ ':d<0?'▼ ':''}${d?won(Math.abs(d)):'같음'}</span></div>
+   <div class="mc-b"><span>2026</span><i class="y6" style="width:${r[1]/mx*100}%"></i><em>${won(r[1])}</em></div><div class="mc-b"><span>2027</span><i class="y7" style="width:${r[2]/mx*100}%"></i><em>${won(r[2])}</em></div></div>`; }).join('')}
+  <p class="ig-cap">2026: 한글 매당 14,000원(시간당 4매), PPT 면당 7,000원(시간당 8면) · 2027: 한글 매당 20,000원(시간당 3매), PPT 시간당 30,000원(10매 이상 60,000원)</p></div>`;
+}
+/* 4. 본예산 일정 타임라인 */
+W.REQTL = ()=>`<div id="rtl" class="rtl-w"></div>`;
+function drawReqTL(){
+  const el = document.getElementById('rtl'); if(!el) return;
+  const now = new Date(); let y = now.getFullYear(); if(now.getMonth()<3) y -= 1;
+  const S0 = new Date(y,11,1), E0 = new Date(y+1,2,10), span = E0 - S0;
+  const pos = (d)=> Math.max(0,Math.min(100,(d-S0)/span*100));
+  const dd = ddGet(); let ddDate = null; if(dd){ const p = dd.split('-').map(Number); ddDate = new Date(p[0],p[1]-1,p[2]); if(ddDate<S0||ddDate>E0) ddDate = null; }
+  const ms = [[ddDate||new Date(y,11,18), ddDate?'우리 학교 마감':'요구서 접수','t',!!ddDate,ddDate?'':'예 12.18.'],[new Date(y+1,0,5),'조정협의회','b',0,'예 1.5.'],[new Date(y+1,0,28),'학운위 제출','t',0,'예 1.28.'],[new Date(y+1,1,24),'심의·확정','b',0,'~2월 말'],[new Date(y+1,2,1),'집행 시작','t',0,'3.1.']];
+  const fmt = (d)=> (d.getMonth()+1)+'.'+d.getDate()+'.';
+  const months = [[new Date(y,11,1),'12월'],[new Date(y+1,0,1),'1월'],[new Date(y+1,1,1),'2월'],[new Date(y+1,2,1),'3월']];
+  const today = (now>=S0 && now<=E0)? pos(now) : null;
+  el.innerHTML = `<div class="rtl"><div class="rtl-line"></div>
+   ${months.map(m=>`<span class="rtl-mo" style="left:${pos(m[0])}%">${m[1]}</span>`).join('')}
+   ${ms.map(m=>{ const p = pos(m[0]); return `<span class="rtl-d ${m[3]?'me':''}" style="left:${p}%"></span><span class="rtl-l ${m[2]} ${p>80?'r':p<15?'l':''} ${m[3]?'me':''}" style="left:${p}%">${esc(m[1])}<b>${m[3]? fmt(m[0])+' '+ddLabel(dd) : m[4]}</b></span>`; }).join('')}
+   ${today!==null?`<span class="rtl-today" style="left:${today}%"><i></i>오늘</span>`:''}</div>
+   <p class="ig-cap">${today===null?'다음 본예산 일정은 12월부터예요. ':''}날짜는 한 학교의 예시예요. 아래 ‘제출 전 체크리스트’에 우리 학교 마감일을 넣으면 띠에 표시돼요.</p>`;
+}
+/* 5. 수익자부담경비의 일생 */
+W.BENEFIT = ()=>{
+  const st = [['학운위 심의','사업계획·학부모 부담액 심의','',''],['세입 편입','사용자부담수입으로 예산에','',''],['수납','스쿨뱅킹·카드 등 학교회계 계좌로','교사가 직접 걷기·독촉 ✕ · 현금·개인계좌 ✕',''],['집행','그 사업에만 써요','다른 용도 ✕',''],['정산','사업이 끝나고','', '10일 이내'],['반환','남은 돈 돌려주기','','(1인 1,000원 미만 등은 이월 가능)'],['공개','학교 누리집에 정산 내역','','정산 후 30일 이내']];
+  return `<div class="lf">${st.map((s,i)=>`<div class="lf-i"><span class="lf-n">${i+1}</span><b>${s[0]}</b><span class="lf-d">${s[1]}</span>${s[3]?`<span class="lf-t">${s[3]}</span>`:''}${s[2]?`<span class="lf-x">${s[2]}</span>`:''}</div>`).join('')}</div><p class="ig-cap">학부모 돈은 들어올 때도 나갈 때도 학교회계를 거쳐요. ${LOC}</p>`;
 };
+/* 6. 남은 돈은 어디로? */
+W.LEFTOVER = ()=>{
+  const T = ADDON.filter(a=>a[0]==='t'), grp = (st)=>T.filter(a=>a[6]===st);
+  const tl = (arr)=>`<details class="lo-d"><summary>${arr.length}개 사업 보기</summary>${arr.map(a=>esc(a[2])).join(' · ')}</details>`;
+  const D = {keep:['학교 돈','다음 해 순세계잉여금','k'], ret:['교육청에 반납','반환금으로','r'], parent:['학부모에게 반환','10일 이내 정산','p']};
+  const row = (src,cls,dests)=>`<div class="lo-r"><span class="lo-s tg ${cls}">${src}</span><span class="lo-a">→</span><div class="lo-ds">${dests.map(d=>`<div class="lo-x ${d[2]}"><b>${d[0]}</b><span>${d[1]}</span>${d[3]||''}</div>`).join('')}</div></div>`;
+  return `<div class="lo"><div class="act-l">학년말에 남은 돈은 어디로 가나요?</div>
+   ${row('표준운영비','s',[D.keep])}
+   ${row('가산금','g',[['학교 가용재원','사업 목적을 이룬 뒤 (필요시 교부액 조정)','k']])}
+   ${row('총액배분사업','t',[['정산 후 반납','정산 ○ 반납 ○','r',tl(grp('OO'))],['정산 후 학교 돈','정산 ○ 반납 ✕','k',tl(grp('OX'))],['정산·반납 없음','정산 ✕ 반납 ✕','k',tl(grp('XX'))]])}
+   ${row('목적사업비','r',[D.ret])}
+   ${row('수익자부담','b',[D.parent])}
+   <div class="ig-legend"><span><i style="background:var(--grn)"></i>학교에 남는 돈</span><span><i style="background:var(--red)"></i>돌려주는 돈</span><span><i style="background:#6b3fa0"></i>학부모에게</span></div></div>`;
+};
+/* 7. 숫자로 보는 2027 */
+W.NUM27 = ()=>{
+  const N = [['학생자치회 운영비','1,000','1,300','천원'],['학교폭력 예방 프로그램','1,000','1,400','천원'],['업무추진비 교직원 1인당','8만','9만','원'],['학급운영비 (권장)','300','400','천원 이상'],['초등 학생당 경비','125.4','128','천원'],['고교 무상교과서비','200','231','천원'],['재정운용평가 인센티브','500','1,000','만원'],['수익자부담 정산 공개','10','30','일 이내'],['상반기(3~8월) 교부율','77','67','%'],['하반기 조정교부','9월','10월','']];
+  return `<div class="nt">${N.map(n=>`<div class="nt-i"><span class="nt-l">${n[0]}</span><span class="nt-o">${n[1]}</span><span class="nt-a">→</span><b class="nt-n">${n[2]}</b><small>${n[3]}</small></div>`).join('')}</div><p class="ig-cap">2026 광주 → 2027 전남광주 지침 ${NEW}</p>`;
+};
+/* 8. 비목 지도 */
+const MOKMAP = [
+ ['A10','인건비',[['','',[['공무직인건비','교육공무직'],['기간제교원인건비','기간제 교사'],['기간제근로자인건비','대체인력·계약직'],['기타수당','보결·지도 수당 등']]]]],
+ ['B10','학교운영비',[['B10-01','일반운영비',[['일반수용비','사무용품·인쇄·상패·수수료'],['운영수당','강사료·원고료·위원 수당'],['여비','출장비'],['교직원복지비','생일·자체연수·스승의날'],['맞춤형복지비',''],['전기요금',''],['상하수도료',''],['연료비','가스·난방·차량 연료'],['기타공공요금','우편·통신·보험료'],['급식용식재료비',''],['우유급식비','']]],['B10-02','교육운영비',[['교육운영비','교구·재료·간식·체험·버스'],['학습준비물','학생 준비물'],['학생복지비','학생자치·장학금·졸업앨범']]],['B10-03','법정부담금',[['법정부담금','4대보험 기관부담']]]]],
+ ['B20','업무추진비',[['','',[['일반업무추진비','간담회·격려'],['목적사업업무추진비','사업 안 협의회비'],['직책급업무수행경비','학교장']]]]],
+ ['C10~C40','자산취득비',[['','',[['시설비','대규모 수선 (C10)'],['비품구입비','자산 비품 (C20)'],['도서구입비','도서대장 등재 (C20)'],['시설적립금','(C30)'],['기타자산취득비','소프트웨어·수목 (C40)']]]]],
+ ['D10','예비비및기타',[['','',[['예비비','예측 못한 지출'],['반환금','목적사업 잔액 반환'],['전출금','']]]]]
+];
+W.MOKMAP = ()=>`<div class="mm">${MOKMAP.map(m=>`<div class="mm-b ${m[0][0]}"><div class="mm-h"><span>${m[0]}</span><b>${m[1]}</b></div>${m[2].map(g=>`${g[1]?`<div class="mm-g">${g[0]} ${g[1]}</div>`:''}<div class="mm-c">${g[2].map(c=>`<button type="button" class="mm-i" data-mm="${esc(c[0])}"><b>${c[0]}</b>${c[1]?`<span>${c[1]}</span>`:''}</button>`).join('')}</div>`).join('')}</div>`).join('')}</div>
+ <p class="ig-cap">목(A10·B10…) 아래 통계목, 그 아래가 품의할 때 고르는 <b>원가통계비목</b>이에요. 칸을 누르면 아래 목록에서 그 비목의 지출을 찾아 줘요. 출처: 2027 지침 별표3 ${LOC}</p>`;
+/* 개산급 흐름 */
+W.GSFLOW = ()=>`<div class="gs"><div class="gs-i"><b>① 미리 받기</b><span>어림한 금액을 먼저 지급</span></div><span class="gs-a">→</span><div class="gs-i"><b>② 쓰기</b><span>학급운영비·수련활동·여비 등</span></div><span class="gs-a">→</span><div class="gs-i hl"><b>③ 5일 이내 정산</b><span>정산서 + 증빙을 출납원에게</span></div></div>`;
+
+/* 14. 요구서 한 줄 해부 */
+const RQCOLS = [
+   ['부서명','교육과정운영팀','내 사업이 속한 부서','행정실',0],
+   ['세부사업명','현장체험학습활동','예산서의 기본 단위(작은 서랍)','행정실',0],
+   ['세부항목명','현장학습','품의할 때 고르는 단위','행정실',0],
+   ['원가통계비목명','교육운영비','돈의 성질. 비목이 다르면 행을 나눠요','행정실·선생님',0],
+   ['산출내역','현장체험학습비[가산금]','무엇에 쓰는지 + 재원 꼬리표','선생님',2],
+   ['산출식','30,000원*550명*1회=','단가 × 수량 × 횟수, 원 단위, 끝에 =','선생님',2],
+   ['요구금액','16,500,000','산출식 계산값 (예산서에는 천원 단위)','자동·선생님',1],
+   ['사업담당자','(내 이름)','품의하고 결과를 확인할 사람','선생님',1],
+   ['전년산출식','30,000원*540명*1회=','작년에 쓴 식. 고칠 때 참고','행정실',0],
+   ['전년요구금액','16,200,000','작년 요구액','행정실',0],
+   ['증감','300,000','올해 − 작년. 크면 사유를 준비','자동',0]
+  ];
+W.REQROW = ()=>`<div class="xr-w tscroll"><table class="xr"><tr class="xr-c"><th></th>${RQCOLS.map((c,i)=>`<th>${String.fromCharCode(65+i)}</th>`).join('')}</tr>
+  <tr class="xr-h"><th>1</th>${RQCOLS.map((c,i)=>`<td data-xr="${i}" class="${c[4]===2?'me':c[4]===1?'me2':''}"><span class="xr-n">${i+1}</span>${c[0]}</td>`).join('')}</tr>
+  <tr class="xr-v"><th>2</th>${RQCOLS.map((c,i)=>`<td data-xr="${i}" class="${c[4]===2?'me':c[4]===1?'me2':''}">${esc(c[1])}</td>`).join('')}</tr></table></div>
+  <div class="xr-k"><span><i class="me"></i>선생님이 고치는 칸 (빨간 테두리)</span><span><i class="me2"></i>확인하는 칸</span><span><i></i>행정실이 미리 채우는 칸</span></div>
+  <div class="xr-d" id="xrD">칸을 누르면 설명이 나와요.</div>
+  <p class="ig-cap">엑셀 요구서 한 줄을 그대로 옮겼어요(가상 숫자). 1~3번은 ‘정책 → 단위 → 세부사업 → 세부항목’ 서랍 구조와 같아요. 휴대폰에서는 옆으로 밀어 보세요.</p>`;
+function initReqRow(){
+  const d = document.getElementById('xrD');
+  app.querySelectorAll('[data-xr]').forEach(td=>td.onclick=()=>{ const i = +td.dataset.xr, c = RQCOLS[i];
+    app.querySelectorAll('[data-xr]').forEach(x=>x.classList.toggle('sel', +x.dataset.xr===i));
+    d.innerHTML = `<b>${i+1}. ${c[0]}</b> <span class="xr-who">${c[3]}</span><br>${c[2]} <span class="xr-eg">예: ${esc(c[1])}</span>`; });
+}
 
 /* 15. 재원 꼬리표 */
 W.TAGS = ()=>`<div class="tscroll"><table class="tbl">
@@ -1829,7 +2039,7 @@ W.DDAY = ()=>`<div class="dd"><div class="row2"><div class="fld"><label class="l
 <p class="ig-cap" style="margin-top:0">이 브라우저에만 저장돼요. 저장하면 처음 화면 ‘지금 이 시기’ 카드에도 D-day가 보여요.</p></div>`;
 function initDday(){
   const i = document.getElementById('ddIn'), o = document.getElementById('ddOut');
-  const draw = ()=>{ const v = i.value; ddSet(v); o.textContent = v? ddLabel(v)+' · '+ddDate(v) : '—'; o.classList.toggle('late', (ddDiff(v)??1)<=3); };
+  const draw = ()=>{ const v = i.value; ddSet(v); o.textContent = v? ddLabel(v)+' · '+ddDate(v) : '—'; o.classList.toggle('late', (ddDiff(v)??1)<=3); drawReqTL(); };
   i.addEventListener('change',draw); i.addEventListener('input',draw); draw();
 }
 
@@ -2226,6 +2436,7 @@ function renderAddon(focus){
    <tr><th>돈은</th><td>교육청이 줘요 (학교기본운영비)</td><td>교육청이 줘요 (학교운영비에 포함)</td><td>학교 자체 재원으로</td></tr>
    <tr><th>남으면</th><td>사업 목적 달성 후 <b>학교 가용재원</b>으로 사용 가능 (필요시 교부액 조정)</td><td>사업마다 <b>정산·반납</b> 여부가 달라요 (목록의 ○/X)</td><td>학교 돈</td></tr>
    <tr><th>꼬리표</th><td><span class="tg g">[가산금]</span></td><td><span class="tg t">[총액배분]</span></td><td><span class="tg s">[자체]</span></td></tr></table></div>
+   ${W.LEFTOVER()}
    <div class="note">권장(자율)사업은 의무가 아니에요. 학교장이 교육과정과 재정 상황을 고려해 자율적으로 편성해요. ${LOC}</div></section>
   <section class="card" id="ad-rule"><h3>쓸 때 꼭 지킬 조건</h3>
    <div class="tscroll"><table class="tbl"><tr><th>사업</th><th>종류</th><th>조건</th></tr>${ADRULE.map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="tg ${r[1]}">${ADK[r[1]][0]}</span></td><td>${r[2]}</td></tr>`).join('')}</table></div>
@@ -2377,6 +2588,8 @@ function renderCheck(){
     e.target.value = '';
   });
 }
+function ckTagColor(t,i){ if(/가산금/.test(t)) return '#2E6A50'; if(/총액배분/.test(t)) return '#C98A1E'; if(/수익자/.test(t)) return '#6b3fa0'; if(/통합/.test(t)) return '#C4362B'; if(/없음/.test(t)) return '#CADBCF'; return ['#1D2A36','#7FA58F','#5A6873','#A9BFB1'][i%4]; }
+function hbarList(rows, unit){ const mx = Math.max(1,...rows.map(r=>r[1])); return `<div class="hb">${rows.map(r=>`<div class="hb-r"><span class="hb-l">${esc(r[0])}</span><span class="hb-t"><i style="width:${r[1]/mx*100}%;${r[2]?'background:'+r[2]:''}"></i></span><span class="hb-v">${unit==='건'? r[1]+'건' : won(r[1])}</span></div>`).join('')}</div>`; }
 function drawCheck(){
   const res = ckLast, o = document.getElementById('ckOut'); if(!res||!o) return;
   const c = {e:0,w:0,i:0}; res.issues.forEach(x=>c[x.lv]++);
@@ -2389,8 +2602,9 @@ function drawCheck(){
   ${res.issues.length?'':'<p style="margin:10px 0 0">눈에 띄는 문제를 찾지 못했어요.</p>'}</div>
   ${list.length?`<div class="tscroll"><table class="tbl ck-t"><tr><th class="n">행</th><th>부서 · 세부항목 · 산출내역</th><th>산출식 · 요구금액</th><th>점검 결과</th></tr>${list.map(x=>`<tr><td class="n">${x.it.r}</td><td><span class="ck-d">${esc(x.it.dept)} · ${esc(x.it.item)}</span>${esc(x.it.desc)}</td><td class="mono">${esc(x.it.f)}<br><span class="ck-d">${x.it.amt?won(x.it.amt):'—'}</span></td><td><span class="ck-lv ${x.lv}">${LV[x.lv]}</span> ${esc(x.msg)}</td></tr>`).join('')}</table></div>`:''}
   <div class="jbtns"><button class="btn" type="button" id="ckCopy">점검 결과 복사 (엑셀에 붙여 넣기)</button></div>
-  <div class="gg-w ck-agg"><div><h4>재원 꼬리표별</h4><table class="tbl">${tagRows.map(t=>`<tr><td>${esc(t[0])}</td><td class="n">${won(t[1])}</td></tr>`).join('')}</table>${res.noTag?`<p class="ig-cap">꼬리표 없는 행 ${res.noTag}개 — 학교에 따라 자체 재원은 꼬리표를 생략하기도 해요.</p>`:''}</div>
-  <div><h4>부서별</h4><table class="tbl">${deptRows.map(t=>`<tr><td>${esc(t[0])}</td><td class="n">${won(t[1])}</td></tr>`).join('')}</table></div></div>`;
+  <div class="ck-agg"><h4>재원 꼬리표별 구성</h4>${stackBar(tagRows.map((t,i)=>[t[0],t[1],ckTagColor(t[0],i)]))}${res.noTag?`<p class="ig-cap">꼬리표 없는 행 ${res.noTag}개 — 학교에 따라 자체 재원은 꼬리표를 생략하기도 해요.</p>`:''}
+  <h4 style="margin-top:14px">부서별 요구금액</h4>${hbarList(deptRows)}
+  <h4 style="margin-top:14px">점검 결과</h4>${hbarList([['오류',c.e,'var(--red)'],['주의',c.w,'var(--amb)'],['참고',c.i,'#2c5a94']], '건')}</div>`;
   o.querySelectorAll('[data-ckf]').forEach(b=>b.onclick=()=>{ ckFilter = b.dataset.ckf; drawCheck(); });
   document.getElementById('ckCopy').onclick = (e)=>{ const t = ['행\t구분\t부서\t세부항목\t산출내역\t산출식\t요구금액\t점검 결과'].concat(list.map(x=>[x.it.r,LV[x.lv],x.it.dept,x.it.item,x.it.desc,x.it.f,x.it.amt,x.msg].join('\t'))).join('\n'); fbCopy(t,e.target); };
 }
@@ -2406,6 +2620,9 @@ function bindWidgets(){
   if(document.getElementById('prQ')) initPrices();
   if(document.getElementById('fbRows')) initFormula();
   if(document.getElementById('ddIn')) initDday();
+  if(document.getElementById('rtl')) drawReqTL();
+  if(document.getElementById('xrD')) initReqRow();
+  if(app.querySelector('[data-mm]')) app.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{ const q = document.getElementById('whereQ'); if(!q) return; q.value = b.dataset.mm; q.dispatchEvent(new Event('input')); scrollToAnchor('w-list'); });
   app.querySelectorAll('[data-jr]').forEach(b=>b.addEventListener('click',()=>{ judgeStep('R:'+b.dataset.jr, ['예산 옮기기 지도']); scrollToAnchor('j-tool'); }));
   app.querySelectorAll('[data-tk]').forEach(b=>b.addEventListener('click',()=>{ const r = document.querySelector('input[name=tk][value='+b.dataset.tk+']'); if(r){ r.checked = true; r.dispatchEvent(new Event('change',{bubbles:true})); r.closest('.fld').scrollIntoView({behavior:'smooth',block:'center'}); } }));
 }
@@ -2550,10 +2767,11 @@ function runCostHtml(){
 /* 어느 비목 */
 function renderWhere(hl,bz,act){
   const p = pageById('where');
-  app.innerHTML = pageHead(p) + tocHtml([{id:'w-act',t:'활동별 편성 안내'},{id:'w-list',t:'지출별 예산 과목 찾기'},{id:'w-biz',t:'이 활동은 어느 세부사업?'}]) + `<section class="card" id="w-act"><h3>활동별 편성 안내</h3>
+  app.innerHTML = pageHead(p) + tocHtml([{id:'w-act',t:'활동별 편성 안내'},{id:'w-map',t:'비목 지도'},{id:'w-list',t:'지출별 예산 과목 찾기'},{id:'w-biz',t:'이 활동은 어느 세부사업?'}]) + `<section class="card" id="w-act"><h3>활동별 편성 안내</h3>
   <p style="font-size:14.5px">자주 묻는 활동을 고르면 <b>어디에</b>(세부사업·세부항목), <b>무엇으로</b>(지출별 비목), <b>얼마나</b>(재원·기준)를 한 번에 보여 줘요.</p>
   <div class="act-chips">${ACT.map((a,i)=>`<button type="button" class="act-chip" data-ai="${i}">${esc(a.n)}</button>`).join('')}</div>
   <div id="actBox"></div></section>
+  <section class="card" id="w-map"><h3>비목 지도: 목 → 원가통계비목</h3>${W.MOKMAP()}</section>
   <section class="card" id="w-list"><h3>지출별 예산 과목 찾기</h3>
   <div class="fld"><input type="text" id="whereQ" placeholder="예: 간식, 강사, 도서, 생일" aria-label="지출 찾기" value="${esc(hl||'')}"></div>
   <div id="whereList"></div>
@@ -2750,8 +2968,8 @@ function renderLecture(){
   <div class="jbtns"><button class="btn pri" data-go="calc" data-calc="lec">강사수당 계산기 (${Y.label})</button><button class="btn" type="button" id="lPrint">한 장으로 인쇄</button></div></section>
   ${tocHtml(S.lecture)}
   <section class="card" id="l-who"><h3>이 강사는 몇 급?</h3><div class="fld"><label class="l" for="lwSel">강사는 어떤 분인가요?</label><select id="lwSel"><option value="">— 골라 주세요 —</option>${LWHO.map((w,i)=>`<option value="${i}">${esc(w[0])}</option>`).join('')}</select></div><div id="lwQ"></div><div id="lwOut"></div></section>
-  <section class="card" id="l-fee"><h3>강사수당 단가표 <small class="ly-t">${Y.label}</small></h3>${lecGradeCards(lecYear)}</section>
-  <section class="card" id="l-ms"><h3>원고료 단가표 <small class="ly-t">${Y.label}</small></h3>${lecMsTable(lecYear)}
+  <section class="card" id="l-fee"><h3>강사수당 단가표 <small class="ly-t">${Y.label}</small></h3>${lecStair(lecYear)}${lecGradeCards(lecYear)}</section>
+  <section class="card" id="l-ms"><h3>원고료 단가표 <small class="ly-t">${Y.label}</small></h3>${msComp()}${lecMsTable(lecYear)}
    <details class="fc"><summary>${lecYear===2026?'2027학년도':'2026학년도'} 원고료와 비교해 보기</summary>${lecMsTable(lecYear===2026?2027:2026)}</details></section>
   <section class="card" id="l-note"><h3>지급할 때 주의할 점</h3><ul class="lg-n">${Y.notes.concat(LEC_COMMON).map(n=>`<li>${n}</li>`).join('')}</ul></section>
   <section class="card" id="l-faq"><h3>자주 묻는 질문 <small class="ly-t">${Y.label}</small></h3>${LFAQ.map(f=>`<details class="lq"><summary>${esc(f[0])}</summary><p>${f[1](lecYear)}</p></details>`).join('')}</section>` + pnHtml('lecture');
@@ -2911,6 +3129,7 @@ function calcTrip(){
     <tr><td>일비 25,000원 × ${d-gov}일${gov?` + 12,500원 × ${gov}일`:''}</td><td>${won(ilbi)}</td></tr>
     <tr><td>식비 25,000원 × ${d}일</td><td>${won(sik)}</td></tr>
     <tr><td>숙박비 ${n}박 (상한 ${won(cap)} × ${n}박 = ${won(capTot)} 안에서 실비)</td><td>${won(lod)}</td></tr></table>
+    ${stackBar([['운임',fare,'#1D2A36'],['일비',ilbi,'#2E6A50'],['식비',sik,'#C98A1E'],['숙박비',lod,'#7FA58F']])}
     <div class="src">${nWarn?`<b style="color:var(--red)">${nWarn}</b>`:''}${lodIn!=='' && +lodIn>capTot?'입력한 숙박비가 총액 한도를 넘어 한도까지만 계산했어요. 부득이한 사유가 있으면 상한액의 10분의 3까지 추가 지급될 수 있어요. ':''}숙박비는 출장기간 전체 총액 한도 안에서 실비로, 일비·식비는 정액으로 지급해요(제2호 해당자 기준). 근거: 공무원 여비 규정 [별표 2], 공무원보수 등의 업무지침 제9장</div>`;
   };
   bindAll(c,draw); bindWidgets();
@@ -2935,6 +3154,8 @@ function calcBiz(){
     ${pp?`<tr><td>간담회 ${pp}명 1회 최대 (1인 40,000원 이내)</td><td>${won(pp*40000)}</td></tr>`:''}
     <tr><td>참고: 학교장 직책급 업무수행경비 (월)</td><td>${won(jm)}</td></tr>
     <tr><td>참고: 학교장 직책급 업무수행경비 (연)</td><td>${won(jm*12)}</td></tr></table>
+    ${stackBar([['교당',a,'#1D2A36'],['학급당',b,'#2E6A50'],['교직원',s,'#C98A1E'],['학운위원',ww,'#7FA58F']])}
+    ${pp?`<div class="pp"><span class="pp-l">간담회 ${pp}명 1회</span><span class="pp-i">${'<i></i>'.repeat(Math.min(pp,30))}${pp>30?'…':''}</span><span class="pp-v">× 40,000원 = <b>${won(pp*40000)}</b> · 한 해 ${Math.floor(tot/(pp*40000))}회분</span></div>`:''}
     <div class="src">3월 1일자 추정 인원으로 본예산, 4월 1일자 인원으로 추경 확정. 사회복무요원·배움터지킴이는 인원에 넣지 않아요. 목적사업 업무추진비는 해당 사업부서 지침을 따르고, 지침이 없으면 편성할 수 없어요. 직책급은 12학급 초과 1학급당 월 4,000원 가산(병설유치원·특수학급 등 포함).</div>`;
   };
   bindAll(c,draw);
@@ -3070,7 +3291,7 @@ function calcBase(){
     const tbl = (rows,link)=>`<table>${rows.map(r=>`<tr><td>${link&&r[3]?`<button class="lk2" data-adf="${esc(r[0])}">${esc(r[0])}</button>`:esc(r[0])}<span class="bg-c">${esc(r[1])}</span></td><td>${f(r[2])}</td></tr>`).join('')}</table>`;
     const sum = (rows)=>rows.reduce((a,b)=>a+b[2],0);
     document.getElementById('bgOut').innerHTML = `
-    <div class="out"><div class="tot"><small>표준운영비 (자동 추정)</small>${f(SR.tot)}</div>${tbl(stdRows,0)}
+    <div class="out"><div class="tot"><small>표준운영비 (자동 추정)</small>${f(SR.tot)}</div>${stackBar(stdRows.map((r,i)=>[r[0],r[2],['#1D2A36','#2E6A50','#C98A1E','#7FA58F','#A9BFB1','#CADBCF'][i]]),'천원')}${tbl(stdRows,0)}
     <div class="src">표준교육비(교당 + 학급당 + 학생당) ${f(SR.std)}. 교육청 조정액은 빠져 있어요. 학급 수는 일반학급 + 특수학급으로 셈했어요(장기재직휴가 지원비는 병설유치원 학급도 포함). 분교는 교당경비 106,169천원을 써요.</div></div>
     <div class="out"><div class="tot"><small>가산금 (초등 공통 항목)</small>${f(sum(gasan))}</div>${tbl(gasan,1)}</div>
     <div class="out"><div class="tot"><small>총액배분사업 (초등 공통 항목)</small>${f(sum(total))}</div>${tbl(total,1)}
